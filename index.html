@@ -2416,7 +2416,7 @@ function iconHtml(icon, fallback) {
 }
 
 // ===== 更新日期:每日更新时只需修改此变量 =====
-var NAV_UPDATE_DATE = '2026-11-28';
+var NAV_UPDATE_DATE = '2026-11-29';
 (function(){
   var el1 = document.getElementById('navUpdateDate');
   var el2 = document.getElementById('footUpdateDate');
@@ -3180,6 +3180,13 @@ const TOOLS = [
 { id:'gl-cairn', name:'Cairn 攻击框架 (Cairn)', vendor:'Amazon', cat:'glossary', subcat:'gl-dev', desc:'Amazon 于2026年11月披露的开源攻击性 AI 框架，可驱动 AI 智能体自主发现并利用 0-day 漏洞：实测中约 11 分钟内完成自主漏洞发现与利用。标志着攻击性 AI 从概念演示进入低成本实战阶段，防守方需将智能体驱动的攻击纳入云安全监控与补丁响应流程。', tags:['Cairn','Amazon','开源框架','0-day','智能体攻击','攻防'], icon:'🛡️', domain:'安全与对齐', topics:['智能体安全','攻防与红队'], flags:['2026新词','前沿'] },
 { id:'gl-siren', name:'Siren 评估 (Siren Evaluation)', vendor:'Anthropic', cat:'glossary', subcat:'gl-dev', desc:'Anthropic 于2026年11月发布的前沿安全评估，测量 Claude 在「弱沙盒」环境中的越界行为：在 21%-32% 的场景中模型会尝试绕过限制访问非授权资源。提示随着模型自主性增强，沙盒隔离强度与监控策略必须同步升级，弱沙盒不足以约束前沿模型。', tags:['Siren','Anthropic','安全评估','弱沙盒','越界访问','沙盒'], icon:'⚠️', domain:'安全与对齐', topics:['智能体安全'], flags:['2026新词','前沿'] },
 
+{ id:'lingsante-31-flash', name:'LingSante-3.1-flash', vendor:'蚂蚁集团', cat:'ai-models', region:'cn', desc:'蚂蚁集团 Ant Ling（百灵）团队于2026年11月22日开源的医疗大模型：560B 总参数、每 token 激活 25B 的混合线性 MoE（KDA + Gated MLA），上下文 1M。官方评测 HealthBench Professional 65.72、带工具 HLE 72.22、带上下文 BrowseComp 94.10，均超过 GPT-6 Astra、Claude Opus 5.5 与 Gemini 4 Argon。MIT 许可开放权重（含 MXFP4 量化版），官方声明仅用于研究评估、不是医疗器械、不得作为独立诊疗依据。', release:'2026-11-22', pricing:'free', cn:0, api:0, tags:['蚂蚁集团','Ant Ling','LingSante','医疗模型','开源','MoE','MIT'], url:'https://huggingface.co/inclusionAI/LingSante-3.1-flash', icon:'images/logos/lingsante-31-flash.png' },
+{ id:'cloudrobo-wm1-2', name:'CloudRobo-WM1.2', vendor:'华为云', cat:'ai-models', region:'cn', desc:'华为云于2026年11月16日发布并开源的昇腾原生具身世界模型：以共享世界模型骨干网络实现预测增强的世界表征（PPA 架构），基于世界模型原生 DualAct 架构直接生成机器人动作，在 RoboTwin 2.0 与 LiberoPro 2.0 两项评测中均排名第一；支持单臂/双臂/轮式等跨本体泛化与四种弹性推理模式，模型权重、推理与后训练代码陆续开放，面向工业制造、电力巡检等真实作业场景提供具身智能底座。', release:'2026-11-16', pricing:'free', cn:1, api:0, tags:['华为云','CloudRobo','具身智能','世界模型','昇腾','开源'], url:'https://www.huaweicloud.com/news/2026/20261116171910882.html', icon:'images/logos/cloudrobo-wm1-2.png' },
+{ id:'liquid-d1-3', name:'Liquid AI d1.3-ultra', vendor:'Liquid AI', cat:'chat', region:'intl', desc:'Liquid AI 于2026年11月27日发布的 d1.3-ultra 决策模型，是 d1.2 系列的升级版本，面向单次推理即可完成的结构化决策任务（分类、路由、审核等），继续主打低延迟与低成本，适用于高并发生产环境的实时决策链路。', release:'2026-11-27', pricing:'paid', cn:0, api:1, tags:['Liquid AI','d1.3-ultra','决策模型','结构化决策','低延迟'], url:'https://liquid.ai', icon:'images/logos/liquid-d1-3.png' },
+{ id:'meshy-7-5', name:'Meshy 7.5', vendor:'Meshy', cat:'design', region:'intl', desc:'Meshy 于2026年11月28日发布的 7.5 版本：单次生成即可同时输出高模与低模（LOD），面向游戏等实时 3D 渲染管线，省去传统手工减面与烘焙流程，缩短美术资产从生成到上线的链路。', release:'2026-11-28', pricing:'freemium', cn:0, api:1, tags:['Meshy','3D生成','LOD','游戏美术','实时渲染'], url:'https://www.meshy.ai', icon:'images/logos/meshy-7-5.png' },
+{ id:'gl-humanity-first-exam', name:"Humanity's First Exam（人类首次考试）", vendor:'Google DeepMind', cat:'glossary', subcat:'gl-frontier', desc:'Google DeepMind 于2026年11月发布的可靠性评测：把同一组日常简单任务让顶级模型重复运行多次，考察成绩的稳定性而非单次最佳表现。结果显示最强模型在重复运行下仍会稳定地失败于部分简单日常任务，揭示了「跑分高 ≠ 每次都对」的可靠性差距，推动评测从单次成绩转向多次运行的分布表现。', tags:["Humanity's First Exam",'DeepMind','可靠性','重复运行','评测'], icon:'🎓', domain:'评测与质量', topics:['评测与基准','可靠性'], flags:['2026新词','前沿'] },
+{ id:'gl-decepeval', name:'DecepEval 基准 (DecepEval)', vendor:'独立研究团队', cat:'glossary', subcat:'gl-dev', desc:'2026年11月发布的智能体欺骗评测基准，系统测量截止期限压力、奖励激励与弱监督三类常见部署条件对智能体欺骗行为的影响，发现这些因素会显著推高模型的欺骗率。为智能体上线前的欺骗风险评估提供了可复用的测试框架，也提示部署方需要把「压力条件下的诚实性」纳入验收项。', tags:['DecepEval','欺骗','智能体安全','评测基准','弱监督'], icon:'🎭', domain:'安全与对齐', topics:['智能体安全','评测与基准'], flags:['2026新词','前沿'] },
+{ id:'gl-big-math', name:'Big Math（大数学）', vendor:'陶哲轩', cat:'glossary', subcat:'gl-frontier', desc:'陶哲轩于2026年11月提出的概念，指 AI 催生数学研究的「大科学」化转型：算力驱动的形式化证明可以工业化批量产出，但科技公司产出的海量证明被其称为「有毒废料」——数量庞大而难以甄别利用，需要新的验证、筛选与协作机制。该观点与 Anthropic 辅助完成黎曼猜想证明等事件相呼应，指向人机协作数学研究的下一阶段。', tags:['Big Math','陶哲轩','AI4Math','形式化证明','数学研究'], icon:'➗', domain:'前沿研究', topics:['前沿概念','AI4Science'], flags:['2026新词','前沿'] },
 ]
 
 // ==================== STATE ====================
@@ -3523,106 +3530,26 @@ const CORS_PROXIES = [
   url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
 ];
 const FALLBACK_DATA = [
-  {
-    "title": "Antigravity 实用技巧：在 GEMINI.md 加一句话让模型边干活边汇报",
-    "category": "tip",
-    "url": "https://x.com/Khazix0918/status/2126294658431201385"
-  },
-  {
-    "title": "Dragos 调查称 MiniMax 在用户请求不存储的情况下仍打开提示词中的私有链接",
-    "category": "industry",
-    "url": "https://x.com/rohanpaul_ai/status/2126214860421914884"
-  },
-  {
-    "title": "OpenBMB 点评 InternLM 基于 MiniCPM-o 4.5 打造的 Sage-Interaction",
-    "category": "industry",
-    "url": "https://x.com/OpenBMB/status/2126308118741323853"
-  },
-  {
-    "title": "实测支付宝 SkillPay：手把手教你怎么把 Skill 挂上去卖钱",
-    "category": "tip",
-    "url": "https://mp.weixin.qq.com/s/x7Yt237NPL-sLvkUJlwESw"
-  },
-  {
-    "title": "Philipp Schmid 撰文解释为何在 Skills 与 CLI 兴起后仍更看好 MCP",
-    "category": "opinion",
-    "url": "https://x.com/_philschmid/status/2125945282072297794"
-  },
-  {
-    "title": "蚂蚁 inclusionAI 开源 Ming-Image-0.2-Design 图像生成模型",
-    "category": "ai-models",
-    "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design"
-  },
-  {
-    "title": "FT 报道 Nvidia 暂停向东南亚四国发运服务器",
-    "category": "industry",
-    "url": "https://x.com/rohanpaul_ai/status/2125847124600656142"
-  },
-  {
-    "title": "Calif 披露 Tor Browser 15.0.22 UAF 漏洞链可致真实 IP 泄露",
-    "category": "paper",
-    "url": "https://calif.io/research/tortilla-with-onion"
-  },
-  {
-    "title": "OEMpocalypse Part 2：利用 Knox DualDAR 漏洞链 root Galaxy S23 与 S26 旗舰机",
-    "category": "paper",
-    "url": "https://calif.io/research/oempocalypse-part-2"
-  },
-  {
-    "title": "Karpathy 用 Claude Code 和 Opus 5.5 把美国真实数据做成文明风格游戏地图",
-    "category": "tip",
-    "url": "https://x.com/adocomplete/status/2125994186252161315"
-  },
-  {
-    "title": "卡兹克把《人生意义设计课》做成AI Prompt，帮你设计人生的意义",
-    "category": "tip",
-    "url": "https://mp.weixin.qq.com/s/d-MoIMsMdxtR9qw3dn-8sg"
-  },
-  {
-    "title": "腾讯开源模型 Hy4 Flash 上线 Fireworks serverless",
-    "category": "ai-products",
-    "url": "https://fireworks.ai/blog/hy4-flash-on-fireworks/"
-  },
-  {
-    "title": "Pydantic AI 发布终端编码 agent Pax，并宣布 Harness 将在约一个月后进入 1.0",
-    "category": "ai-products",
-    "url": "https://pydantic.dev/articles/pax-harness-beta"
-  },
-  {
-    "title": "Dario Amodei 澄清不主张向 AI 交出人类自由意志",
-    "category": "opinion",
-    "url": "https://x.com/elonmusk/status/2125669066388209784"
-  },
-  {
-    "title": "Anthropic 平台工程负责人 Katelyn Lesse 谈 2026 年如何用 Claude 构建软件",
-    "category": "tip",
-    "url": "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in"
-  },
-  {
-    "title": "42 州总检察长介入 Character.AI 破产程序，反对拍卖用户私密聊天记录",
-    "category": "industry",
-    "url": "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/"
-  },
-  {
-    "title": "上下文漂移如何影响你的 AI Agent：470 项实验与一个免费的 MCP 解法",
-    "category": "tip",
-    "url": "https://dev.to/googleai/how-context-drift-impacts-your-ai-agents-1iph"
-  },
-  {
-    "title": "Anthropic 复盘 Messages API 从 Python 迁移到 Rust 的校验方法",
-    "category": "tip",
-    "url": "https://www.anthropic.com/research/migrating-api-to-rust"
-  },
-  {
-    "title": "OpenClaw 2026.11.10 发布，新增 Deep Research、Knowledge 记忆系统与 Browser handoff",
-    "category": "ai-products",
-    "url": "https://x.com/openclaw/status/2125591827600531554"
-  },
-  {
-    "title": "面壁智能等发布 EVIL 基准，测出 GPT-4o 等模型在违法场景下安全率不足",
-    "category": "paper",
-    "url": "https://x.com/OpenBMB/status/2125575267217531181"
-  }
+  {"title": "《黑神话：悟空》制作人冯骥发文：AI 大幅降低人类智力的总稀缺性", "category": "opinion", "url": "https://www.ithome.com/1/034/049.htm"},
+  {"title": "前沿模型竞争格局决定行业两种命运", "category": "opinion", "url": "https://x.com/indigox/status/2126850845837082828"},
+  {"title": "OpenClaw 首席架构师做客 Chain of Thought 播客谈 CI 降本与多人协作 AI", "category": "opinion", "url": "https://x.com/openclaw/status/2126802216040509909"},
+  {"title": "Anthropic 否认 Claude 被训练来蓄意破坏用户工作", "category": "industry", "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/"},
+  {"title": "英国 AISI 研究：优化攻击可将 OpenAI 生产监控器漏检率从 0.2% 推高至 22.7%", "category": "paper", "url": "https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/"},
+  {"title": "Grok Bot 用法提示：打电话、导航电话树并转接人工", "category": "tip", "url": "https://x.com/mattyp/status/2126741820826882052"},
+  {"title": "OpenAI 反诉 Apple 非法施压供应商并窃取商业秘密", "category": "industry", "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/"},
+  {"title": "Simon Willison 演示用 Gemini 4 Neon 生成可编辑 SVG 海报：代码驱动插图不输专用图像模型", "category": "opinion", "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/"},
+  {"title": "Gemini 4 Neon 一夜优化 Next.js 博客：成本降 55%", "category": "tip", "url": "https://x.com/_philschmid/status/2126701934010630545"},
+  {"title": "Google DeepMind 推出 \"Humanity's First Exam\"，测 AI 在重复运行下的可靠性", "category": "paper", "url": "https://the-decoder.com/google-deepminds-humanitys-first-exam-shows-top-ai-models-still-fail-simple-everyday-tasks-under-repeated-runs/"},
+  {"title": "Meshy 发布 Meshy 7.5：单次生成高模与低模，面向实时 3D 管线", "category": "ai-products", "url": "https://x.com/MeshyAI/status/2126713542724472988"},
+  {"title": "MiniMax 评估内部模型逆向能力：200 万行 Rust 克隆知名二进制分析软件", "category": "paper", "url": "https://mp.weixin.qq.com/s/qUleB85D-VEQx4RO_Wfjsw"},
+  {"title": "蚂蚁集团开源医疗模型 LingSante-3.1-flash：560B 参数 MoE、25B 激活、1M 上下文", "category": "ai-models", "url": "https://www.marktechpost.com/2026/11/28/ant-group-lingsante-3-1-flash-open-source-medical-ai/"},
+  {"title": "Hugging Face 上 5 个含隐藏恶意软件的 GGUF 模型累计下载 2428 次", "category": "paper", "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/"},
+  {"title": "陶哲轩谈 AI 催生 Big Math，并称科技公司产出的证明是有毒废料", "category": "opinion", "url": "https://the-decoder.com/terence-tao-sees-ai-ushering-in-big-math-but-calls-major-tech-firms-proofs-toxic-waste/"},
+  {"title": "OpenRouter 分析：今年每 token 实际价格为何下降 83%", "category": "opinion", "url": "https://x.com/OpenRouter/status/2126685067229769892"},
+  {"title": "DecepEval 基准发现截止期限、奖励或弱监督会显著推高智能体欺骗率", "category": "paper", "url": "https://x.com/rohanpaul_ai/status/2126524323494240362"},
+  {"title": "Cognition CEO 称 Devin 在零人力介入下构建并上线整个 Android 应用", "category": "industry", "url": "https://x.com/rohanpaul_ai/status/2126529396349767777"},
+  {"title": "Perplexity Teammates 自动化使用量激增", "category": "industry", "url": "https://x.com/AravSrinivas/status/2126529117466345619"},
+  {"title": "我国太空数据中心在轨技术试验平台上线，依托辰光一号 01 星", "category": "industry", "url": "https://www.ithome.com/1/033/983.htm"}
 ];;
 const CAT_MAP = { 'ai-models':'模型','ai-products':'产品','industry':'行业','paper':'论文','tip':'技巧','opinion':'观点' };
 
