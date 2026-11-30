@@ -1,16 +1,16 @@
 {
-  "lastRun": "2026-11-29T09:39:35+08:00",
-  "status": "ok",
-  "message": "每日更新完成",
-  "added": 7,
+  "lastRun": "2026-11-30T09:47:22+08:00",
+  "status": "partial",
+  "message": "每日更新完成：AIHOT 24h窗口为空改用7d窗口取20条新闻；新增 SenseNova Loop-9B 与术语 Loop Scaling；2个logo抓取失败保留emoji(gpt-6-cyber/tokeneconomizer)",
+  "added": 2,
   "failedStep": "",
-  "date": "2026-11-29",
-  "tools": 720,
+  "date": "2026-11-30",
+  "tools": 722,
   "duplicateIds": 0,
   "fields": {
-    "release": 194,
-    "pricing": 274,
-    "cn": 373,
-    "api": 173
+    "release": 195,
+    "pricing": 275,
+    "cn": 374,
+    "api": 174
   }
 }
