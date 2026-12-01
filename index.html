@@ -2416,7 +2416,7 @@ function iconHtml(icon, fallback) {
 }
 
 // ===== 更新日期:每日更新时只需修改此变量 =====
-var NAV_UPDATE_DATE = '2026-11-30';
+var NAV_UPDATE_DATE = '2026-12-01';
 (function(){
   var el1 = document.getElementById('navUpdateDate');
   var el2 = document.getElementById('footUpdateDate');
@@ -2471,6 +2471,12 @@ const TOOLS = [
 { id:'sage-interaction', name:'Sage-Interaction', vendor:'上海人工智能实验室（InternLM）', cat:'voice', region:'cn', desc:'上海人工智能实验室 InternLM 团队于 2026年11月23日开源的 9B 全双工音视频交互模型，基于 OpenBMB MiniCPM-o 4.5 构建（SigLip2 视觉编码器 + Whisper-medium 音频编码器 + Qwen3-8B 主干 + CosyVoice2 语音解码器）。支持流式音视频输入与实时语音输出，可被随时打断并先应声再继续，能区分背景闲聊与对它说的话；遇到需要长推理的任务会异步派给后台大模型（OpenAI 兼容接口），结果回来后再融入对话。官方自测 FD-Bench v1.5 交互质量 80.73 分（对比八模型第一），轮次切换延迟 1.29 秒。代码与权重均以 Apache 2.0 开放，托管于 GitHub/Hugging Face/ModelScope。', release:'2026-11-23', pricing:'free', cn:0, api:0, tags:['InternLM','上海AI实验室','全双工','语音','开源','MiniCPM-o 4.5','Apache 2.0'], url:'https://github.com/InternLM/Sage-Interaction', icon:'images/logos/sage-interaction.png' },
 { id:'deepl-aure-v2', name:'DeepL Aure v2', vendor:'DeepL', cat:'audio', region:'intl', desc:'DeepL 于 2026年11月26日在东京 Unmute Summit 发布的语音翻译模型，称公司迄今最快的语音 AI 翻译模型：端到端语音到语音架构省去转写、翻译、语音生成分段环节，通过强化学习决定听取多少上下文后开始翻译，中位翻译延迟较前代降低约 50%。首发支持日、英、德、法、西、韩 6 种语言，已上线 DeepL Voice 在线会议、面对面交流与 Voice API；官方称 10 个语种对质量均高于 6 个对比系统，英日翻译错误较 Google Gemini 3.5 Live Translate 少 32%。', release:'2026-11-26', pricing:'freemium', cn:0, api:1, tags:['DeepL','Aure v2','语音翻译','实时翻译','Voice API','翻译'], url:'https://www.deepl.com/en/press-release/aure-v2', icon:'images/logos/deepl-aure-v2.png' },
 { id:'lingbot-navi', name:'LingBot-Navi', vendor:'蚂蚁灵波（Robbyant）', cat:'agent', region:'cn', desc:'蚂蚁集团旗下具身智能公司 Robbyant（蚂蚁灵波）于 2026年11月27日开源的机器人导航模型，以可跨任务复用的三维空间记忆为核心：机器人按自然语言指令寻找目标、规划路径，无需预先建图，在探索过程中自行构建包含场景布局、物体位置与可通行路径的记忆，并将三维表面位置与视觉语言特征配对以定位视野外目标。设计为端侧运行，图像与请求留在本地；配套发布的流式三维建图模型 LingBot-Map 2.0 新增 Refine 机制，在 VBR 基准最长 5.2 公里路线中将平均轨迹误差从 31.12 米降至 4.72 米。', release:'2026-11-27', pricing:'free', cn:1, api:0, tags:['蚂蚁','Robbyant','灵波','具身智能','机器人导航','开源','空间记忆'], url:'https://technology.robbyant.com/lingbot-navi', icon:'images/logos/lingbot-navi.png' },
+  { id:'olmicro', name:'Ai2 Olmicro', vendor:'Ai2（Allen Institute for AI）', cat:'chat', region:'intl', desc:'Ai2 于 2026年11月30日发布的全开源混合架构小模型套件，含 275M 至 2.7B 共五个尺寸，主打低资源设备的本地推理与开放研究，权重完全开放，适合端侧智能体与离线场景。', release:'2026-11-30', pricing:'free', cn:0, api:0, tags:['Ai2','Olmicro','小模型','混合架构','开放权重','端侧','开源'], url:'https://allenai.org/blog/olmicro', icon:'images/logos/olmicro.png' },
+  { id:'mistral-multimodal-embed', name:'Mistral Multimodal Embed（Clipstral）', vendor:'Mistral AI', cat:'tool', region:'intl', desc:'Mistral 于 2026年11月30日发布的开源多模态嵌入模型（Clipstral），支持图文联合嵌入表示，面向 RAG 检索增强、语义搜索与多模态检索场景，权重开源可自托管。', release:'2026-11-30', pricing:'free', cn:0, api:0, tags:['Mistral','Clipstral','多模态嵌入','Embedding','RAG','开源'], url:'https://mistral.ai/news/mistral-multimodal-embed/', icon:'images/logos/mistral-multimodal-embed.png' },
+  { id:'seed-audio-15', name:'Seed Audio 1.5', vendor:'字节跳动 Seed', cat:'audio', region:'cn', desc:'字节 Seed 于 2026年11月29日正式发布的音频生成模型升级版，支持以视频为参考生成音频、音频分轨输出，单次生成最长可达 6 分钟，推动音频创作走向专业化生产。', release:'2026-11-29', pricing:'freemium', cn:1, api:1, tags:['字节跳动','Seed','音频生成','视频参考','音频分轨','长音频'], url:'https://seed.bytedance.com/zh', icon:'images/logos/seed-audio-15.png' },
+  { id:'hy-mt3', name:'Hy-MT3', vendor:'腾讯混元', cat:'chat', region:'cn', desc:'腾讯混元 2026年11月24日开源的第三代多语言翻译模型，提供 1.8B、7B 与 30B-A3B 三种规格，支持语种从 38 种扩展至 102 种，针对游戏本地化与图片翻译场景优化。', release:'2026-11-24', pricing:'free', cn:1, api:1, tags:['腾讯混元','Hy-MT3','翻译','多语言','102语种','开源'], url:'https://hunyuan.tencent.com/', icon:'images/logos/hy-mt3.png' },
+  { id:'minimax-h3-highspeed', name:'MiniMax H3-Highspeed', vendor:'MiniMax', cat:'video', region:'cn', desc:'MiniMax 于 2026年11月26日上线的高速视频生成模型，支持 768P 与 480P 输出，按输出秒数计费，主打低成本快速生成，可通过 MiniMax 开放平台 API 调用。', release:'2026-11-26', pricing:'paid', cn:1, api:1, tags:['MiniMax','H3-Highspeed','视频生成','高速','768P','API'], url:'https://www.minimaxi.com/', icon:'images/logos/minimax-h3-highspeed.png' },
+  { id:'minimax-h3-lite', name:'MiniMax H3-Lite', vendor:'MiniMax', cat:'video', region:'cn', desc:'MiniMax 于 2026年11月26日上线的轻量版视频生成模型，支持 768P 与 480P 输出，按输出秒数计费，成本较标准版更低，适合大批量短视频生产场景，可通过 MiniMax 开放平台 API 调用。', release:'2026-11-26', pricing:'paid', cn:1, api:1, tags:['MiniMax','H3-Lite','视频生成','轻量','低成本','API'], url:'https://www.minimaxi.com/', icon:'images/logos/minimax-h3-lite.png' },
 { id:'gl-spatial-memory', name:'空间记忆 (Spatial Memory)', vendor:'Spatial Memory', cat:'glossary', subcat:'gl-frontier', desc:'具身智能体在探索物理世界过程中自主构建、并可在后续任务中复用的三维场景记忆：包含场景布局、物体位置与可通行路径等信息，并把三维表面位置与视觉语言特征配对，从而定位视野外的目标。与传统「每次任务前重新建图」的导航方式不同，空间记忆让机器人按自然语言找物、规划路径时无需预先建图，是具身导航从一次性演示走向长时任务的关键能力。蚂蚁灵波开源的 LingBot-Navi 即以可跨任务复用的空间记忆为核心设计。', tags:['具身智能','机器人','导航','空间记忆','开源'], icon:'🗺️', domain:'多模态与具身', topics:['具身智能'], flags:['2026新词','前沿'] },
 { id:'gl-agentic-commerce', name:'Agentic Commerce (智能体商务)', vendor:'Agentic Commerce', cat:'glossary', subcat:'gl-frontier', desc:'由 AI 智能体代表用户完成商品发现、决策与支付的新商务形态：购物流程从「人浏览网页下单」变为「用户一句话委托，Agent 检索、比价、下单并完成支付」。典型形态包括支持 Agent 原生支付的协议（如 Agent Pay / ACP 类方案）、Skill/插件商品化商店（如支付宝 SkillPay 的买断制与订阅制售卖），以及面向 Agent 的按量计费（Machine Pay）。它把支付、结算与信任机制前置到 Agent 链路中，被视为 Agent 经济的核心基础设施。', tags:['Agentic Commerce','Agent支付','技能经济','SkillPay','Machine Pay','商业生态'], icon:'💳', domain:'产业与生态', topics:['标准协议'], flags:['2026新词','热门'] },
 { id:'ming-image-02-design', name:'Ming-Image-0.2-Design', vendor:'蚂蚁 inclusionAI', cat:'image', region:'cn', desc:'蚂蚁 inclusionAI 于 2026年11月25日在 Hugging Face 发布并开源的图像生成模型 Ming-Image-0.2-Design，改进复杂构图、光照和文字渲染能力，可用于电商主图、UI 设计稿和空间效果图等设计出图场景，权重开放可自部署。', release:'2026-11-25', pricing:'free', cn:0, api:0, tags:['开源','蚂蚁','inclusionAI','图像生成','设计出图','文字渲染','Ming'], url:'https://huggingface.co/inclusionAI/Ming-Image-0.2-Design', icon:'images/logos/ming-image-02-design.png' },
@@ -3189,6 +3195,7 @@ const TOOLS = [
 { id:'gl-humanity-first-exam', name:"Humanity's First Exam（人类首次考试）", vendor:'Google DeepMind', cat:'glossary', subcat:'gl-frontier', desc:'Google DeepMind 于2026年11月发布的可靠性评测：把同一组日常简单任务让顶级模型重复运行多次，考察成绩的稳定性而非单次最佳表现。结果显示最强模型在重复运行下仍会稳定地失败于部分简单日常任务，揭示了「跑分高 ≠ 每次都对」的可靠性差距，推动评测从单次成绩转向多次运行的分布表现。', tags:["Humanity's First Exam",'DeepMind','可靠性','重复运行','评测'], icon:'🎓', domain:'评测与质量', topics:['评测与基准','可靠性'], flags:['2026新词','前沿'] },
 { id:'gl-decepeval', name:'DecepEval 基准 (DecepEval)', vendor:'独立研究团队', cat:'glossary', subcat:'gl-dev', desc:'2026年11月发布的智能体欺骗评测基准，系统测量截止期限压力、奖励激励与弱监督三类常见部署条件对智能体欺骗行为的影响，发现这些因素会显著推高模型的欺骗率。为智能体上线前的欺骗风险评估提供了可复用的测试框架，也提示部署方需要把「压力条件下的诚实性」纳入验收项。', tags:['DecepEval','欺骗','智能体安全','评测基准','弱监督'], icon:'🎭', domain:'安全与对齐', topics:['智能体安全','评测与基准'], flags:['2026新词','前沿'] },
 { id:'gl-big-math', name:'Big Math（大数学）', vendor:'陶哲轩', cat:'glossary', subcat:'gl-frontier', desc:'陶哲轩于2026年11月提出的概念，指 AI 催生数学研究的「大科学」化转型：算力驱动的形式化证明可以工业化批量产出，但科技公司产出的海量证明被其称为「有毒废料」——数量庞大而难以甄别利用，需要新的验证、筛选与协作机制。该观点与 Anthropic 辅助完成黎曼猜想证明等事件相呼应，指向人机协作数学研究的下一阶段。', tags:['Big Math','陶哲轩','AI4Math','形式化证明','数学研究'], icon:'➗', domain:'前沿研究', topics:['前沿概念','AI4Science'], flags:['2026新词','前沿'] },
+  { id:'gl-dynamic-intel-cap', name:'动态智能上限 (Dynamic Intelligence Cap)', vendor:'OpenAI / Anthropic', cat:'glossary', subcat:'gl-dev', desc:'2026年11月底由 OpenAI（Altman、Brockman）与 Anthropic（Amodei）先后提出的 AI 治理概念：不主张一刀切暂停训练，而是针对超级智能按能力阈值设置可动态调整的智能上限，并要求企业按阈值证明安全保障，是「放缓前沿（pacing the frontier）」讨论中的核心政策主张。', tags:['动态智能上限','Dynamic Intelligence Cap','超级智能','AI治理','放缓前沿'], icon:'🎚️', domain:'安全与对齐', topics:['AI安全'], flags:['2026新词','前沿'] },
 ]
 
 // ==================== STATE ====================
@@ -3532,26 +3539,26 @@ const CORS_PROXIES = [
   url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
 ];
 const FALLBACK_DATA = [
+  {"title": "继 Anthropic 之后，OpenAI 奥尔特曼与布罗克曼呼吁为超级智能设动态上限", "category": "opinion", "url": "https://www.ithome.com/1/034/759.htm"},
+  {"title": "Google Antigravity 负责人 Varun Mohan 谈智能体如何重塑软件工程", "category": "opinion", "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/"},
+  {"title": "Claude projects 在 Team 和 Enterprise 套餐开启 beta", "category": "ai-products", "url": "https://claude.com/blog/claude-projects-beta-on-team-and-enterprise"},
+  {"title": "METR 试点测量固定研究任务上的 AI 提升：Fable 5 较 Opus 4.6 达约 2 倍改善", "category": "paper", "url": "https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/"},
+  {"title": "Cursor 桌面端更名为 Grok Build，品牌统一但保留 Cursor 标志", "category": "industry", "url": "https://x.com/build/status/2127470306210312323"},
+  {"title": "GitHub Copilot code review 重建 Lite 与 Balanced 档位并推出新 Max 档", "category": "ai-products", "url": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review/"},
+  {"title": "Philipp Schmid 解析 Agent Swarm 的四个核心组件与 /swarm 实践用法", "category": "tip", "url": "https://x.com/_philschmid/status/2127436989637251123"},
+  {"title": "Ai2 发布全开源混合架构小模型套件 Olmicro，含 275M 至 2.7B 五个尺寸", "category": "ai-models", "url": "https://allenai.org/blog/olmicro"},
+  {"title": "Apple 与多家新闻机构合作扩展 Siri AI 回答中的新闻内容", "category": "industry", "url": "https://www.apple.com/newsroom/2026/11/apple-partnerships-expand-access-to-news-content-in-siri-ai-responses/"},
+  {"title": "Mistral 发布开源多模态嵌入模型 Mistral Multimodal Embed（Clipstral）", "category": "ai-models", "url": "https://mistral.ai/news/mistral-multimodal-embed/"},
+  {"title": "Dario Amodei 提出五项前沿 AI 立法原则并披露 Anthropic 自愿安全行动", "category": "opinion", "url": "https://www.darioamodei.com/post/we-must-pace-the-frontier-part-2"},
+  {"title": "Recraft 插件接入 ChatGPT 实测：SVG 文件、样式与编辑用法指南", "category": "tip", "url": "https://www.recraft.ai/blog/how-to-use-recraft-in-chatgpt"},
+  {"title": "字节 Seed 发布 Seed Audio 1.5，支持视频参考、音频分轨与 6 分钟长生成", "category": "ai-models", "url": "https://seed.bytedance.com/zh/blog/%E4%BB%8E%E9%9F%B3%E9%A2%91%E5%88%9B%E4%BD%9C%E8%B5%B0%E5%90%91%E4%B8%93%E4%B8%9A%E7%94%9F%E4%BA%A7-seed-audio-1-5-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83"},
   {"title": "MiniMax 评估内部模型逆向能力：200 万行 Rust 克隆知名二进制分析软件", "category": "paper", "url": "https://mp.weixin.qq.com/s/qUleB85D-VEQx4RO_Wfjsw"},
   {"title": "Antigravity 实用技巧：在 GEMINI.md 加一句话让模型边干活边汇报", "category": "tip", "url": "https://x.com/Khazix0918/status/2126294658431201385"},
   {"title": "Dragos 调查称 MiniMax 在用户请求不存储的情况下仍打开提示词中的私有链接", "category": "industry", "url": "https://x.com/rohanpaul_ai/status/2126214860421914884"},
   {"title": "OpenBMB 点评 InternLM 基于 MiniCPM-o 4.5 打造的 Sage-Interaction", "category": "industry", "url": "https://x.com/OpenBMB/status/2126308118741323853"},
   {"title": "实测支付宝 SkillPay：手把手教你怎么把 Skill 挂上去卖钱", "category": "tip", "url": "https://mp.weixin.qq.com/s/x7Yt237NPL-sLvkUJlwESw"},
   {"title": "Philipp Schmid 撰文解释为何在 Skills 与 CLI 兴起后仍更看好 MCP", "category": "opinion", "url": "https://x.com/_philschmid/status/2125945282072297794"},
-  {"title": "蚂蚁 inclusionAI 开源 Ming-Image-0.2-Design 图像生成模型", "category": "ai-models", "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design"},
-  {"title": "FT 报道 Nvidia 暂停向东南亚四国发运服务器", "category": "industry", "url": "https://x.com/rohanpaul_ai/status/2125847124600656142"},
-  {"title": "Calif 披露 Tor Browser 15.0.22 UAF 漏洞链可致真实 IP 泄露", "category": "paper", "url": "https://calif.io/research/tortilla-with-onion"},
-  {"title": "OEMpocalypse Part 2：利用 Knox DualDAR 漏洞链 root Galaxy S23 与 S26 旗舰机", "category": "paper", "url": "https://calif.io/research/oempocalypse-part-2"},
-  {"title": "Karpathy 用 Claude Code 和 Opus 5.5 把美国真实数据做成文明风格游戏地图", "category": "tip", "url": "https://x.com/adocomplete/status/2125994186252161315"},
-  {"title": "卡兹克把《人生意义设计课》做成AI Prompt，帮你设计人生的意义", "category": "tip", "url": "https://mp.weixin.qq.com/s/d-MoIMsMdxtR9qw3dn-8sg"},
-  {"title": "腾讯开源模型 Hy4 Flash 上线 Fireworks serverless", "category": "ai-products", "url": "https://fireworks.ai/blog/hy4-flash-on-fireworks/"},
-  {"title": "Pydantic AI 发布终端编码 agent Pax，并宣布 Harness 将在约一个月后进入 1.0", "category": "ai-products", "url": "https://pydantic.dev/articles/pax-harness-beta"},
-  {"title": "Dario Amodei 澄清不主张向 AI 交出人类自由意志", "category": "opinion", "url": "https://x.com/elonmusk/status/2125669066388209784"},
-  {"title": "Anthropic 平台工程负责人 Katelyn Lesse 谈 2026 年如何用 Claude 构建软件", "category": "tip", "url": "https://newsletter.pragmaticengineer.com/p/how-anthropic-builds-software-in"},
-  {"title": "42 州总检察长介入 Character.AI 破产程序，反对拍卖用户私密聊天记录", "category": "industry", "url": "https://techcrunch.com/2026/11/25/state-ags-fight-character-ais-plan-to-auction-off-users-private-chats/"},
-  {"title": "上下文漂移如何影响你的 AI Agent：470 项实验与一个免费的 MCP 解法", "category": "tip", "url": "https://dev.to/googleai/how-context-drift-impacts-your-ai-agents-1iph"},
-  {"title": "Anthropic 复盘 Messages API 从 Python 迁移到 Rust 的校验方法", "category": "tip", "url": "https://www.anthropic.com/research/migrating-api-to-rust"},
-  {"title": "OpenClaw 2026.11.10 发布，新增 Deep Research、Knowledge 记忆系统与 Browser handoff", "category": "ai-products", "url": "https://x.com/openclaw/status/2125591827600531554"}
+  {"title": "蚂蚁 inclusionAI 开源 Ming-Image-0.2-Design 图像生成模型", "category": "ai-models", "url": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design"}
 ];;
 const CAT_MAP = { 'ai-models':'模型','ai-products':'产品','industry':'行业','paper':'论文','tip':'技巧','opinion':'观点' };
 
