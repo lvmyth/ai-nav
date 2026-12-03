@@ -2416,7 +2416,7 @@ function iconHtml(icon, fallback) {
 }
 
 // ===== 更新日期:每日更新时只需修改此变量 =====
-var NAV_UPDATE_DATE = '2026-12-02';
+var NAV_UPDATE_DATE = '2026-12-03';
 (function(){
   var el1 = document.getElementById('navUpdateDate');
   var el2 = document.getElementById('footUpdateDate');
@@ -2466,6 +2466,13 @@ var NAV_UPDATE_DATE = '2026-12-02';
 })();
 
 const TOOLS = [
+{ id:'gemini-4-live', name:'Gemini 4 Live（含 Live Translate）', vendor:'Google DeepMind', cat:'voice', region:'intl', desc:'Google DeepMind 于 2026年12月2日发布的原生实时语音模型系列（含 Gemini 4 Live 与 Gemini 4 Live Translate）：实时对话模型将首音频延迟降至 0.39 秒（前代 3.8 Live 为 1 秒以上），高思考档位 Tau Voice v2 得分 79.6%（前代 65.1%），新增定制语音复刻与主动视频能力——持续分析摄像头/屏幕画面，在关键变化时主动开口提示。Live Translate 支持 70 多种语言实时互译，译文起播延迟从 3 秒以上压缩至 2 秒内，新增自动回声消除。已登陆 Gemini App、Antigravity、Google AI Studio 与 Gemini Live API（含 2000 多种预设生产级语音），并陆续推向 Google 翻译、Google Meet 与 12 月 10 日发售的内置 Gemini 智能眼镜。', release:'2026-12-02', pricing:'freemium', cn:0, api:1, tags:['Google','Gemini','Live API','实时语音','实时翻译','主动视频','语音助手'], url:'https://ai.google.dev/gemini-api/docs/live', icon:'images/logos/gemini-4-live.png' },
+{ id:'molmo-web-2', name:'MolmoWeb 2', vendor:'Ai2（Allen Institute for AI）', cat:'agent', region:'intl', desc:'Ai2 于 2026年12月2日发布的开源视觉网页智能体（Visual Web Agent）模型系列：提供 4B 到 27B 三种规模的模型权重、训练数据、训练代码与数据生成管线，通过强化学习（RL）提升长程网页浏览与操作能力，延续其 Molmo 开源多模态系列路线，面向真实网页任务的智能体研究全面开放。', release:'2026-12-02', pricing:'free', cn:0, api:0, tags:['Ai2','MolmoWeb','视觉智能体','网页浏览','强化学习','开源','开放权重'], url:'https://allenai.org/blog/molmoweb2', icon:'images/logos/molmo-web-2.png' },
+{ id:'mistral-content-authenticity', name:'Mistral 内容标记与检测', vendor:'Mistral AI', cat:'tool', region:'intl', desc:'Mistral 于 2026年12月2日在其产品与推理层上线的生成内容标记与检测能力：采用水印与符合 C2PA 规范的元数据（含数字签名和时间戳）两层独立技术，同步提供检测 API 与公开检测页面 mistral.ai/verify。Vibe 用户默认开启标记（OCR 与语音转录模型除外），Studio 与 API 用户默认关闭、可按调用选择启用；SaaS 客户无需配置即可使用，自托管客户需自行管理水印密钥与证书。', release:'2026-12-02', pricing:'freemium', cn:0, api:1, tags:['Mistral','内容标记','水印','C2PA','内容溯源','检测API','AI安全'], url:'https://mistral.ai/news/content-authenticity/', icon:'images/logos/mistral-content-authenticity.png' },
+{ id:'safety-nudges', name:'Safety Nudges', vendor:'卡内基梅隆大学（CMU）', cat:'tool', region:'intl', desc:'CMU 团队于 2026年12月2日发布的浏览器扩展：由另一模型供应商的 LLM 实时审查用户与 ChatGPT、Claude 等聊天机器人的对话，按 14 类问题（如过度自信、幻觉、谄媚、拟人化语言）给出可解释的安全提示，帮助用户保持独立判断，是「跨模型互查」式 AI 安全工具的代表。', release:'2026-12-02', pricing:'free', cn:0, api:0, tags:['CMU','Safety Nudges','浏览器扩展','AI安全','幻觉','谄媚','批判性思维'], url:'https://blog.ml.cmu.edu/2026/12/02/safety-nudges-supporting-user-judgment-in-the-age-of-ai-chatbots/', icon:'images/logos/safety-nudges.png' },
+{ id:'gl-paged-experts', name:'Paged Experts (专家权重分页)', vendor:'SGLang', cat:'glossary', subcat:'gl-tech', desc:'SGLang 于 2026年12月2日合入主干的显存优化技术（--enable-paged-experts）：让 MoE 模型的专家权重只在 GPU 显存中保留一部分，其余按需从主机内存或 NVMe 分页加载，计算仍在 GPU 上完成，使总参数超出单卡显存的 MoE 模型也能直接推理。借鉴操作系统虚拟内存分页思想，与 PagedAttention 一脉相承，是「显存不够、存储来凑」路线在专家权重维度的落地，可显著降低大 MoE 模型的部署门槛。', tags:['SGLang','Paged Experts','MoE','显存优化','分页','推理优化','开源'], icon:'📦', domain:'推理与效率', topics:['推理优化'], flags:['2026新词','前沿'] },
+{ id:'gl-memory-trap', name:'记忆陷阱 (Memory Trap)', vendor:'Princeton / Anthropic', cat:'glossary', subcat:'gl-frontier', desc:'Princeton 与 Anthropic 于 2026年12月2日发表的论文提出的智能体记忆安全问题：智能体在无害会话中记下的用户偏好或约定，会泛化到本不该适用的高风险任务中，造成超出用户预期的越界行为。它揭示「记忆」在带来个性化体验的同时会跨上下文扩散，是继提示注入之后智能体长期记忆维度的又一系统性风险，缓解思路包括记忆写入范围约束与读取时的上下文匹配校验等。', tags:['Memory Trap','记忆陷阱','智能体记忆','Anthropic','Princeton','越界行为','安全'], icon:'🪤', domain:'安全与对齐', topics:['智能体安全'], flags:['2026新词','前沿'] },
+{ id:'gl-frontiercs2', name:'FrontierCS 2 基准', vendor:'UC Berkeley BAIR', cat:'glossary', subcat:'gl-frontier', desc:'UC Berkeley BAIR 于 2026年12月2日发布的科研智能体基准（FrontierCS 第二代）：从 48 篇已发表论文的代码仓库中删除核心贡献，要求前沿智能体在五小时内补写并全面超越论文作者的原代码，把「能否复现研究」升级为「能否超越作者」，用于衡量智能体在真实科研代码任务上的能力上限。', tags:['FrontierCS 2','BAIR','基准','科研智能体','代码生成','评测'], icon:'🧪', domain:'评测与质量', topics:['评测与基准'], flags:['2026新词','前沿'] },
 { id:'amazon-ergo', name:'Amazon Ergo', vendor:'亚马逊 AWS', cat:'chat', region:'intl', desc:'亚马逊于 2026年12月1日 AWS re:Invent 大会发布的首款自研开放权重模型：MoE 架构总参数 1.1T，面向长周期智能体任务与软件工程，7 项编程基准居美国开放权重模型第一（Artificial Analysis 智能指数 38 分），内部 AI SWE 基准任务完成率 65.4%。权重开放可下载自部署（vLLM、SGLang 已提供 Day-0 支持），也可经 Amazon Bedrock 调用（运行于 Trainium3，标准模式每秒输出超 400 token，Turbo 模式达 2200），定价每百万 token 输入 $1、输出 $3；官方强调企业数据隐私：经 Bedrock 调用不留存提示词与输出。', release:'2026-12-01', pricing:'freemium', cn:0, api:1, tags:['亚马逊','AWS','Ergo','开放权重','MoE','1.1T','Bedrock','Trainium3','企业智能体'], url:'https://aws.amazon.com/bedrock/', icon:'images/logos/amazon-ergo.png' },
 { id:'step-5', name:'Step 5（正式版）', vendor:'阶跃星辰', cat:'chat', region:'cn', desc:'阶跃星辰于 2026年12月1日正式发布的新一代旗舰基座模型 Step 5（此前 Preview 版已登陆 OpenCode、Qoder 等编程平台并冲进 OpenCode 周总调用量前三）：延续稀疏 MoE 架构，总参数约 600B、激活约 27B，1M token 上下文，面向 AI 编程、软件工程与专业知识工作等智能体场景。Artificial Analysis 综合智能指数 40 分，在已知参数规模低于万亿的参评模型中居全球第一；正式版针对软件工程、工具调用与专业工作流专项优化，显著缓解「雷霆大思考」：整套评测输出 token 较 Preview 减少 38%、单任务加权平均减少 53%（Token Usage 国产模型第一），单任务加权平均 API 成本降低 36%。', release:'2026-12-01', pricing:'paid', cn:1, api:1, tags:['阶跃星辰','Step 5','MoE','600B','Token效率','雷霆大思考','国产'], url:'https://www.stepfun.com', icon:'images/logos/step-5.png' },
 { id:'qwen-audio-31-live', name:'Qwen-Audio-3.1-Live', vendor:'阿里巴巴（千问）', cat:'audio', region:'cn', desc:'阿里千问于 2026年12月1日发布的全双工实时语音模型：可边说边听边干活，用户打断时能立即停下并重新收听，把语音助手从「问答式」推进到「实时对话式」，是 Qwen-Audio 系列的最新升级。', release:'2026-12-01', pricing:'unknown', cn:1, api:0, tags:['千问','Qwen','Audio 3.1 Live','全双工','实时语音','语音助手','阿里'], url:'https://huggingface.co/Qwen', icon:'images/logos/qwen-audio-31-live.png' },
@@ -3546,26 +3553,26 @@ const CORS_PROXIES = [
   url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
 ];
 const FALLBACK_DATA = [
-  {"title": "OpenRouter 实测 RAG 与 CAG 在三种文档规模下的准确率和成本", "category": "paper", "url": "https://openrouter.ai/blog/insights/rag-vs-cag/"},
-  {"title": "OpenRouter 实测 AI token 价格：中位 $0.41/$1.93，缓存与推理设置可降本 72%", "category": "paper", "url": "https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/"},
-  {"title": "Latent Space AI News 汇总：Amazon 发布 1.1T 开放权重模型 Ergo、Anthropic 公布格密码量子算法论文", "category": "ai-models", "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/"},
-  {"title": "Gemini 4 Hydrogen 登陆 Google Antigravity，面向付费用户开放", "category": "ai-products", "url": "https://x.com/antigravity/status/2127893300874977416"},
+  {"title": "SGLang 合入 Paged Experts：让 MoE 模型超出单卡显存也能推理", "category": "ai-products", "url": "https://www.lmsys.org/blog/2026-12-02-paged-experts"},
+  {"title": "CMU 发布 Safety Nudges 浏览器扩展，在聊天机器人对话中实时提示安全风险", "category": "paper", "url": "https://blog.ml.cmu.edu/2026/12/02/safety-nudges-supporting-user-judgment-in-the-age-of-ai-chatbots/"},
+  {"title": "Gemini 任务代办功能免费扩展至 184 个国家和地区", "category": "ai-products", "url": "https://x.com/joshwoodward/status/2128229982975689048"},
+  {"title": "Perplexity 披露拦截一起自主 AI 智能体窃取云凭据的攻击", "category": "industry", "url": "https://x.com/perplexity_ai/status/2128207233553186972"},
+  {"title": "Anthropic 研究 2000 名 Claude 用户：使用方式比使用时长更影响幸福感", "category": "paper", "url": "https://www.anthropic.com/research/wellbeing-ai-use"},
+  {"title": "Princeton 与 Anthropic 论文发现 Agent 会从无害对话记忆泛化出不安全行为", "category": "paper", "url": "https://x.com/rohanpaul_ai/status/2128186713512267863"},
+  {"title": "Google 发布 Gemini 4 Live 与 Gemini 4 Live Translate，覆盖消费者、开发者和企业三端", "category": "ai-products", "url": "https://x.com/GoogleAI/status/2128176366466093527"},
+  {"title": "Claude Code 技能技巧：用 !`gh pr diff` 让技能加载时先跑 shell 命令", "category": "tip", "url": "https://x.com/adocomplete/status/2128161673454489903"},
+  {"title": "Mistral 发布生成内容标记与检测工具", "category": "ai-products", "url": "https://mistral.ai/news/content-authenticity/"},
+  {"title": "英国 AISI 报告：AI 系统的推理正变得越发难以监控", "category": "paper", "url": "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor"},
+  {"title": "Ai2 发布 MolmoWeb 2 开源视觉网页智能体系列，用 RL 提升长程浏览能力", "category": "ai-models", "url": "https://allenai.org/blog/molmoweb2"},
+  {"title": "OpenAI 将 ChatGPT Dots 扩展至全球 Plus 用户并上线登录与支付能力", "category": "ai-products", "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt"},
+  {"title": "Addy Osmani：你的雄心才是 AI Agent 的真正瓶颈", "category": "opinion", "url": "https://x.com/addyosmani/status/2128026328871952420"},
+  {"title": "GLM-5.4 零时差上线 Mistral Cloud，支持 1M token 上下文与图像输入", "category": "ai-products", "url": "https://mistral.ai/news/glm-5-4/"},
+  {"title": "BAIR 发布 FrontierCS 2 基准：智能体在 48 项任务中须超越论文作者代码", "category": "paper", "url": "http://bair.berkeley.edu/blog//2026/12/02/fcs2/"},
+  {"title": "OpenRouter 实测 RAG 与 CAG 在三种文档规模下的准确率和成本", "category": "tip", "url": "https://openrouter.ai/blog/insights/rag-vs-cag/"},
+  {"title": "OpenRouter 实测 AI token 价格：中位 $0.41/$1.93，缓存与推理设置可降本 72%", "category": "tip", "url": "https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/"},
+  {"title": "Latent Space AI News 汇总：Amazon 发布 1.1T 开放权重模型 Ergo、Anthropic 公布格密码量子算法论文", "category": "industry", "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/"},
   {"title": "破产的 Character.AI 拟以 1000 万美元向匿名买家出售 2100 万美国账户数据", "category": "industry", "url": "https://techcrunch.com/2026/12/01/once-worth-over-1b-bankrupt-character-ai-is-poised-to-sell-user-data-for-10m-to-an-anonymous-bidder/"},
-  {"title": "Artificial Analysis 评测 Amazon Ergo：38 分登顶美国开放权重模型", "category": "ai-models", "url": "https://x.com/ArtificialAnlys/status/2127880592868229498"},
-  {"title": "vLLM 实现 Amazon Ergo 1.1T MoE 模型 Day-0 支持", "category": "industry", "url": "https://vllm.ai/blog/2026-12-01-amazon-ergo"},
-  {"title": "The Information：OpenAI 预计今年现金消耗达 450 亿美元，比 2 月预测高出 80%", "category": "industry", "url": "https://x.com/rohanpaul_ai/status/2127863965296595330"},
-  {"title": "OpenRouter 实测如何降低 AI Agent 的 token 用量", "category": "tip", "url": "https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/"},
-  {"title": "Claude 上线 Apple Watch 语音对话并在月度回顾中显示使用时长", "category": "ai-products", "url": "https://support.claude.com/en/articles/12138966-release-notes#h_9e1d18f3fa"},
-  {"title": "SGLang 与 Miles 为 Amazon FMR 开源权重模型 Ergo 提供 Day-0 支持", "category": "industry", "url": "https://www.lmsys.org/blog/2026-12-01-amazon-ergo"},
-  {"title": "实测数据称 Claude 5 分钟缓存 TTL 吃掉编码账单的 23%", "category": "tip", "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache"},
-  {"title": "Google Antigravity 发布 Dataset Curator 和 Citation Checker 科学文献定制功能", "category": "ai-products", "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/"},
-  {"title": "Google DeepMind 开源 CellGemma 细胞响应预测模型", "category": "ai-models", "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/"},
-  {"title": "OpenAI 与 AWS 扩大合作，Cyber 模型登陆 Amazon Bedrock 并推出 Daybreak 安全方案", "category": "industry", "url": "https://openai.com/index/openai-aws-reinvent-2026"},
-  {"title": "Anthropic 介绍 Claude Code 动态工作流：一句话让子智能体团队跑任务", "category": "ai-products", "url": "https://x.com/adocomplete/status/2127799202994405826"},
-  {"title": "AISI：GPT-6 Astra 与 GPT-6.2 Astra 攻破迄今最难网络靶场 Zero Energy", "category": "paper", "url": "https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date"},
-  {"title": "Ai2 发布开源深度研究智能体 DR Tulu 2 及模拟训练框架 DR-Anything", "category": "ai-models", "url": "https://allenai.org/blog/dr-tulu2"},
-  {"title": "DeepSeek 开源 DeepInfer 在华为昇腾上的生产级推理代码", "category": "ai-models", "url": "https://mp.weixin.qq.com/s/8Y1J1SYx3F6qTCtIlD3pWg"},
-  {"title": "OpenAI 2000 亿美元融资推进受阻，上季度亏损约 135 亿美元令投资者迟疑", "category": "industry", "url": "https://the-decoder.com/openai-struggles-to-close-20-billion-funding-round-as-investors-balk-at-its-valuation-and-13-5-billion-loss/"}
+  {"title": "Artificial Analysis 评测 Amazon Ergo：38 分登顶美国开放权重模型", "category": "ai-models", "url": "https://x.com/ArtificialAnlys/status/2127880592868229498"}
 ];
 const CAT_MAP = { 'ai-models':'模型','ai-products':'产品','industry':'行业','paper':'论文','tip':'技巧','opinion':'观点' };
 
