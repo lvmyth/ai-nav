@@ -2416,7 +2416,7 @@ function iconHtml(icon, fallback) {
 }
 
 // ===== 更新日期:每日更新时只需修改此变量 =====
-var NAV_UPDATE_DATE = '2026-12-04';
+var NAV_UPDATE_DATE = '2026-12-05';
 (function(){
   var el1 = document.getElementById('navUpdateDate');
   var el2 = document.getElementById('footUpdateDate');
@@ -2466,6 +2466,13 @@ var NAV_UPDATE_DATE = '2026-12-04';
 })();
 
 const TOOLS = [
+{ id:'qwen4-35b-a3b', name:'Qwen4-35B-A3B', vendor:'阿里通义千问', cat:'chat', region:'cn', desc:'阿里于 2026年12月4日开源的 Qwen4 系列首款中小尺寸模型：新一代混合专家（MoE）架构，总参数约 35B、单 token 激活约 3.8B，另有约 20.5B 的逐层 N-gram Embedding（PLE）参数（合计约 56B），原生支持文本/图像/视频输入与 1M token 上下文，提供 BF16、FP8、GGUF 等格式并支持 reasoning_effort 档位调节。量化后可在单张消费级显卡运行（RTX 5090 解码达 512.1 tok/s），12 项核心基准中 10 项超越 Qwen3.8-27B，并被 Artificial Analysis 评为 150B 参数以下最智能模型；已在魔搭社区与 Hugging Face 以 Apache 2.0 开源，千问 AI 平台同步上线并可基于平头哥真武芯片提供推理服务，transformers、llama.cpp、vLLM、SGLang、MLX 实现Day-0 支持。', release:'2026-12-04', pricing:'free', cn:1, api:1, tags:['阿里','通义千问','Qwen4','MoE','1M上下文','端侧','开源','国产'], url:'https://huggingface.co/blog/qwen4', icon:'images/logos/qwen4-35b-a3b.png' },
+{ id:'chronos-3', name:'Chronos-3', vendor:'Amazon', cat:'chat', region:'intl', desc:'Amazon 于 2026年12月4日发布的时间序列基础模型 Chronos-3：首次支持用自然语言「引导」预测，用户可直接传入节假日、政策变更、部署计划等文本背景，由 LLM 将其翻译为受限词汇表并经冻结文本编码器（Qwen3-Embedding-0.6B）注入模型，在 fev-text 基准上平均降低约 30% 预测误差；新增聚合层可原生回答跨任意时间步的总量/最大/最小问题。提供 Tiny/Mini/Small/Base/Large 五个尺寸，Chronos-3 (Large) 居 fev-bench、GIFT-Eval、TIME 三榜第一，Base 在 90% 任务上超越 Chronos-2。权重以 Apache 2.0 开放（Chronos 家族累计下载超 13 亿次），并可通过 Amazon Bedrock 调用。', release:'2026-12-04', pricing:'free', cn:0, api:1, tags:['Amazon','AWS','时间序列','预测','时间序列基础模型','开源','Bedrock'], url:'https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language', icon:'images/logos/chronos-3.png' },
+{ id:'copilot-fusion', name:'GitHub Copilot Fusion', vendor:'GitHub / Microsoft', cat:'code', region:'intl', desc:'GitHub 于 2026年10月28日宣布正式可用的智能运行时模型路由与编排系统：在 Copilot 模型选择器中选择 Fusion 即可按任务自动路由多个模型（含 Anthropic 与 OpenAI 家族），提供 Single（单模型）、Cascade（廉价模型起草+裁判升级）、Critique（多模型并行评析）三种执行模式与 Standard/High/Max 努力档位，企业管理员可控制模型池并设为默认。Artificial Analysis Coding Agent Index v2.1 中 Fusion Max 以 60 分登顶（超 Gemini 4 Neon 与 Claude Fable 5.2），单任务成本 4.13 美元、约为主力竞品三分之一，Terminal-Bench 4.1 达 71%；所有 Copilot 计划均可用，付费计划限时享模型成本 30% 折扣。', release:'2026-10-28', pricing:'freemium', cn:0, api:1, tags:['GitHub','Copilot','Microsoft','模型路由','多模型编排','编码智能体','终端'], url:'https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/', icon:'images/logos/copilot-fusion.png' },
+{ id:'comfy-agent', name:'Comfy Agent（桌面本地版）', vendor:'Comfy Org（ComfyUI）', cat:'agent', region:'intl', desc:'Comfy 官方于 2026年12月4日宣布 Comfy Agent 正式登陆 ComfyUI Desktop 本地版：与云端同一智能体，可直接使用用户自己的 GPU、模型与自定义节点，在画布上对话式构建、运行并实时协作编辑工作流，最多同时处理 5 个工作流；本地独占「Vibe Code 节点」能力，可现场编写、安装并接入缺失的自定义节点；会读取本机 GPU/显存与已装模型来适配工作流并提示下载缺失模型，Ask 模式运行前展示积分预估。模型推荐覆盖 6 个垂直领域、100+ 能力与 1000+ 专业术语，支持保存个人 Skills；消耗 Comfy Credits，云端提供免费体验额度。', release:'2026-12-04', pricing:'freemium', cn:0, api:0, tags:['ComfyUI','Comfy','工作流','智能体','节点','本地部署','图像','视频'], url:'https://comfy.org/agent/', icon:'images/logos/comfy-agent.png' },
+{ id:'hyprover', name:'HyProver（多智能体数学证明系统）', vendor:'腾讯混元', cat:'agent', region:'cn', desc:'腾讯混元于 2026年12月4日开源的多智能体数学证明系统：与 Hy4 配合工作，在 Hy4 于自建 HYM140（140 道论文中明确提出且尚无公认解答的开放数学问题）评测中解出 52 题的基础上，进一步将成果推广至一般维数与更广的阶弦函数版本，并额外解决十余道问题。官方同步开放 Hy4 模型权重与 52 道题目的全部原始思维链轨迹（含成功与失败尝试）：Hy4 单次通过率 26.4%、平均每题成本 4.81 美元，声称完成的证明中仅 9.5% 被评审发现错误或缺口（低于 Kimi K3.1 Pro 的 14.6% 与 GPT-5.6 Sol 的 19.1%），未解出时 95.7% 主动承认证明未完成；典型突破包括给出几何断层学悬置 65 年的 Hammer 定向 X 射线问题的否定答案。权重与系统经 GitHub 与 Hugging Face 开放。', release:'2026-12-04', pricing:'free', cn:1, api:0, tags:['腾讯','混元','Hy4','HyProver','HYM140','数学推理','多智能体','开源','国产'], url:'https://hy.tencent.ai/research/hymath', icon:'images/logos/hyprover.png' },
+{ id:'gl-y2q', name:'Y2Q（后量子加密迁移时刻）', vendor:'Replit / NSA', cat:'glossary', subcat:'gl-tech', desc:'借喻 Y2K 的新型安全概念：指量子计算机可能提前到 2027-2028 年具备破解现行非对称加密能力的临界时刻（Y2Q，Years-to-Quantum）。2026年12月初 NSA 等机构警示 AI 实验室的发现可能使这一时点显著提前，Replit 宣布已为平台上全部发布应用启用后量子加密混合密钥交换，并升级内部系统、以安全扫描器自动检测修复弱加密；「Y2Q 时刻」由此成为 AI 时代向后量子密码（PQC）迁移的标志性说法，提醒开发者尽早审计加密栈。', tags:['Y2Q','后量子加密','PQC','量子计算','加密','Replit','安全'], icon:'🔐', domain:'安全与对齐', topics:['网络安全','AI 安全'], flags:['2026新词','前沿'] },
+{ id:'gl-hym140', name:'HYM140（开放数学问题评测集）', vendor:'腾讯混元', cat:'glossary', subcat:'gl-frontier', desc:'腾讯混元于 2026年12月发布的开放数学问题评测集：从已发表论文中筛选 140 道明确提出且尚无公认解答的开放问题，覆盖几何、分析、代数、数论、组合、图论与理论计算机科学等方向。由于答案不存在，题目不可能泄漏进训练数据，因此接近真实数学研究的分布外任务；评测对比 GPT-6.1 Sol、GPT-5.6 Sol、Kimi K3.1 Pro、Hy4、DeepSeek V4.1 Flash、Qwen4-Max 与 GLM-5.4 七个模型的单次通过率、每题成本与幻觉率，配套公开全部原始思维链轨迹供同行核查，是「可检验、可复现」数学大模型评测的代表。', tags:['腾讯','混元','HYM140','开放问题','数学','基准','评测','思维链'], icon:'📐', domain:'评测与质量', topics:['评测','基准'], flags:['2026新词','前沿','开源'] },
 { id:'minimax-m4', name:'MiniMax M4', vendor:'MiniMax 稀宇科技', cat:'chat', region:'cn', desc:'MiniMax 于 2026年12月3日发布的开源权重原生多模态 MoE 旗舰模型：总参数 2.74T、单 token 激活 66B，支持 1M token 上下文与文本/图像/视频输入。全部 68 层注意力采用稀疏注意力 MSA2 与 MFlashKV（KV 缓存可直卸 SSD），单 token 容量降 4 倍、解码吞吐升 8 倍；以 1,194 分居 Agent Arena Index 开源模型第一，可运行于华为昇腾 950DT。已上线 MiniMax Code、OpenCode Go、Vercel AI Gateway 与 OpenRouter，国内 API 定价每百万 token 输入 5 元、输出 20 元（美元口径 $0.8/$3.1），权重待安全评测后开放。', release:'2026-12-03', pricing:'paid', cn:1, api:1, tags:['MiniMax','M4','MoE','长上下文','开源','国产','昇腾'], url:'https://github.com/MiniMax-AI/MiniMax-M4', icon:'images/logos/minimax-m4.png' },
 { id:'flux-3-1', name:'FLUX 3.1 Image', vendor:'Black Forest Labs', cat:'image', region:'intl', desc:'Black Forest Labs 于 2026年12月3日发布的图像生成与编辑模型：1 MP 生成约 3 秒、16 MP 不到 15 秒，支持遮罩（蒙版）局部编辑、最多 10 张参考图的多参考一致性生成、32 个版式框控制与图内文字渲染。Artificial Analysis 文生图与编辑榜均较 FLUX 3 Image 上升 14 位，Elo 排名超越 Nano Banana 2.1；价格最高降 69%，1 MP 的 Fast 与 Quality 档分别为 0.015 与 0.030 美元（含输入图费用）。已上线 BFL API、Image Studio 与 fal 平台，支持企业权重授权微调。', release:'2026-12-03', pricing:'paid', cn:0, api:1, tags:['Black Forest Labs','FLUX','图像生成','图像编辑','遮罩编辑','多参考一致性'], url:'https://bfl.ai/blog/flux-3-1', icon:'images/logos/flux-3-1.png' },
 { id:'medgemma-2', name:'MedGemma 2', vendor:'Google', cat:'chat', region:'intl', desc:'Google 于 2026年12月3日正式开放的开源医疗模型：基于 Gemma 4，提供 26B MoE（激活 4B，适配 80GB 以上 GPU 服务器）与可离线运行的端侧 E4B 两个规格，将链式推理与原生结构化工具调用结合，可经 FHIR 接口查询电子病历、对接影像系统与药物数据库，生成临床评分协议代码并引用所给医学文献，定位为临床智能体的推理与编排骨干（不可跳过适配验证直接用于临床决策）。权重上架 Hugging Face，同步支持 llama.cpp、Ollama 等端侧运行时；MedGemma 生态累计下载超 1,000 万次、衍生模型逾 1,000 个。', release:'2026-12-03', pricing:'free', cn:0, api:0, tags:['Google','Gemma','医疗AI','开源','工具调用','FHIR','端侧'], url:'https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/', icon:'images/logos/medgemma-2.png' },
@@ -3567,26 +3574,26 @@ const CORS_PROXIES = [
   url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
 ];
 const FALLBACK_DATA = [
-  {"title": "OpenRouter 按真实用量和成本排名 AI 编码智能体：Claude Code 居首，换模型比换智能体更省", "category": "paper", "url": "https://openrouter.ai/blog/insights/ai-coding-agents/"},
-  {"title": "OpenRouter 实测 4 种 Agent 跨会话记忆设计：摘要笔记以不到 1% 的 token 追平全量历史", "category": "tip", "url": "https://openrouter.ai/blog/tutorials/agent-memory/"},
-  {"title": "实测 MiniMax M4：2.74 万亿参数 MoE 模型在算力约束下的表现", "category": "ai-models", "url": "https://mp.weixin.qq.com/s/qhlHNcKoivcWHxsMpLOyzA"},
-  {"title": "Factory 开源 migrate-post-quantum 技能，用 AI Agent 审计并迁移到后量子密码", "category": "tip", "url": "https://factory.com/news/migrate-post-quantum"},
-  {"title": "Grok Bot 工程负责人分享仓库智能体文本审计提示词", "category": "tip", "url": "https://x.com/poteto/status/2128595523787431957"},
-  {"title": "Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟", "category": "paper", "url": "https://machinelearning.apple.com/research/fastframes-video-generation"},
-  {"title": "Linear 推出 Documents 文档功能", "category": "ai-products", "url": "https://linear.app/now/documents"},
-  {"title": "Anthropic 可解释性团队更新研究优先级：转向白盒监控与对齐调查", "category": "opinion", "url": "https://transformer-circuits.pub/2026/priorities-update/index.html"},
-  {"title": "Meta 用 AI 改进 AEGIS-128L 密码安全边际分析", "category": "paper", "url": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l/"},
-  {"title": "Anthropic 发布 2026 美国中期选举期间 Claude 使用回顾", "category": "paper", "url": "https://www.anthropic.com/research/2026-midterms"},
-  {"title": "Cognition 完成 30 亿美元融资，估值达 780 亿美元", "category": "industry", "url": "https://cognition.com/blog/cognition-at-78b"},
-  {"title": "MiniMax M4 上线 OpenRouter 并支持视频输入", "category": "ai-models", "url": "https://x.com/MiniMax_AI/status/2128587377556013236"},
-  {"title": "Black Forest Labs 发布 FLUX 3.1 Image 图像生成与编辑模型", "category": "ai-models", "url": "https://bfl.ai/blog/flux-3-1"},
-  {"title": "Fireworks AI 扩展 Specialized Intelligence Index：87 家伙伴、134 个基准展示开源模型在真实工作中的表现", "category": "paper", "url": "https://fireworks.ai/blog/practitioners-show-where-open-models-are-closing-the-performance-gap-on-real-work/"},
-  {"title": "Google 发布 MedGemma 2 开源医疗模型，基于 Gemma 4 原生支持工具调用", "category": "ai-models", "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/"},
-  {"title": "Microsoft 发布语音识别模型 MAI Transcribe 2.5，覆盖 65 种语言", "category": "ai-models", "url": "https://microsoft.ai/news/mai-transcribe-2-5/"},
-  {"title": "Nvidia CEO 黄仁勋在参议院听证会遭两党质询，信誉受挫", "category": "industry", "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/"},
-  {"title": "Ai2 发布开源视觉语言模型 Molmo 3，带来 3D 理解与空间定位能力", "category": "ai-models", "url": "https://allenai.org/blog/molmo3"},
-  {"title": "MiniMax 发布开源多模态 MoE 模型 MiniMax-M4，2.74T 总参数、1M token 上下文", "category": "ai-models", "url": "https://github.com/MiniMax-AI/MiniMax-M4"},
-  {"title": "面壁智能开源 MiniCPM5-15B-A2.5B 端侧 Agent 基础模型", "category": "ai-models", "url": "https://x.com/OpenBMB/status/2128481966773452987"}
+  {"title": "Replit CTO 谈加密的 Y2Q 时刻：已为全部发布应用启用后量子加密", "category": "industry", "url": "https://replit.com/blog/encryption-y2k-moment"},
+  {"title": "OpenAI 总裁布罗克曼发内部备忘录：IPO 前以营收增长取代用户数为核心指标", "category": "industry", "url": "https://www.ithome.com/1/037/328.htm"},
+  {"title": "SemiAnalysis 分析美中芯片与 AI 政策升级：从 GPU 贸易数据到 RASA 与 MATCH", "category": "industry", "url": "https://newsletter.semianalysis.com/p/no-red-flags-jensen-is-back-but-things"},
+  {"title": "Claude Code 用 tool_search_tool_bm25 将多 server MCP 定义开销削减 85% 以上", "category": "tip", "url": "https://x.com/adocomplete/status/2128985231051120656"},
+  {"title": "UC Berkeley 团队发布 FantasticML 基准，专家验证 48 项任务评测智能体 ML 研究能力", "category": "paper", "url": "https://rdi.berkeley.edu/blog/fantasticml"},
+  {"title": "Amazon 发布 Chronos-3：用自然语言引导时间序列预测", "category": "ai-models", "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"},
+  {"title": "Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半", "category": "ai-models", "url": "https://x.com/ArtificialAnlys/status/2128949346867843393"},
+  {"title": "Recraft 实测 FLUX 3.1 Image：与 FLUX 3 Image 和 Recraft V4.1 Pro 对比", "category": "ai-products", "url": "https://www.recraft.ai/blog/flux-3-1-image"},
+  {"title": "Anthropic 首席科学家回应 OpenAI 前沿限速提案，公开预训练损失曲线并指出损失指标的三个缺陷", "category": "opinion", "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"},
+  {"title": "Anthropic 员工讲解 Claude Code prompt hook 的配置与用法", "category": "tip", "url": "https://x.com/adocomplete/status/2128928384361394413"},
+  {"title": "纳德拉宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数", "category": "ai-models", "url": "https://x.com/satyanadella/status/2128913324612219128"},
+  {"title": "Comfy Agent 正式登陆 ComfyUI Desktop 本地版", "category": "ai-products", "url": "https://blog.comfy.org/p/comfy-agent-is-now-available-in-desktop"},
+  {"title": "OpenAI 与加州政府达成合作，为州和地方政府员工提供 ChatGPT Enterprise", "category": "industry", "url": "https://openai.com/index/expanding-ai-access-california-government"},
+  {"title": "腾讯混元开放 Hy4 数学模型权重，发布 HYM140 开放问题评测并开源 HyProver", "category": "paper", "url": "https://mp.weixin.qq.com/s/mq5YPTNp-1oMskL-aufG8A"},
+  {"title": "据 WSJ 报道 OpenAI 年化收入 500 亿美元，较内部预测低近 20%", "category": "industry", "url": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/"},
+  {"title": "Qwen4-35B-A3B 支持 SGLang 本地运行，RTX 5090 解码速度达 512.1 tok/s", "category": "ai-products", "url": "https://x.com/Alibaba_Qwen/status/2128684188610261276"},
+  {"title": "Artificial Analysis 评测：Qwen4-35B-A3B 成为 150B 参数以下最智能模型", "category": "ai-models", "url": "https://x.com/Alibaba_Qwen/status/2128689014370918506"},
+  {"title": "Unsloth 发布 Qwen4-35B-A3B 动态 GGUF 量化，18GB 内存即可本地运行", "category": "ai-products", "url": "https://x.com/UnslothAI/status/2128672937003917660"},
+  {"title": "Qwen4-35B-A3B 发布，vLLM 实现 Day-0 支持", "category": "ai-products", "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b"},
+  {"title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文", "category": "ai-models", "url": "https://huggingface.co/blog/qwen4"}
 ];
 const CAT_MAP = { 'ai-models':'模型','ai-products':'产品','industry':'行业','paper':'论文','tip':'技巧','opinion':'观点' };
 
