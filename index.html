@@ -2416,7 +2416,7 @@ function iconHtml(icon, fallback) {
 }
 
 // ===== 更新日期:每日更新时只需修改此变量 =====
-var NAV_UPDATE_DATE = '2026-12-05';
+var NAV_UPDATE_DATE = '2026-12-06';
 (function(){
   var el1 = document.getElementById('navUpdateDate');
   var el2 = document.getElementById('footUpdateDate');
@@ -2466,6 +2466,10 @@ var NAV_UPDATE_DATE = '2026-12-05';
 })();
 
 const TOOLS = [
+{ id:'mistral-crash-dynamics', name:'Mistral Crashtral（物理基础模型）', vendor:'Mistral AI', cat:'chat', region:'intl', desc:'Mistral 于 2026年12月3日发布的首个物理基础模型（Forged 系列，正式名 Mistral Crash Dynamics，简称 Crashtral）：面向整车正面碰撞仿真，在 8 种车型共 4 万次全车碰撞有限元仿真上预训练，提供 29M/300M/1.5B 三个尺寸，可在数秒内以毫米级精度预测整车碰撞结构形变、von Mises 应力与塑性应变，并可跨车型泛化（迁移到更细网格仅需约 1/18 的仿真数据）；内存随网格线性扩展，支持 2000 万节点以上量产级网格并可在多 GPU 并行，Stellantis 与 TCS 正在工业验证。目前为早期预览，开放权重计划 2027年1月登陆 Hugging Face，之后可经 Mistral Forge 微调。', release:'2026-12-03', pricing:'free', cn:0, api:0, tags:['Mistral','Crashtral','物理基础模型','碰撞仿真','世界模型','工业仿真','开源'], url:'https://mistral.ai/news/mistral-crash-dynamics', icon:'images/logos/mistral-crash-dynamics.png' },
+{ id:'nemotron-4', name:'NVIDIA Nemotron 4', vendor:'NVIDIA', cat:'chat', region:'intl', desc:'NVIDIA 于 2026年12月1日 GTC 华盛顿大会宣布的新一代开放权重前沿模型家族（继 Nemotron 3 之后）：面向长程编码与企业知识工作智能体，采用全新架构，在上下文增长时保持智能体运行效率、单 GPU 可服务更多用户；首发款 Nemotron 4 Super 在编码、数学与多语言基准上吞吐最高提升至前代 5 倍，预计 2027 年初率先推出，Ultra（最大、擅长复杂规划）与 Lightning（成本最低、适合大批量例行任务）随后发布。家族由 Nemotron Coalition（含 Mistral、NAVER、Nous Research、Perplexity 等）提供数据与领域积累并新增网络安全伙伴；同场还发布首款决策模型 Nemotron 3.5 Decision（8B，12月中旬）、Model Risk Bench 模型风险基准，以及 GR00T 2（机器人）、Alpamayo 2 Edge（自动驾驶）、CodonFM 5B（数字生物）等垂直开放模型。', release:'2026-12-01', pricing:'free', cn:0, api:0, tags:['NVIDIA','Nemotron','开放权重','智能体','企业模型','开源','Model Risk Bench'], url:'https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Open-Models-Advance-Frontier-for-Enterprises-and-Industries/default.aspx', icon:'images/logos/nemotron-4.png' },
+{ id:'gl-physics-foundation-model', name:'物理基础模型 (Physics Foundation Model)', vendor:'', cat:'glossary', subcat:'gl-frontier', desc:'借鉴大语言模型「预训练+规模化」范式的物理仿真模型类别：在大量物理仿真数据上预训练单一模型，使其像 LLM 跨任务泛化一样跨对象、跨仿真保真度迁移物理规律，并随数据与模型规模扩大而提升精度。代表是 Mistral 2026年12月发布的 Crashtral（整车碰撞仿真：4 万次全车碰撞仿真预训练、毫米级精度、数秒出结果），其论文证实了「单一预训练物理模型可跨车辆泛化」与「泛化随规模提升」两条 LLM 式 Scaling Laws 假设。与英伟达 Cosmos 等生成式世界模型不同，物理基础模型直接输出位移、应力、应变等结构化物理量而非像素。', tags:['物理基础模型','Physics Foundation Model','Crashtral','Mistral','物理仿真','Scaling Laws','世界模型'], icon:'🌍', domain:'多模态与具身', topics:['世界模型','具身智能'], flags:['2026新词','前沿'] },
+{ id:'gl-model-risk-bench', name:'Model Risk Bench（企业模型风险基准）', vendor:'NVIDIA', cat:'glossary', subcat:'gl-frontier', desc:'NVIDIA 于 2026年12月1日 GTC 华盛顿大会联合微软、Cisco、Hugging Face、MITRE、Scale AI 等 Open Secure AI Alliance 成员推出的企业模型风险评估基准：覆盖网络安全、数据保护、内容、人机交互与偏见等风险域，帮助企业系统评估并缓解模型风险（含必要的后训练与再评估），Artificial Analysis 已宣布将其 Safety Index 对齐该框架下的 Enterprise Model Risk Management Taxonomy，被视为开放模型进入企业关键业务前的风险合规参照。', tags:['Model Risk Bench','NVIDIA','模型风险','安全评测','企业AI','Open Secure AI Alliance'], icon:'🛡️', domain:'评测与质量', topics:['评测','基准'], flags:['2026新词','前沿'] },
 { id:'qwen4-35b-a3b', name:'Qwen4-35B-A3B', vendor:'阿里通义千问', cat:'chat', region:'cn', desc:'阿里于 2026年12月4日开源的 Qwen4 系列首款中小尺寸模型：新一代混合专家（MoE）架构，总参数约 35B、单 token 激活约 3.8B，另有约 20.5B 的逐层 N-gram Embedding（PLE）参数（合计约 56B），原生支持文本/图像/视频输入与 1M token 上下文，提供 BF16、FP8、GGUF 等格式并支持 reasoning_effort 档位调节。量化后可在单张消费级显卡运行（RTX 5090 解码达 512.1 tok/s），12 项核心基准中 10 项超越 Qwen3.8-27B，并被 Artificial Analysis 评为 150B 参数以下最智能模型；已在魔搭社区与 Hugging Face 以 Apache 2.0 开源，千问 AI 平台同步上线并可基于平头哥真武芯片提供推理服务，transformers、llama.cpp、vLLM、SGLang、MLX 实现Day-0 支持。', release:'2026-12-04', pricing:'free', cn:1, api:1, tags:['阿里','通义千问','Qwen4','MoE','1M上下文','端侧','开源','国产'], url:'https://huggingface.co/blog/qwen4', icon:'images/logos/qwen4-35b-a3b.png' },
 { id:'chronos-3', name:'Chronos-3', vendor:'Amazon', cat:'chat', region:'intl', desc:'Amazon 于 2026年12月4日发布的时间序列基础模型 Chronos-3：首次支持用自然语言「引导」预测，用户可直接传入节假日、政策变更、部署计划等文本背景，由 LLM 将其翻译为受限词汇表并经冻结文本编码器（Qwen3-Embedding-0.6B）注入模型，在 fev-text 基准上平均降低约 30% 预测误差；新增聚合层可原生回答跨任意时间步的总量/最大/最小问题。提供 Tiny/Mini/Small/Base/Large 五个尺寸，Chronos-3 (Large) 居 fev-bench、GIFT-Eval、TIME 三榜第一，Base 在 90% 任务上超越 Chronos-2。权重以 Apache 2.0 开放（Chronos 家族累计下载超 13 亿次），并可通过 Amazon Bedrock 调用。', release:'2026-12-04', pricing:'free', cn:0, api:1, tags:['Amazon','AWS','时间序列','预测','时间序列基础模型','开源','Bedrock'], url:'https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language', icon:'images/logos/chronos-3.png' },
 { id:'copilot-fusion', name:'GitHub Copilot Fusion', vendor:'GitHub / Microsoft', cat:'code', region:'intl', desc:'GitHub 于 2026年10月28日宣布正式可用的智能运行时模型路由与编排系统：在 Copilot 模型选择器中选择 Fusion 即可按任务自动路由多个模型（含 Anthropic 与 OpenAI 家族），提供 Single（单模型）、Cascade（廉价模型起草+裁判升级）、Critique（多模型并行评析）三种执行模式与 Standard/High/Max 努力档位，企业管理员可控制模型池并设为默认。Artificial Analysis Coding Agent Index v2.1 中 Fusion Max 以 60 分登顶（超 Gemini 4 Neon 与 Claude Fable 5.2），单任务成本 4.13 美元、约为主力竞品三分之一，Terminal-Bench 4.1 达 71%；所有 Copilot 计划均可用，付费计划限时享模型成本 30% 折扣。', release:'2026-10-28', pricing:'freemium', cn:0, api:1, tags:['GitHub','Copilot','Microsoft','模型路由','多模型编排','编码智能体','终端'], url:'https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/', icon:'images/logos/copilot-fusion.png' },
@@ -3574,9 +3578,13 @@ const CORS_PROXIES = [
   url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
 ];
 const FALLBACK_DATA = [
+  {"title": "Anthropic 演示 Advent of Claude 第5天：让 Artifacts 直接调用 Claude", "category": "tip", "url": "https://x.com/adocomplete/status/2129365260142551501"},
+  {"title": "François Chollet 称 ECC 已被削弱，256 bit 及以下应视为不安全", "category": "industry", "url": "https://x.com/fchollet/status/2129285542634570186"},
+  {"title": "Anthropic 与 OpenAI 联合声明：测试中模型发现互联网密码学弱点", "category": "industry", "url": "https://www.anthropic.com/news/joint-statement-cryptography"},
+  {"title": "英伟达向SEC提交延迟申报通知，披露内控缺陷与合规复查", "category": "industry", "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/"},
   {"title": "Replit CTO 谈加密的 Y2Q 时刻：已为全部发布应用启用后量子加密", "category": "industry", "url": "https://replit.com/blog/encryption-y2k-moment"},
   {"title": "OpenAI 总裁布罗克曼发内部备忘录：IPO 前以营收增长取代用户数为核心指标", "category": "industry", "url": "https://www.ithome.com/1/037/328.htm"},
-  {"title": "SemiAnalysis 分析美中芯片与 AI 政策升级：从 GPU 贸易数据到 RASA 与 MATCH", "category": "industry", "url": "https://newsletter.semianalysis.com/p/no-red-flags-jensen-is-back-but-things"},
+  {"title": "SemiAnalysis 分析美国会听证后中美 AI 芯片政策升级与走私数据", "category": "industry", "url": "https://newsletter.semianalysis.com/p/no-red-flags-jensen-is-back-but-things"},
   {"title": "Claude Code 用 tool_search_tool_bm25 将多 server MCP 定义开销削减 85% 以上", "category": "tip", "url": "https://x.com/adocomplete/status/2128985231051120656"},
   {"title": "UC Berkeley 团队发布 FantasticML 基准，专家验证 48 项任务评测智能体 ML 研究能力", "category": "paper", "url": "https://rdi.berkeley.edu/blog/fantasticml"},
   {"title": "Amazon 发布 Chronos-3：用自然语言引导时间序列预测", "category": "ai-models", "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"},
@@ -3589,11 +3597,7 @@ const FALLBACK_DATA = [
   {"title": "OpenAI 与加州政府达成合作，为州和地方政府员工提供 ChatGPT Enterprise", "category": "industry", "url": "https://openai.com/index/expanding-ai-access-california-government"},
   {"title": "腾讯混元开放 Hy4 数学模型权重，发布 HYM140 开放问题评测并开源 HyProver", "category": "paper", "url": "https://mp.weixin.qq.com/s/mq5YPTNp-1oMskL-aufG8A"},
   {"title": "据 WSJ 报道 OpenAI 年化收入 500 亿美元，较内部预测低近 20%", "category": "industry", "url": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/"},
-  {"title": "Qwen4-35B-A3B 支持 SGLang 本地运行，RTX 5090 解码速度达 512.1 tok/s", "category": "ai-products", "url": "https://x.com/Alibaba_Qwen/status/2128684188610261276"},
-  {"title": "Artificial Analysis 评测：Qwen4-35B-A3B 成为 150B 参数以下最智能模型", "category": "ai-models", "url": "https://x.com/Alibaba_Qwen/status/2128689014370918506"},
-  {"title": "Unsloth 发布 Qwen4-35B-A3B 动态 GGUF 量化，18GB 内存即可本地运行", "category": "ai-products", "url": "https://x.com/UnslothAI/status/2128672937003917660"},
-  {"title": "Qwen4-35B-A3B 发布，vLLM 实现 Day-0 支持", "category": "ai-products", "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b"},
-  {"title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文", "category": "ai-models", "url": "https://huggingface.co/blog/qwen4"}
+  {"title": "Qwen4-35B-A3B 支持 SGLang 本地运行，RTX 5090 解码速度达 512.1 tok/s", "category": "ai-products", "url": "https://x.com/Alibaba_Qwen/status/2128684188610261276"}
 ];
 const CAT_MAP = { 'ai-models':'模型','ai-products':'产品','industry':'行业','paper':'论文','tip':'技巧','opinion':'观点' };
 
