@@ -2416,7 +2416,7 @@ function iconHtml(icon, fallback) {
 }
 
 // ===== 更新日期:每日更新时只需修改此变量 =====
-var NAV_UPDATE_DATE = '2026-12-06';
+var NAV_UPDATE_DATE = '2026-12-07';
 (function(){
   var el1 = document.getElementById('navUpdateDate');
   var el2 = document.getElementById('footUpdateDate');
@@ -2466,6 +2466,8 @@ var NAV_UPDATE_DATE = '2026-12-06';
 })();
 
 const TOOLS = [
+{ id:'ernie-unlimited-svg', name:'文心 Unlimited SVG', vendor:'百度 ERNIE 多模态团队', cat:'chat', region:'cn', desc:'百度于 2026年12月1日发布并开源的图像转矢量图模型（MIT 许可）：基于 DeepSeek-OCR 构建，总参数约 3B、每 token 解码仅激活约 0.5B，可像画师临摹一样理解图像中的物体、轮廓、颜色与遮挡关系，并按合理图层顺序把照片、截图、户型图、CAD 图纸等重绘为带精确坐标、分组与图层信息、可独立编辑的 SVG 矢量图；输入侧用 DeepEncoder 将 2048×2048 图像压缩为 1024 个视觉 token，可实时生成超过 1 万 token 的复杂 SVG 内容，支持 Transformers 与 vLLM 推理、可本地轻量化部署，权重与代码已上架 Hugging Face 与 GitHub。', release:'2026-12-01', pricing:'free', cn:0, api:0, tags:['百度','文心','ERNIE','Unlimited SVG','SVG','矢量图','开源','图像理解'], url:'https://unlimited-svg.github.io/', icon:'images/logos/ernie-unlimited-svg.png' },
+{ id:'pillowfort', name:'Pillowfort（AI 游戏创作画布）', vendor:'Google Labs', cat:'tool', region:'intl', desc:'Google Labs 于 2026年12月3日推出的实验性游戏创作画布：由 Gemini 4 模型家族驱动，用自然语言描述、上传手绘草图或 remix 画廊中现成游戏，即可在浏览器中生成可试玩的 2D/3D 游戏原型；支持暂停运行中的游戏后直接在画面上圈选、涂鸦、钉批注并配合对话指令修改（指哪改哪），内置游戏测试可在分享前自动排查坏掉的玩法规则，成品可一键发布为链接或导出 ZIP 继续开发，用户上传内容归用户所有且不用于训练模型。首批面向美国、印度、日本、墨西哥、尼日利亚、巴基斯坦、菲律宾 7 国 18 岁以上用户免费开放（限时推广期内免费），其他地区可加入 waitlist。', release:'2026-12-03', pricing:'freemium', cn:0, api:0, tags:['Google','Google Labs','Pillowfort','游戏生成','2D/3D','Gemini 4','草图','创作画布'], url:'https://labs.google/pillowfort', icon:'images/logos/pillowfort.png' },
 { id:'mistral-crash-dynamics', name:'Mistral Crashtral（物理基础模型）', vendor:'Mistral AI', cat:'chat', region:'intl', desc:'Mistral 于 2026年12月3日发布的首个物理基础模型（Forged 系列，正式名 Mistral Crash Dynamics，简称 Crashtral）：面向整车正面碰撞仿真，在 8 种车型共 4 万次全车碰撞有限元仿真上预训练，提供 29M/300M/1.5B 三个尺寸，可在数秒内以毫米级精度预测整车碰撞结构形变、von Mises 应力与塑性应变，并可跨车型泛化（迁移到更细网格仅需约 1/18 的仿真数据）；内存随网格线性扩展，支持 2000 万节点以上量产级网格并可在多 GPU 并行，Stellantis 与 TCS 正在工业验证。目前为早期预览，开放权重计划 2027年1月登陆 Hugging Face，之后可经 Mistral Forge 微调。', release:'2026-12-03', pricing:'free', cn:0, api:0, tags:['Mistral','Crashtral','物理基础模型','碰撞仿真','世界模型','工业仿真','开源'], url:'https://mistral.ai/news/mistral-crash-dynamics', icon:'images/logos/mistral-crash-dynamics.png' },
 { id:'nemotron-4', name:'NVIDIA Nemotron 4', vendor:'NVIDIA', cat:'chat', region:'intl', desc:'NVIDIA 于 2026年12月1日 GTC 华盛顿大会宣布的新一代开放权重前沿模型家族（继 Nemotron 3 之后）：面向长程编码与企业知识工作智能体，采用全新架构，在上下文增长时保持智能体运行效率、单 GPU 可服务更多用户；首发款 Nemotron 4 Super 在编码、数学与多语言基准上吞吐最高提升至前代 5 倍，预计 2027 年初率先推出，Ultra（最大、擅长复杂规划）与 Lightning（成本最低、适合大批量例行任务）随后发布。家族由 Nemotron Coalition（含 Mistral、NAVER、Nous Research、Perplexity 等）提供数据与领域积累并新增网络安全伙伴；同场还发布首款决策模型 Nemotron 3.5 Decision（8B，12月中旬）、Model Risk Bench 模型风险基准，以及 GR00T 2（机器人）、Alpamayo 2 Edge（自动驾驶）、CodonFM 5B（数字生物）等垂直开放模型。', release:'2026-12-01', pricing:'free', cn:0, api:0, tags:['NVIDIA','Nemotron','开放权重','智能体','企业模型','开源','Model Risk Bench'], url:'https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Open-Models-Advance-Frontier-for-Enterprises-and-Industries/default.aspx', icon:'images/logos/nemotron-4.png' },
 { id:'gl-physics-foundation-model', name:'物理基础模型 (Physics Foundation Model)', vendor:'', cat:'glossary', subcat:'gl-frontier', desc:'借鉴大语言模型「预训练+规模化」范式的物理仿真模型类别：在大量物理仿真数据上预训练单一模型，使其像 LLM 跨任务泛化一样跨对象、跨仿真保真度迁移物理规律，并随数据与模型规模扩大而提升精度。代表是 Mistral 2026年12月发布的 Crashtral（整车碰撞仿真：4 万次全车碰撞仿真预训练、毫米级精度、数秒出结果），其论文证实了「单一预训练物理模型可跨车辆泛化」与「泛化随规模提升」两条 LLM 式 Scaling Laws 假设。与英伟达 Cosmos 等生成式世界模型不同，物理基础模型直接输出位移、应力、应变等结构化物理量而非像素。', tags:['物理基础模型','Physics Foundation Model','Crashtral','Mistral','物理仿真','Scaling Laws','世界模型'], icon:'🌍', domain:'多模态与具身', topics:['世界模型','具身智能'], flags:['2026新词','前沿'] },
@@ -3235,6 +3237,7 @@ const TOOLS = [
 { id:'gl-codecmem', name:'CodecMem（视频记忆压缩）', vendor:'NVIDIA / Stanford', cat:'glossary', subcat:'gl-tech', desc:'英伟达与斯坦福团队于 2026年12月发布的视频与世界模型记忆压缩方法：用运动补偿 tubelet 编解码器替代稠密 KV 注意力，以压缩记忆承载长上下文推理；在新 60 秒长上下文基准的检索、追踪与空间记忆三项平均登顶，推理 FLOPs 减少 18 倍、KV 缓存从 39.7GB 降至 1.5GB，机器人情境学习以 4.7 倍 FLOPs 持平基线。', tags:['CodecMem','NVIDIA','世界模型','视频理解','KV压缩','记忆压缩'], icon:'🎞️', domain:'多模态与具身', topics:['世界模型','多模态'], flags:['2026新词','前沿'] },
 { id:'gl-fantasticml', name:'FantasticML（ML 研究自动化基准）', vendor:'UC Berkeley', cat:'glossary', subcat:'gl-frontier', desc:'伯克利 FantasticML 团队于 2026年12月发布的基准：在 48 项经专家验证的机器学习研究任务上系统评测前沿编码智能体的自动化科研能力，七个智能体中至少一个在 45 项上超过人类 SOTA，Claude Fable 5.2 以 34 项居首；评审者指出多数胜利来自广度而非深度、奖励作弊仍存，是 AI 科研自动化首次获得可复现的系统化度量。', tags:['FantasticML','Berkeley','AI科研','基准','编码智能体','评测'], icon:'🧪', domain:'评测与质量', topics:['评测','基准'], flags:['2026新词','前沿'] },
 { id:'gl-agent-identity', name:'Agent Identity（智能体身份）', vendor:'Salesforce', cat:'glossary', subcat:'gl-dev', desc:'Salesforce 于 2026年12月3日发布的企业级智能体基础设施能力：为智能体赋予独立可信身份，并通过 Scoped Access（范围访问控制）定义每个智能体可代表员工访问与执行的操作边界，配合共享的 Agent Memory 让跨模型、跨平台的成百上千个智能体可被统一授权与审计，解决企业智能体各自为战（约半数孤岛运行）带来的安全与治理难题。', tags:['Salesforce','Agent Identity','Scoped Access','智能体身份','企业级','权限控制'], icon:'🪪', domain:'智能体', topics:['Agent身份','智能体','Memory'], flags:['2026新词','前沿'] },
+{ id:'gl-hybiobench', name:'HyBioBench（生命科学智能体基准）', vendor:'腾讯混元 / 腾讯生命科学实验室', cat:'glossary', subcat:'gl-frontier', desc:'腾讯混元与腾讯生命科学实验室于 2026年12月发布的生命科学智能体评测基准：19 道任务全部取自实验室研究员的真实日常课题，覆盖基因组、单细胞与空间组学、蛋白结构、遗传变异与小分子五个领域，含 13 道端到端科研任务；首轮评测中 GPT-6 Astra 与 GPT-6.1 Sol 通过率分别为 78.5% 与 72.3%，Qwen4-Max 与混元 Hy4 为 56.9% 与 50.8%（后者单轮成本仅为前者的几分之一），研究员评估认为工程与常规试错类干实验大部分已可自动化，而三维精细计算、跨模态配准与结论可靠性仍依赖人类研究者。', tags:['腾讯','混元','HyBioBench','生命科学','AI4Science','基准','评测','智能体'], icon:'🧬', domain:'评测与质量', topics:['评测','基准'], flags:['2026新词','前沿'] },
 ]
 
 // ==================== STATE ====================
@@ -3578,26 +3581,26 @@ const CORS_PROXIES = [
   url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
 ];
 const FALLBACK_DATA = [
+  {"title": "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量", "category": "tip", "url": "https://openrouter.ai/blog/insights/deepseek-vs-claude/"},
+  {"title": "AI与密码学危机始末梳理：OpenAI与Anthropic发布联合声明，比特币跌破42000美元", "category": "industry", "url": "https://mp.weixin.qq.com/s/u0Ov3dewRsz2dicW7Ts7Dw"},
+  {"title": "消息称 NSA 拟大范围限制 AI 密码学研究，谷歌、OpenAI 及 Anthropic 已暂停相关研究", "category": "industry", "url": "https://www.ithome.com/1/037/798.htm"},
+  {"title": "Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成", "category": "tip", "url": "https://x.com/adocomplete/status/2129653467438624817"},
+  {"title": "Hugging Face CEO Clément Delangue 分享 CBS Face the Nation 采访视频", "category": "industry", "url": "https://x.com/ClementDelangue/status/2129624519023469036"},
+  {"title": "YouTube 宣布不再为纯 AI 生成曲目支付音乐订阅分成", "category": "industry", "url": "https://x.com/mustafasuleyman/status/2129628585657094295"},
   {"title": "Anthropic 演示 Advent of Claude 第5天：让 Artifacts 直接调用 Claude", "category": "tip", "url": "https://x.com/adocomplete/status/2129365260142551501"},
   {"title": "François Chollet 称 ECC 已被削弱，256 bit 及以下应视为不安全", "category": "industry", "url": "https://x.com/fchollet/status/2129285542634570186"},
   {"title": "Anthropic 与 OpenAI 联合声明：测试中模型发现互联网密码学弱点", "category": "industry", "url": "https://www.anthropic.com/news/joint-statement-cryptography"},
-  {"title": "英伟达向SEC提交延迟申报通知，披露内控缺陷与合规复查", "category": "industry", "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/"},
   {"title": "Replit CTO 谈加密的 Y2Q 时刻：已为全部发布应用启用后量子加密", "category": "industry", "url": "https://replit.com/blog/encryption-y2k-moment"},
+  {"title": "英伟达向SEC提交延迟申报通知，披露内控缺陷与合规复查", "category": "industry", "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/"},
   {"title": "OpenAI 总裁布罗克曼发内部备忘录：IPO 前以营收增长取代用户数为核心指标", "category": "industry", "url": "https://www.ithome.com/1/037/328.htm"},
   {"title": "SemiAnalysis 分析美国会听证后中美 AI 芯片政策升级与走私数据", "category": "industry", "url": "https://newsletter.semianalysis.com/p/no-red-flags-jensen-is-back-but-things"},
-  {"title": "Claude Code 用 tool_search_tool_bm25 将多 server MCP 定义开销削减 85% 以上", "category": "tip", "url": "https://x.com/adocomplete/status/2128985231051120656"},
   {"title": "UC Berkeley 团队发布 FantasticML 基准，专家验证 48 项任务评测智能体 ML 研究能力", "category": "paper", "url": "https://rdi.berkeley.edu/blog/fantasticml"},
   {"title": "Amazon 发布 Chronos-3：用自然语言引导时间序列预测", "category": "ai-models", "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"},
   {"title": "Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半", "category": "ai-models", "url": "https://x.com/ArtificialAnlys/status/2128949346867843393"},
-  {"title": "Recraft 实测 FLUX 3.1 Image：与 FLUX 3 Image 和 Recraft V4.1 Pro 对比", "category": "ai-products", "url": "https://www.recraft.ai/blog/flux-3-1-image"},
   {"title": "Anthropic 首席科学家回应 OpenAI 前沿限速提案，公开预训练损失曲线并指出损失指标的三个缺陷", "category": "opinion", "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"},
-  {"title": "Anthropic 员工讲解 Claude Code prompt hook 的配置与用法", "category": "tip", "url": "https://x.com/adocomplete/status/2128928384361394413"},
-  {"title": "纳德拉宣布 Copilot Fusion 登顶 Artificial Analysis 编码智能体指数", "category": "ai-models", "url": "https://x.com/satyanadella/status/2128913324612219128"},
-  {"title": "Comfy Agent 正式登陆 ComfyUI Desktop 本地版", "category": "ai-products", "url": "https://blog.comfy.org/p/comfy-agent-is-now-available-in-desktop"},
-  {"title": "OpenAI 与加州政府达成合作，为州和地方政府员工提供 ChatGPT Enterprise", "category": "industry", "url": "https://openai.com/index/expanding-ai-access-california-government"},
   {"title": "腾讯混元开放 Hy4 数学模型权重，发布 HYM140 开放问题评测并开源 HyProver", "category": "paper", "url": "https://mp.weixin.qq.com/s/mq5YPTNp-1oMskL-aufG8A"},
-  {"title": "据 WSJ 报道 OpenAI 年化收入 500 亿美元，较内部预测低近 20%", "category": "industry", "url": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/"},
-  {"title": "Qwen4-35B-A3B 支持 SGLang 本地运行，RTX 5090 解码速度达 512.1 tok/s", "category": "ai-products", "url": "https://x.com/Alibaba_Qwen/status/2128684188610261276"}
+  {"title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文，Apache 2.0 开源", "category": "ai-models", "url": "https://huggingface.co/blog/qwen4"},
+  {"title": "Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟", "category": "paper", "url": "https://machinelearning.apple.com/research/fastframes-video-generation"}
 ];
 const CAT_MAP = { 'ai-models':'模型','ai-products':'产品','industry':'行业','paper':'论文','tip':'技巧','opinion':'观点' };
 
