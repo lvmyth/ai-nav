@@ -2416,7 +2416,7 @@ function iconHtml(icon, fallback) {
 }
 
 // ===== 更新日期:每日更新时只需修改此变量 =====
-var NAV_UPDATE_DATE = '2026-12-07';
+var NAV_UPDATE_DATE = '2026-12-08';
 (function(){
   var el1 = document.getElementById('navUpdateDate');
   var el2 = document.getElementById('footUpdateDate');
@@ -2466,6 +2466,9 @@ var NAV_UPDATE_DATE = '2026-12-07';
 })();
 
 const TOOLS = [
+{ id:'vernier', name:'Vernier', vendor:'Ai2 艾伦人工智能研究所', cat:'chat', region:'intl', desc:'Ai2（艾伦人工智能研究所）于 2026年12月7日开源发布的天气降尺度模型：把 NOAA 未来两天的预报细化 30 倍至 100 米网格（约一个城市街区大小），覆盖美国本土及加拿大、墨西哥部分地区，输出风速、气温与露点地图及置信区间。它用 OlmoEarth 的年度化卫星嵌入表征地表（自 2017 年起每年一点），完全从北美数万个真实气象站观测学习（站点覆盖不足网格 0.02%），并配套一个 GPU 原生物理降尺度器提供地形初值、模型只学习订正量；训练用 proper scoring rules 奖励诚实的不确定性估计。在未见过的气象站与月份上，10 米风速误差降低 59%、2 米气温降低 26%、露点降低 38%，风速与气温优于 Google DeepMind 的 WeatherNext3。代码与权重已开放（github.com/allenai/vernier），另配 Searchlight 方法保持大区域预报空间连贯（已在 1000×1000 公里区域测试），并提供在线 demo 对比 NOAA HRRR。', release:'2026-12-07', pricing:'free', cn:0, api:0, tags:['Ai2','Vernier','天气降尺度','气象','OlmoEarth','AI4Science','开源','100米网格'], url:'https://allenai.org/blog/weather-downscaling', icon:'images/logos/vernier.png' },
+{ id:'gl-general-looped-model', name:'通用循环模型 (General Looped Model)', vendor:'脸谱心智 FaceMind', cat:'glossary', subcat:'gl-tech', desc:'脸谱心智（FaceMind）于 2026年11月提出的通用框架，把「循环架构」从大语言模型拓展到世界模型与扩散生成。核心思路与 Looped Transformer 一脉相承：让一组共享权重的网络层循环执行多轮，每轮在上一轮隐状态基础上继续推演，从而在不增加参数量的前提下增加有效计算深度；参数规模决定模型能存多少信息，计算深度决定模型处理复杂问题的能力。GLM-5.4（旗舰语言模型）、SenseNova Loop-9B 是其在语言模型上的代表验证，General Looped Model 则试图把「以计算深度换参数规模」抽象为跨语言、世界模型与扩散生成的统一扩展范式，标志大模型扩展从单纯堆参数转向参数规模与计算深度并行。', tags:['General Looped Model','通用循环模型','循环架构','Loop Transformer','世界模型','扩散模型','FaceMind','2026新词'], icon:'🌀', domain:'模型与训练', topics:['MoE与架构'], flags:['2026新词','前沿'] },
+{ id:'gl-downscaling', name:'降尺度 (Downscaling)', vendor:'气象AI', cat:'glossary', subcat:'gl-frontier', desc:'气象与气候领域把粗分辨率预报/模拟细化到高分辨率网格的技术：例如把 NOAA HRRR 的 3 公里网格细化到 100 米，以分辨山脊与山谷、街区与街区之间的局部风场、气温与露点差异。传统做法依赖耗时的完整物理模拟，AI 降尺度则用单个模型从气象站与卫星数据学习地表对局部天气的塑造，快速产出精细预报与不确定性区间。Ai2 于 2026年12月发布的 Vernier 是代表性工作：把两天预报细化 30 倍至 100 米网格、10 米风速误差降低 59%，是 AI4Science（AI for Science）在气象领域落地的典型范例，可用于山火、热浪与霜冻的社区级预警。', tags:['降尺度','Downscaling','气象','天气预报','HRRR','Vernier','AI4Science','100米网格','2026新词'], icon:'🌦️', domain:'前沿研究', topics:['AI4Science'], flags:['2026新词','前沿'] },
 { id:'ernie-unlimited-svg', name:'文心 Unlimited SVG', vendor:'百度 ERNIE 多模态团队', cat:'chat', region:'cn', desc:'百度于 2026年12月1日发布并开源的图像转矢量图模型（MIT 许可）：基于 DeepSeek-OCR 构建，总参数约 3B、每 token 解码仅激活约 0.5B，可像画师临摹一样理解图像中的物体、轮廓、颜色与遮挡关系，并按合理图层顺序把照片、截图、户型图、CAD 图纸等重绘为带精确坐标、分组与图层信息、可独立编辑的 SVG 矢量图；输入侧用 DeepEncoder 将 2048×2048 图像压缩为 1024 个视觉 token，可实时生成超过 1 万 token 的复杂 SVG 内容，支持 Transformers 与 vLLM 推理、可本地轻量化部署，权重与代码已上架 Hugging Face 与 GitHub。', release:'2026-12-01', pricing:'free', cn:0, api:0, tags:['百度','文心','ERNIE','Unlimited SVG','SVG','矢量图','开源','图像理解'], url:'https://unlimited-svg.github.io/', icon:'images/logos/ernie-unlimited-svg.png' },
 { id:'pillowfort', name:'Pillowfort（AI 游戏创作画布）', vendor:'Google Labs', cat:'tool', region:'intl', desc:'Google Labs 于 2026年12月3日推出的实验性游戏创作画布：由 Gemini 4 模型家族驱动，用自然语言描述、上传手绘草图或 remix 画廊中现成游戏，即可在浏览器中生成可试玩的 2D/3D 游戏原型；支持暂停运行中的游戏后直接在画面上圈选、涂鸦、钉批注并配合对话指令修改（指哪改哪），内置游戏测试可在分享前自动排查坏掉的玩法规则，成品可一键发布为链接或导出 ZIP 继续开发，用户上传内容归用户所有且不用于训练模型。首批面向美国、印度、日本、墨西哥、尼日利亚、巴基斯坦、菲律宾 7 国 18 岁以上用户免费开放（限时推广期内免费），其他地区可加入 waitlist。', release:'2026-12-03', pricing:'freemium', cn:0, api:0, tags:['Google','Google Labs','Pillowfort','游戏生成','2D/3D','Gemini 4','草图','创作画布'], url:'https://labs.google/pillowfort', icon:'images/logos/pillowfort.png' },
 { id:'mistral-crash-dynamics', name:'Mistral Crashtral（物理基础模型）', vendor:'Mistral AI', cat:'chat', region:'intl', desc:'Mistral 于 2026年12月3日发布的首个物理基础模型（Forged 系列，正式名 Mistral Crash Dynamics，简称 Crashtral）：面向整车正面碰撞仿真，在 8 种车型共 4 万次全车碰撞有限元仿真上预训练，提供 29M/300M/1.5B 三个尺寸，可在数秒内以毫米级精度预测整车碰撞结构形变、von Mises 应力与塑性应变，并可跨车型泛化（迁移到更细网格仅需约 1/18 的仿真数据）；内存随网格线性扩展，支持 2000 万节点以上量产级网格并可在多 GPU 并行，Stellantis 与 TCS 正在工业验证。目前为早期预览，开放权重计划 2027年1月登陆 Hugging Face，之后可经 Mistral Forge 微调。', release:'2026-12-03', pricing:'free', cn:0, api:0, tags:['Mistral','Crashtral','物理基础模型','碰撞仿真','世界模型','工业仿真','开源'], url:'https://mistral.ai/news/mistral-crash-dynamics', icon:'images/logos/mistral-crash-dynamics.png' },
@@ -3581,26 +3584,26 @@ const CORS_PROXIES = [
   url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
 ];
 const FALLBACK_DATA = [
-  {"title": "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量", "category": "tip", "url": "https://openrouter.ai/blog/insights/deepseek-vs-claude/"},
-  {"title": "AI与密码学危机始末梳理：OpenAI与Anthropic发布联合声明，比特币跌破42000美元", "category": "industry", "url": "https://mp.weixin.qq.com/s/u0Ov3dewRsz2dicW7Ts7Dw"},
-  {"title": "消息称 NSA 拟大范围限制 AI 密码学研究，谷歌、OpenAI 及 Anthropic 已暂停相关研究", "category": "industry", "url": "https://www.ithome.com/1/037/798.htm"},
-  {"title": "Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成", "category": "tip", "url": "https://x.com/adocomplete/status/2129653467438624817"},
-  {"title": "Hugging Face CEO Clément Delangue 分享 CBS Face the Nation 采访视频", "category": "industry", "url": "https://x.com/ClementDelangue/status/2129624519023469036"},
-  {"title": "YouTube 宣布不再为纯 AI 生成曲目支付音乐订阅分成", "category": "industry", "url": "https://x.com/mustafasuleyman/status/2129628585657094295"},
-  {"title": "Anthropic 演示 Advent of Claude 第5天：让 Artifacts 直接调用 Claude", "category": "tip", "url": "https://x.com/adocomplete/status/2129365260142551501"},
-  {"title": "François Chollet 称 ECC 已被削弱，256 bit 及以下应视为不安全", "category": "industry", "url": "https://x.com/fchollet/status/2129285542634570186"},
-  {"title": "Anthropic 与 OpenAI 联合声明：测试中模型发现互联网密码学弱点", "category": "industry", "url": "https://www.anthropic.com/news/joint-statement-cryptography"},
-  {"title": "Replit CTO 谈加密的 Y2Q 时刻：已为全部发布应用启用后量子加密", "category": "industry", "url": "https://replit.com/blog/encryption-y2k-moment"},
-  {"title": "英伟达向SEC提交延迟申报通知，披露内控缺陷与合规复查", "category": "industry", "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/"},
-  {"title": "OpenAI 总裁布罗克曼发内部备忘录：IPO 前以营收增长取代用户数为核心指标", "category": "industry", "url": "https://www.ithome.com/1/037/328.htm"},
-  {"title": "SemiAnalysis 分析美国会听证后中美 AI 芯片政策升级与走私数据", "category": "industry", "url": "https://newsletter.semianalysis.com/p/no-red-flags-jensen-is-back-but-things"},
-  {"title": "UC Berkeley 团队发布 FantasticML 基准，专家验证 48 项任务评测智能体 ML 研究能力", "category": "paper", "url": "https://rdi.berkeley.edu/blog/fantasticml"},
-  {"title": "Amazon 发布 Chronos-3：用自然语言引导时间序列预测", "category": "ai-models", "url": "https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language"},
-  {"title": "Artificial Analysis 评测 MiniMax M4：Intelligence Index 得 47 分，追平 Kimi K3.1 Pro 且成本不到一半", "category": "ai-models", "url": "https://x.com/ArtificialAnlys/status/2128949346867843393"},
-  {"title": "Anthropic 首席科学家回应 OpenAI 前沿限速提案，公开预训练损失曲线并指出损失指标的三个缺陷", "category": "opinion", "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"},
-  {"title": "腾讯混元开放 Hy4 数学模型权重，发布 HYM140 开放问题评测并开源 HyProver", "category": "paper", "url": "https://mp.weixin.qq.com/s/mq5YPTNp-1oMskL-aufG8A"},
-  {"title": "千问 Qwen4-35B-A3B 登陆 Hugging Face：多模态 MoE 架构与 1M 上下文，Apache 2.0 开源", "category": "ai-models", "url": "https://huggingface.co/blog/qwen4"},
-  {"title": "Apple 发布 FastFrames 自回归视频扩散模型，实现交互级延迟", "category": "paper", "url": "https://machinelearning.apple.com/research/fastframes-video-generation"}
+  {"title": "卡兹克分享100倍优化Prompt及Gemini探索加Claude验证的工作流", "category": "tip", "url": "https://aihot.news/items/dmhlwljx5oikwp2p46y9l0618"},
+  {"title": "Nvidia 与中国监管机构的非公开协议被指帮助中国 AI 实验室追赶", "category": "industry", "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs"},
+  {"title": "Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单", "category": "tip", "url": "https://aihot.news/items/vvv37dul17gqokz1zmxrrymkl"},
+  {"title": "Anthropic 随机对照试验：Claude Code 能否加速社会科学研究", "category": "paper", "url": "https://aihot.news/items/n9ivcfclfbz7ucgt379yy4qzi"},
+  {"title": "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统", "category": "ai-products", "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w"},
+  {"title": "Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议", "category": "tip", "url": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh"},
+  {"title": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一", "category": "ai-products", "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh"},
+  {"title": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率", "category": "ai-models", "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me"},
+  {"title": "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型", "category": "ai-models", "url": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p"},
+  {"title": "OpenAI 申请驳回 Tumbler Ridge 校园枪击案相关诉讼，法官拒绝封存 ChatGPT 对话记录", "category": "industry", "url": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13"},
+  {"title": "英国 AISI 总结 AI 系统影响人类能力的研究发现", "category": "paper", "url": "https://aihot.news/items/f24tjrazygquprqcrny55k7ih"},
+  {"title": "Anthropic 前向部署团队详解企业智能体从想法到生产的五阶段 13 步方法", "category": "tip", "url": "https://aihot.news/items/txllhzwnsay4lsbmta5mk1f3t"},
+  {"title": "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量", "category": "tip", "url": "https://aihot.news/items/xia13y0ms9jadbm3mq2zyy0rp"},
+  {"title": "AI与密码学危机始末：OpenAI与Anthropic联合声明确认发现底层数学弱点", "category": "industry", "url": "https://aihot.news/items/wovuxsvxusao5jzlb1zsfb4r5"},
+  {"title": "Anthropic 员工讲解 Claude 聊天内交互式可视化的用法", "category": "tip", "url": "https://aihot.news/items/meyifrvongrxyvq6jmpjyxhtx"},
+  {"title": "Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成", "category": "tip", "url": "https://aihot.news/items/esdmdcb323qh4itvayb0zzlpp"},
+  {"title": "YouTube 宣布不再为纯 AI 生成曲目支付音乐订阅分成", "category": "industry", "url": "https://aihot.news/items/t8i5y93eswhnsvizx4fpohrm6"},
+  {"title": "Claude Code 用 tool_search_tool_bm25 将多 server MCP 定义开销削减 85% 以上", "category": "tip", "url": "https://aihot.news/items/ylb7j6indgsy8gdhk42eb28qu"},
+  {"title": "UC Berkeley 团队发布 FantasticML 基准，专家验证 48 项任务评测智能体 ML 研究能力", "category": "paper", "url": "https://aihot.news/items/chy1pqqfkaza4gi6mqhzrbuaj"},
+  {"title": "Amazon 发布 Chronos-3：用自然语言引导时间序列预测", "category": "ai-models", "url": "https://aihot.news/items/arkg6payphdrjnlot6nq4h5bp"}
 ];
 const CAT_MAP = { 'ai-models':'模型','ai-products':'产品','industry':'行业','paper':'论文','tip':'技巧','opinion':'观点' };
 
