@@ -2416,7 +2416,7 @@ function iconHtml(icon, fallback) {
 }
 
 // ===== 更新日期:每日更新时只需修改此变量 =====
-var NAV_UPDATE_DATE = '2026-12-08';
+var NAV_UPDATE_DATE = '2026-12-09';
 (function(){
   var el1 = document.getElementById('navUpdateDate');
   var el2 = document.getElementById('footUpdateDate');
@@ -2466,6 +2466,11 @@ var NAV_UPDATE_DATE = '2026-12-08';
 })();
 
 const TOOLS = [
+{ id:'nano-banana-3', name:'Nano Banana 3', vendor:'Google DeepMind', cat:'image', region:'intl', desc:'Google DeepMind 于 2026年12月8日发布的最新一代图像生成模型（Gemini 图像家族，中文俗称「香蕉3」）：主打商用级精准修图，改进空间识别，可用鼠标点击、圈画或文字指令确定物体边缘并拖拽移动、改材质、按 HEX 色号重新着色与指定字体改字；能把任意图片拆分为背景、物体、文字等多个图层，支持透明背景 PNG 直出、可编辑分层 SVG 与多轮/跨图一致性，原生 1K/2K 输出并可放大至 4K/8K（8K 约 0.34 美元/次）。所有生成图带 SynthID 水印与 C2PA 内容凭证。发布首日即登顶 Higgsfield Arena 图像榜（1067 分、与 Seedream 5.5 并列第一，较 Nano Banana 2.1 高 47 分），并陆续上线 Gemini 应用、Google 搜索、Google Pics、Krea、fal，以及 Adobe Firefly、Figma Weave、ComfyUI、Picsart 等创作平台，可通过付费 Gemini API 与 Google AI Studio 调用。', release:'2026-12-08', pricing:'freemium', cn:0, api:1, tags:['Google','DeepMind','Nano Banana 3','图像生成','图像编辑','图层拆分','透明背景','SVG','8K','SynthID'], url:'https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/', icon:'images/logos/nano-banana-3.png' },
+{ id:'minimax-code', name:'MiniMax Code', vendor:'MiniMax 稀宇科技', cat:'code', region:'cn', desc:'MiniMax 于 2026年12月9日发布 Agent 效率技术报告并开源核心代码的智能体执行框架（Harness）：在覆盖软件工程、终端、浏览器与桌面操作、深度检索的 230 项综合任务盲测中得分 57.59%，与最高分 Claude Code（58.18%）统计无显著差异，但单任务 Token 消耗降低 57.1%、加权成本降低 55.1%。通过 Window Freeze、Compact History、Tool Search（按需加载工具说明）与 Multi-step Programs 削减「上下文税」，在 Browser/Computer Use 场景用 PTC（程序化工具调用）把模型请求从 132 次降至 26 次、Token 从 15.9M 降至 1.43M；采用 Coordinator + Worker 架构让不同模型分责拆解与执行，并把成熟工作流沉淀为 Skill/Plugin/Mini App。核心代码以 MIT 协议开源（github.com/MiniMax-AI/minimax-code），国内可通过 code.minimax.cn 使用。', release:'2026-12-09', pricing:'freemium', cn:1, api:1, tags:['MiniMax','稀宇科技','MiniMax Code','Harness','编码智能体','Agent','PTC','开源','MIT','国产'], url:'https://github.com/MiniMax-AI/minimax-code', icon:'images/logos/minimax-code.png' },
+{ id:'claude-tag', name:'Claude Tag', vendor:'Anthropic', cat:'agent', region:'intl', desc:'Anthropic 于 2026年12月8日宣布在 Slack 正式可用的 Claude 智能体：用户可在频道和群聊中 @Claude 交付工作，Claude 以独立的 Agent 身份（而非某个用户身份）访问系统，对应功能为「联合 Agent 访问」（federated agent access）——管理员可决定哪些 Slack 频道能访问哪个系统。它同时是 Anthropic 开放标准 Workload Authorization Grant（WAG）的首个落地产品：管理员把授权服务器/网关配置归入访问包（bundle）再绑定到具体频道，支持自建网关、AWS 角色、Google Cloud 身份与基于 WAG 的 OAuth 授权服务器四种连接方式。目前仅在 Slack 频道生效，私聊暂不支持。', release:'2026-12-08', pricing:'unknown', cn:0, api:0, tags:['Anthropic','Claude','Claude Tag','Slack','Agent身份','WAG','联合Agent访问'], url:'https://claude.com/', icon:'images/logos/claude-tag.png' },
+{ id:'gl-wag', name:'Workload Authorization Grant (WAG)', vendor:'Anthropic / IETF', cat:'glossary', subcat:'gl-frontier', desc:'Anthropic 联合 OpenAI、Okta、Defakto、Ping Identity 工程师起草、2026年12月8日发布并提交 IETF 的开放标准（Internet-Draft），让每个 AI Agent 拥有可追溯的短期凭证与按权限限定的访问，无需在多个 Agent 间共享 API 密钥或服务账号。它基于 OAuth 2.0，采用 RFC 7523 的 JWT Bearer 授权类型：Agent 从所属平台获得一张平台签名的短期 WAG（类型标识 oauth-wag+jwt，Claude 实现有效期不超过 45 秒、不发 refresh token），向目标系统的授权服务器换取 access token；授权服务器只需一次登记平台的 JWKS 公钥与签发地址，即可免逐个注册地接纳海量动态 Agent。已在 Claude Tag（公开测试）与 Claude Managed Agents（私测）落地，Datadog、PostHog 的 MCP 服务器已支持，CVS Health 用于接入内部 MCP 服务器，身份提供商 Defakto 已支持、Okta 开发中。', tags:['WAG','Workload Authorization Grant','Agent身份','OAuth','IETF','短期凭证','MCP','Anthropic','2026新词'], icon:'🪪', domain:'安全与对齐', topics:['智能体安全','AI安全'], flags:['2026新词','前沿'] },
+{ id:'gl-harness-audit', name:'Harness 审计 (harness-audit)', vendor:'Anthropic', cat:'glossary', subcat:'gl-dev', desc:'Anthropic 在 Claude Code 2.1.335（2026年12月3日）中引入的 /claude-api harness-audit 子命令及其背后的工程概念：自动找出「为旧模型写的」agent harness 代码，并以 diff 形式提出修改建议。它检查五类易随模型换代而过期的补丁——循环上限（loop limits）、子代理（sub-agents）、上下文管理（context management）、注入提醒（injected reminders）与会话启动代码（session-start code），因为 harness 中每个组件都编码了一个「模型做不到某件事」的假设，模型进步后这些假设会迅速失效、反而拖累效果。配套的 prompt-audit 则从提示词层面检查「先问再做」「一律委派」「把早前回答视为已完成」等反模式。它把模型升级后的 harness 返工从人工排查变成可重复执行的工程步骤。', tags:['harness-audit','prompt-audit','Agent Harness','Claude Code','反模式','代码审计','2026新词'], icon:'🔍', domain:'工程与部署', topics:['AI编程','工程方法论'], flags:['2026新词','实用'] },
 { id:'vernier', name:'Vernier', vendor:'Ai2 艾伦人工智能研究所', cat:'chat', region:'intl', desc:'Ai2（艾伦人工智能研究所）于 2026年12月7日开源发布的天气降尺度模型：把 NOAA 未来两天的预报细化 30 倍至 100 米网格（约一个城市街区大小），覆盖美国本土及加拿大、墨西哥部分地区，输出风速、气温与露点地图及置信区间。它用 OlmoEarth 的年度化卫星嵌入表征地表（自 2017 年起每年一点），完全从北美数万个真实气象站观测学习（站点覆盖不足网格 0.02%），并配套一个 GPU 原生物理降尺度器提供地形初值、模型只学习订正量；训练用 proper scoring rules 奖励诚实的不确定性估计。在未见过的气象站与月份上，10 米风速误差降低 59%、2 米气温降低 26%、露点降低 38%，风速与气温优于 Google DeepMind 的 WeatherNext3。代码与权重已开放（github.com/allenai/vernier），另配 Searchlight 方法保持大区域预报空间连贯（已在 1000×1000 公里区域测试），并提供在线 demo 对比 NOAA HRRR。', release:'2026-12-07', pricing:'free', cn:0, api:0, tags:['Ai2','Vernier','天气降尺度','气象','OlmoEarth','AI4Science','开源','100米网格'], url:'https://allenai.org/blog/weather-downscaling', icon:'images/logos/vernier.png' },
 { id:'gl-general-looped-model', name:'通用循环模型 (General Looped Model)', vendor:'脸谱心智 FaceMind', cat:'glossary', subcat:'gl-tech', desc:'脸谱心智（FaceMind）于 2026年11月提出的通用框架，把「循环架构」从大语言模型拓展到世界模型与扩散生成。核心思路与 Looped Transformer 一脉相承：让一组共享权重的网络层循环执行多轮，每轮在上一轮隐状态基础上继续推演，从而在不增加参数量的前提下增加有效计算深度；参数规模决定模型能存多少信息，计算深度决定模型处理复杂问题的能力。GLM-5.4（旗舰语言模型）、SenseNova Loop-9B 是其在语言模型上的代表验证，General Looped Model 则试图把「以计算深度换参数规模」抽象为跨语言、世界模型与扩散生成的统一扩展范式，标志大模型扩展从单纯堆参数转向参数规模与计算深度并行。', tags:['General Looped Model','通用循环模型','循环架构','Loop Transformer','世界模型','扩散模型','FaceMind','2026新词'], icon:'🌀', domain:'模型与训练', topics:['MoE与架构'], flags:['2026新词','前沿'] },
 { id:'gl-downscaling', name:'降尺度 (Downscaling)', vendor:'气象AI', cat:'glossary', subcat:'gl-frontier', desc:'气象与气候领域把粗分辨率预报/模拟细化到高分辨率网格的技术：例如把 NOAA HRRR 的 3 公里网格细化到 100 米，以分辨山脊与山谷、街区与街区之间的局部风场、气温与露点差异。传统做法依赖耗时的完整物理模拟，AI 降尺度则用单个模型从气象站与卫星数据学习地表对局部天气的塑造，快速产出精细预报与不确定性区间。Ai2 于 2026年12月发布的 Vernier 是代表性工作：把两天预报细化 30 倍至 100 米网格、10 米风速误差降低 59%，是 AI4Science（AI for Science）在气象领域落地的典型范例，可用于山火、热浪与霜冻的社区级预警。', tags:['降尺度','Downscaling','气象','天气预报','HRRR','Vernier','AI4Science','100米网格','2026新词'], icon:'🌦️', domain:'前沿研究', topics:['AI4Science'], flags:['2026新词','前沿'] },
@@ -3584,26 +3589,26 @@ const CORS_PROXIES = [
   url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
 ];
 const FALLBACK_DATA = [
-  {"title": "卡兹克分享100倍优化Prompt及Gemini探索加Claude验证的工作流", "category": "tip", "url": "https://aihot.news/items/dmhlwljx5oikwp2p46y9l0618"},
-  {"title": "Nvidia 与中国监管机构的非公开协议被指帮助中国 AI 实验室追赶", "category": "industry", "url": "https://aihot.news/items/t5l043l0vfow119a7gmgd4dcs"},
-  {"title": "Grok Bot 工程负责人批驳 software factory 一词，给出用 Agent 改进代码库的七大类技术清单", "category": "tip", "url": "https://aihot.news/items/vvv37dul17gqokz1zmxrrymkl"},
-  {"title": "Anthropic 随机对照试验：Claude Code 能否加速社会科学研究", "category": "paper", "url": "https://aihot.news/items/n9ivcfclfbz7ucgt379yy4qzi"},
-  {"title": "Goodfire 为 Kimi K3.1 Pro 发布基于激活探针的前沿级安全监控系统", "category": "ai-products", "url": "https://aihot.news/items/akb92r29d71pr0h6pi4b90j6w"},
-  {"title": "Claude Code 推出 advisor 功能，可在关键节点引入另一个模型提供建议", "category": "tip", "url": "https://aihot.news/items/kxef0jx6pfcpc567rswg6ftfh"},
-  {"title": "GitHub Copilot Fusion 正式发布，编码智能体榜单登顶且成本约为 Claude Code 三分之一", "category": "ai-products", "url": "https://aihot.news/items/hn1zhutmbcpt8d4me3s1155nh"},
-  {"title": "Ai2 开源发布 Vernier 模型，将 NOAA 预报降尺度到 100 米分辨率", "category": "ai-models", "url": "https://aihot.news/items/eekcf18ngib653b02wbk1r3me"},
-  {"title": "蚂蚁开源百灵 Ling-3.2-flash 多模态 MoE 模型", "category": "ai-models", "url": "https://aihot.news/items/z2t73byvtylpl830uom6uk14p"},
-  {"title": "OpenAI 申请驳回 Tumbler Ridge 校园枪击案相关诉讼，法官拒绝封存 ChatGPT 对话记录", "category": "industry", "url": "https://aihot.news/items/q9azxqxg4bpkm5w589ez7ow13"},
-  {"title": "英国 AISI 总结 AI 系统影响人类能力的研究发现", "category": "paper", "url": "https://aihot.news/items/f24tjrazygquprqcrny55k7ih"},
-  {"title": "Anthropic 前向部署团队详解企业智能体从想法到生产的五阶段 13 步方法", "category": "tip", "url": "https://aihot.news/items/txllhzwnsay4lsbmta5mk1f3t"},
-  {"title": "OpenRouter 实测对比 DeepSeek V4.1 Flash 与 Claude 5.5 的编码成本与质量", "category": "tip", "url": "https://aihot.news/items/xia13y0ms9jadbm3mq2zyy0rp"},
-  {"title": "AI与密码学危机始末：OpenAI与Anthropic联合声明确认发现底层数学弱点", "category": "industry", "url": "https://aihot.news/items/wovuxsvxusao5jzlb1zsfb4r5"},
-  {"title": "Anthropic 员工讲解 Claude 聊天内交互式可视化的用法", "category": "tip", "url": "https://aihot.news/items/meyifrvongrxyvq6jmpjyxhtx"},
-  {"title": "Anthropic 员工实测 Claude Code /goal：Stop hook 驱动目标检查直到条件达成", "category": "tip", "url": "https://aihot.news/items/esdmdcb323qh4itvayb0zzlpp"},
-  {"title": "YouTube 宣布不再为纯 AI 生成曲目支付音乐订阅分成", "category": "industry", "url": "https://aihot.news/items/t8i5y93eswhnsvizx4fpohrm6"},
-  {"title": "Claude Code 用 tool_search_tool_bm25 将多 server MCP 定义开销削减 85% 以上", "category": "tip", "url": "https://aihot.news/items/ylb7j6indgsy8gdhk42eb28qu"},
-  {"title": "UC Berkeley 团队发布 FantasticML 基准，专家验证 48 项任务评测智能体 ML 研究能力", "category": "paper", "url": "https://aihot.news/items/chy1pqqfkaza4gi6mqhzrbuaj"},
-  {"title": "Amazon 发布 Chronos-3：用自然语言引导时间序列预测", "category": "ai-models", "url": "https://aihot.news/items/arkg6payphdrjnlot6nq4h5bp"}
+  {"title": "面壁智能 MiniCPM5-15B-A2.5B 以 123 分获 CMO 2026 金牌，分享端侧高阶推理实践", "category": "ai-models", "url": "https://aihot.news/items/yguvvu6jwme5dffumdqk84se8"},
+  {"title": "Anthropic 员工演示 Claude artifact 连接应用的使用方式与权限控制", "category": "ai-products", "url": "https://aihot.news/items/mrq0eibgqalokxhfren2xxklk"},
+  {"title": "OpenRouter 实测 Claude Skills：按需加载如何在三个阶段节省 token", "category": "tip", "url": "https://aihot.news/items/blpi5hbslnf3730uzue2zkhhi"},
+  {"title": "实测Nano Banana 3：长板极长的偏科生图模型", "category": "ai-models", "url": "https://aihot.news/items/ynpl04b0gleuga71kwpn9m7ws"},
+  {"title": "MiniMax 发布 MiniMax Code：同等质量下 Token 消耗降低 57.1% 并开源", "category": "paper", "url": "https://aihot.news/items/cwf72hyplnzxg3b1dkxjnt95m"},
+  {"title": "Google DeepMind 的 Nano Banana 3 上线 Krea 平台", "category": "ai-products", "url": "https://aihot.news/items/er50u20aghqjdln8tb5i4j1qc"},
+  {"title": "Nano Banana 3 开始在 Google Pics 推出", "category": "ai-products", "url": "https://aihot.news/items/sr8negro0jb9ce56he6n94fst"},
+  {"title": "Dario Amodei 回应加州 AI 安全法案并给出初步看法", "category": "opinion", "url": "https://aihot.news/items/cthj7e8tq1iptqw0imktxrv1x"},
+  {"title": "OpenAI 用 Codex 协助发现并追踪 Windows .NET Framework 漏洞，Microsoft 已修复", "category": "industry", "url": "https://aihot.news/items/exxx79ket9f3us35yfxxv8k6v"},
+  {"title": "Nano Banana 3 首次登顶 Higgsfield Arena 图像排行榜，与 Seedream 5.5 并列第一", "category": "ai-models", "url": "https://aihot.news/items/ngqud78davl1bhrm4lyfg2m45"},
+  {"title": "NVIDIA 详解如何在 Vera Rubin 和 Blackwell 上高吞吐部署 Amazon Ergo 编码智能体", "category": "ai-products", "url": "https://aihot.news/items/na6pfpf0ggs7mvbuoe3x0hv4i"},
+  {"title": "Anthropic 分享 PR 每 45 天翻倍后如何让代码审查跟上", "category": "tip", "url": "https://aihot.news/items/mubutyih473hx06juaj7ii87n"},
+  {"title": "微软总裁 Brad Smith 称人类已失去对 AI 的控制，并提出五步约束性监管方案", "category": "opinion", "url": "https://aihot.news/items/soxp8zx9lcoyk7mp5zm2qsnwf"},
+  {"title": "Anthropic 宣布 Claude Tag 在 Slack 正式可用", "category": "ai-products", "url": "https://aihot.news/items/jr4ype7v6x3qg57wzeire3x1l"},
+  {"title": "研究者用 Claude 在公开望远镜档案中发现新的矮行星候选体", "category": "paper", "url": "https://aihot.news/items/lnyv9zrzkr45ruc04y4c8043i"},
+  {"title": "Nano Banana 3 上线 fal 平台", "category": "ai-products", "url": "https://aihot.news/items/wi308g4rpfopj8r2juzpe3hqv"},
+  {"title": "Ed Zitron 撰文分析 NVIDIA 延迟申报 10-Q 与出口管制合规问题", "category": "industry", "url": "https://aihot.news/items/oxp0wrcxrixiaurjgdb5unywu"},
+  {"title": "Anthropic 解析 Claude agent harness 反模式并发布 harness-audit 与 prompt-audit 审计命令", "category": "tip", "url": "https://aihot.news/items/s8gkkfb024qfp3chqtkcgly37"},
+  {"title": "Gemini 应用开始推出 Nano Banana 3 并改版图像创作与编辑体验", "category": "ai-products", "url": "https://aihot.news/items/rvj7o9ggi6eqn1cbxxlncus8c"},
+  {"title": "Anthropic 推出开放标准 Workload Authorization Grant，让 Agent 以独立身份安全访问系统", "category": "ai-products", "url": "https://aihot.news/items/a1kcx3a3tk5qpwhhggqxzm6tq"}
 ];
 const CAT_MAP = { 'ai-models':'模型','ai-products':'产品','industry':'行业','paper':'论文','tip':'技巧','opinion':'观点' };
 
