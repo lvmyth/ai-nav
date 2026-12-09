@@ -1,16 +1,16 @@
 {
-  "lastRun": "2026-12-08T09:40:59+08:00",
-  "status": "ok",
-  "message": "每日更新完成",
-  "added": 3,
+  "lastRun": "2026-12-09T09:42:49+08:00",
+  "status": "partial",
+  "message": "每日更新完成(新闻源正常;历史条目tokeneconomizer原生logo抓取失败,保留emoji)",
+  "added": 5,
   "failedStep": "",
-  "date": "2026-12-08",
-  "tools": 774,
+  "date": "2026-12-09",
+  "tools": 779,
   "duplicateIds": 0,
   "fields": {
-    "release": 229,
-    "pricing": 309,
-    "cn": 408,
-    "api": 208
+    "release": 232,
+    "pricing": 312,
+    "cn": 411,
+    "api": 211
   }
 }
