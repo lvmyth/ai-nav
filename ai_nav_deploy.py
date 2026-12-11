@@ -332,6 +332,25 @@ def preflight(path="index.html"):
     except Exception:
         pass
 
+    # 术语交叉引用：related 里的 id 必须都存在于 TOOLS，防止自造/失效关联
+    try:
+        all_ids = set(ids)
+        bad_rel = []
+        for line in gl_lines:
+            mt = re.search(r"related:\[([^\]]*)\]", line)
+            if not mt:
+                continue
+            mid = re.search(r"id:'([^']+)'", line)
+            for rid in re.findall(r"'([^']*)'", mt.group(1)):
+                if rid not in all_ids:
+                    bad_rel.append((mid.group(1) if mid else '?', rid))
+        if bad_rel:
+            problems.append(
+                f"{len(bad_rel)} 条 related 指向不存在的 id"
+                f"（会导致点击无响应）: {bad_rel[:3]}")
+    except Exception:
+        pass
+
     return (len(problems) == 0), problems, warnings, local_count
 
 
