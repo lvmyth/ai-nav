@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-11T17:20:47+08:00",
+  "lastRun": "2026-12-11T17:31:42+08:00",
   "status": "ok",
-  "message": "术语显示出现时间：375 条术语加 since 字段，250 条有值；卡片徽标+详情来源标注；修正 17 处受控主题污染",
+  "message": "搜索补齐 topics/domain/flags 字段（修复受控主题搜不到）；补全 description/og/twitter 社交分享 meta",
   "added": 0,
   "failedStep": "",
   "date": "2026-12-11",
