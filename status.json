@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-11T17:31:42+08:00",
+  "lastRun": "2026-12-11T17:44:22+08:00",
   "status": "ok",
-  "message": "搜索补齐 topics/domain/flags 字段（修复受控主题搜不到）；补全 description/og/twitter 社交分享 meta",
+  "message": "术语交叉引用上线：375 条术语加 alias/brief/related，1530 条关联边；详情弹窗可点击跳转，别名进搜索；preflight 防自造关联 ID",
   "added": 0,
   "failedStep": "",
   "date": "2026-12-11",
