@@ -2416,7 +2416,7 @@ function iconHtml(icon, fallback) {
 }
 
 // ===== 更新日期:每日更新时只需修改此变量 =====
-var NAV_UPDATE_DATE = '2026-12-10';
+var NAV_UPDATE_DATE = '2026-12-11';
 (function(){
   var el1 = document.getElementById('navUpdateDate');
   var el2 = document.getElementById('footUpdateDate');
@@ -2466,6 +2466,13 @@ var NAV_UPDATE_DATE = '2026-12-10';
 })();
 
 const TOOLS = [
+{ id:'gemini-transcribe-1', name:'Gemini Transcribe 1 / Live 1', vendor:'Google DeepMind', cat:'audio', region:'intl', desc:'Google 于 2026年12月10日发布的两款语音转文字模型，是首批采用新命名体系的 Gemini Audio 模型：Transcribe Live 1 面向实时流式场景（电话客服、语音助手、8kHz 电话音频），支持 88 种语言，在 Voice Arena 流式榜单位列第一；Transcribe 1 面向批量转写，可处理最长 8 小时录音，提供词级时间戳与最多 8 人说话人分离，支持 93 种语言，非流式词错误率低至 2.2%。两者均支持最多 1000 个自定义术语偏置以正确识别药名、账号等专有词汇，并自动识别语种。较上代 Gemini 3.5 Transcribe 系列显著提升准确率，批处理速度提升约 30%，已通过 Gemini API、Google AI Studio 与 Gemini for business 开放，并接入 Gemini 应用与 YouTube 自动字幕。', release:'2026-12-10', pricing:'unknown', cn:0, api:1, tags:['Google DeepMind','Gemini','语音转写','ASR','实时转录','88语种','2026新词'], url:'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/', icon:'images/logos/gemini-transcribe-1.png' },
+{ id:'mai-code-21', name:'MAI Code 2.1', vendor:'Microsoft AI', cat:'code', region:'intl', desc:'微软 AI 于 2026年12月10日公布的编码模型，是 MAI Code 2 的升级版：在 Artificial Analysis Coding Agent Index v2.1 中于 GitHub Copilot CLI 拿到 53 分，与上代 MAI Code 2 的 39 分相比提升 14 名，与 OpenAI GPT-6.2 Astra（Codex）的 53 分持平、位列第六。强项在代码阅读理解（SWE-Atlas-QnA-AA 达 68%，与 Gemini 4 Neon 并列），弱项在命令行任务（Terminal-Bench 4.1 为 54%，低于 Astra 的 64%）；但每任务约消耗 1000 万 token、208 步，远高于 Astra 的 500 万 token、51 步。促销定价每百万 token 输入 0.50 美元、输出 2.50 美元，约 0.52 美元/任务，仅为 Astra（5.12 美元）的十分之一；促销期后价格未公布。官方尚未发布模型卡、参数规模与训练细节，也无公开 API，称将很快通过 GitHub Copilot 与 Microsoft Foundry 向开发者开放。', release:'2026-12-10', pricing:'paid', cn:0, api:0, tags:['Microsoft AI','MAI','编码模型','GitHub Copilot','AI编程','性价比','2026新词'], url:'https://azure.microsoft.com/en-us/products/ai-foundry', icon:'images/logos/mai-code-21.png' },
+{ id:'alphafold-kinome', name:'AlphaFold Kinome', vendor:'Google DeepMind', cat:'tool', region:'intl', desc:'Google DeepMind 于 2026年12月10日发布的分子生物学模型，基于 AlphaFold 3 构建，用于预测细胞内的信号酶「激酶」（kinase）如何给目标蛋白加上磷酸开关，从而绘制细胞的信号传导线路图。超过 95% 已知磷酸化位点此前未知由哪种激酶负责；在 372 种人类丝氨酸/苏氨酸激酶上，模型通常把正确激酶排进前 12 名，而湿实验多肽筛选为前 33 名，可将候选清单缩短近三分之二，并附带成对相互作用概率与位点可信度评分以便在低可信时弃用。尽管只用人类与小鼠数据训练，仍在分歧超 10 亿年的裂殖酵母上取得接近真值的表现，并经 Francis Crick 研究所活细胞实验验证。与 EMBL-EBI 合作在 AlphaFold Database 免费发布覆盖六个物种超 1.5 亿条激酶信号预测（限非商业研究），并提供 Google Antigravity 的 Science Skill，是迈向「虚拟细胞」的重要一步。', release:'2026-12-10', pricing:'free', cn:0, api:0, tags:['Google DeepMind','AlphaFold','生命科学','激酶','蛋白质结构','AI4Science','开源数据'], url:'https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/', icon:'images/logos/alphafold-kinome.png' },
+{ id:'olmo-next-moe', name:'Olmo 72.6B MoE（下一代）', vendor:'Ai2 (Allen Institute for AI)', cat:'chat', region:'intl', desc:'Ai2 与 Google Cloud 在 NeurIPS 2026（2026年12月10日）公布的下一代 Olmo 开放权重模型：总参数 726 亿、每 token 激活 41 亿的混合专家（MoE）模型，每层从 256 个路由专家中选取 8 个再加 1 个共享专家，采用 7:1 的全注意力与 Kimi Delta Attention 线性注意力混合架构，并用 EMO 方法训练领域专精的专家组。在单切片 3072 块 Cloud TPU v4 上用 14 万亿 token、17.8 天完成预训练，初步评测与 Olmo 3 32B 相当或更好而训练算力减少约七成；峰值 MFU 从 10 月初的 12% 提升至约 30%。预训练已于 11 月 18 日完成，后训练与强化学习进行中，计划 2027 年初发布，目前尚未开放权重与下载，研究者可申请非商业早期访问。延续 Olmo 家族完全开放（权重、数据、代码）的传统。', release:'', pricing:'unknown', cn:0, api:0, tags:['Ai2','Olmo','MoE','开源权重','Kimi Delta Attention','AI4Science','未发布'], url:'https://allenai.org/blog/google-cloud-neurips', icon:'images/logos/olmo-next-moe.png' },
+{ id:'gl-virtual-cell', name:'虚拟细胞 (Virtual Cell)', vendor:'Google DeepMind', cat:'glossary', subcat:'gl-frontier', desc:'计算生物学的前沿目标：用可预测的模型把基因组、静态三维结构与动态信号网络连成一体，模拟成千上万个分子作为整合生命系统协同工作，从而预测细胞在营养、压力、DNA 损伤等内外信号下的集体行为。AlphaFold Kinome 把蛋白质结构预测从静态结构推进到网络生物学，被视为迈向虚拟细胞的关键一步；若实现，可把数月的湿实验筛选压缩为数天的定向验证，并加速对癌症等疾病机制的理解。目前仍是愿景，真实细胞中的相互作用还受组织、空间与时间限制，模型预测不能等同于实验确认。', tags:['虚拟细胞','Virtual Cell','计算生物学','系统生物学','AI4Science','AlphaFold','2026新词'], icon:'🦠', domain:'前沿研究', topics:['前沿概念','AI4Science'], flags:['前沿','2026新词'] },
+{ id:'gl-coding-agent-index', name:'编码智能体指数 (Coding Agent Index)', vendor:'Artificial Analysis', cat:'glossary', subcat:'gl-frontier', desc:'由评测机构 Artificial Analysis 维护的编码智能体排行榜（2026 年 12 月升级到 v2.1），衡量「模型 + 编码智能体外壳」这一组合的实际表现，而非模型单独得分：等权平均真实仓库改动、终端任务（Terminal-Bench）与仓库代码问答三套测试，每项多次运行以稳定结果，并同时记录每任务 token 消耗、步数与估算成本。因其同时反映能力与成本，常被用来评估模型的性价比前沿，例如 MAI Code 2.1 凭 53 分与 GPT-6.2 Astra 持平、但每任务成本约为其十分之一。解读时需注意分数绑定具体的智能体外壳与推理档位，不同封装之间不可直接等同。', tags:['编码智能体指数','Coding Agent Index','Artificial Analysis','AI编程','评测基准','性价比','2026新词'], icon:'📊', domain:'评测与质量', topics:['评测与基准'], flags:['2026新词'] },
+{ id:'gl-kinome', name:'激酶组 / 激酶信号网络 (Kinome)', vendor:'Google DeepMind', cat:'glossary', subcat:'gl-frontier', desc:'激酶（kinase）是一类通过给目标蛋白特定位点加上磷酸基团来切换其开关状态的信号酶，一个细胞内的全部激酶及其调控关系合称激酶组（kinome）。生长、分裂、DNA 修复等细胞决策都由激酶级联传递，异常信号是癌症等疾病的常见驱动因素；但超过 95% 的已知磷酸化位点未知由哪种激酶负责，长期缺乏细胞信号「线路图」。AlphaFold Kinome 利用 AlphaFold 3 的结构预测，把激酶与全长底物在三维空间中联合建模，为位点排序候选激酶并给出可信度，把这一领域从结构生物学推进到网络生物学与虚拟细胞研究。', tags:['激酶组','Kinome','激酶','磷酸化','细胞信号','AlphaFold','AI4Science','2026新词'], icon:'🔬', domain:'前沿研究', topics:['AI4Science','前沿概念'], flags:['前沿','2026新词'] },
 { id:'zaya15-8b-diffusion', name:'ZAYA1.5-8B-Diffusion', vendor:'Zyphra', cat:'chat', region:'intl', desc:'Zyphra 于 2026年12月9日开源的自投机扩散语言模型（Apache 2.0）：8.8B 总参数、1.3B 激活，用同一组权重在单次前向中先以掩码扩散起草 token 块、再自回归验证，输出分布与自回归解码一致，1至64并发下解码提速 1.7至2.1 倍。核心是共享草稿画布（同一块 mask token 服务所有接受长度）加小型马尔可夫头校正草稿。为批量 Agent 任务设计，SWE-bench Verified 达 61.1%，16 项编码/智能体/推理评测平均 49.5%，单张 B200 在 128 并发下超 25000 decode token/秒；day-0 支持 vLLM。', release:'2026-12-09', pricing:'free', cn:0, api:1, tags:['Zyphra','ZAYA','扩散语言模型','自投机解码','开源','Apache 2.0','Agent','vLLM'], url:'https://www.zyphra.com/our-work/zaya1-5-8b-diffusion', icon:'images/logos/zaya15-8b-diffusion.png' },
 { id:'flux-3-1-video', name:'FLUX 3.1 Video', vendor:'Black Forest Labs', cat:'video', region:'intl', desc:'Black Forest Labs 于 2026年12月9日发布的参考图生视频模型，通过 BFL API、FLUX Studio 与 fal 上线：核心是 Omni Reference，单次请求可混入 1至8 路图像、视频、音频参考并在提示词中指定每路角色，输出带同步音轨的短片，支持文生视频、首帧图生视频、驱动视频与视频编辑，5至20秒、720p至4K、快/质量两档。发布即登顶 Design Arena 多图转视频（1338）与多模态转视频（1400 Elo）双榜，两张参考图生成 5 秒 720p 约 28.1 秒、比同档平均快 2.4 倍。定价 0.10至0.44美元/秒，发布 5 折至 12月23日；权重可商业授权微调。', release:'2026-12-09', pricing:'paid', cn:0, api:1, tags:['Black Forest Labs','FLUX','视频生成','参考图生视频','Omni Reference','原生音频','Design Arena'], url:'https://bfl.ai/blog/flux-3-1-video', icon:'images/logos/flux-3-1-video.png' },
 { id:'midjourney-v9', name:'Midjourney V9', vendor:'Midjourney', cat:'image', region:'intl', desc:'Midjourney 于 2026年12月9日发布并设为默认的图像模型（今年第六次模型发布）：采用全新基础模型而非 V8.2 迭代，提示词长度可达 V8.2 的约四倍，文字渲染更可靠、可生成段落级文本，小物体与细纹理更清晰；新增 Thinking 模式（提示末尾加 --thinking 或菜单开启，花更多算力理解长复杂提示、可自检物体/布局/人体/文字错误后重生成）、4K 放大器（取代 Subtle/Creative，统一到 4096 像素）、输入时实时图像预览与全新编辑模型（编辑 V9 图像仍用更新后的 V8.2 编辑模型）。未开放权重与 API，仅网页与 Discord；曾订阅但当前未付费的用户可获 25 张免费图试用。', release:'2026-12-09', pricing:'paid', cn:0, api:0, tags:['Midjourney','V9','图像生成','Thinking模式','4K放大','实时预览','文字渲染'], url:'https://www.midjourney.com/', icon:'images/logos/midjourney-v9.png' },
@@ -3599,26 +3606,26 @@ const CORS_PROXIES = [
   url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
 ];
 const FALLBACK_DATA = [
-  {"title": "英伟达延迟提交10-Q，风险因素增至11项", "category": "industry", "url": "https://aihot.news/items/ns0qkwq67kdj88r8bbihrw7ip"},
-  {"title": "Anthropic 推出 Claude 电子表格编辑 Beta 功能，支持 250+ 函数", "category": "ai-products", "url": "https://aihot.news/items/f0cqclcxeaqzrww0s0sucjdc6"},
-  {"title": "CMU 推出 Safety Nudges 浏览器扩展，在 ChatGPT 和 Claude 对话中实时提示潜在风险", "category": "paper", "url": "https://aihot.news/items/mf66px38din3f2j8w1tv5zjpx"},
-  {"title": "卡兹克开源 Agent Cast Skill，让 Claude、GPT 和 Gemini 在原客户端里互相派活协同", "category": "tip", "url": "https://aihot.news/items/h0vjq2ogi3wrfrya4jbqn58gp"},
-  {"title": "Zyphra 开源 ZAYA1.5-8B-Diffusion 自投机扩散语言模型", "category": "ai-models", "url": "https://aihot.news/items/gnjll4lo85c8hxwj1woamnk0n"},
-  {"title": "OpenClaw 12.6+ 支持 Google AI Ultra 订阅直连 Gemini 4 模型", "category": "ai-products", "url": "https://aihot.news/items/sn59cjcw6fhpxaeobr1owdcxy"},
-  {"title": "Google AI Ultra 订阅者可在 Amp、OpenCode 等第三方编码 Agent 中使用 Gemini 4", "category": "ai-products", "url": "https://aihot.news/items/jtlb30g27wqyt8d2ost34n8b6"},
-  {"title": "Midjourney 向往期订阅用户发放 25 张免费图片额度以体验 V9 模型", "category": "ai-products", "url": "https://aihot.news/items/zhuc4lw7kbf9o3ee1zfic1c9b"},
-  {"title": "AI 加密恐慌解读：公钥密码学为何可能被 AI 攻破", "category": "opinion", "url": "https://aihot.news/items/m6ozhpzejnj1rywp6d5504wn6"},
-  {"title": "Black Forest Labs 发布 FLUX 3.1 Video 参考图生视频模型", "category": "ai-models", "url": "https://aihot.news/items/wd9ocbtzpxyw2u651kk63jz5h"},
-  {"title": "OpenAI 发布 ChatGPT 与 Codex 单次查询水电消耗研究报告", "category": "paper", "url": "https://aihot.news/items/tjukcpsv6j7yvmdeggqszfife"},
-  {"title": "Anthropic 在 Messages API 推出异步工具，Claude 等待工具时可持续工作", "category": "ai-products", "url": "https://aihot.news/items/ovxoycyqk19dgpxctzeitg4ft"},
-  {"title": "Cloudflare 开源新版 security-audit-skill：10 个已知漏洞盲测找到 7 个", "category": "ai-products", "url": "https://aihot.news/items/aquwm6g0rg4fresioh4gv7drt"},
-  {"title": "Midjourney 发布 V9 图像模型，新增 4K 放大、实时预览与 thinking mode", "category": "ai-models", "url": "https://aihot.news/items/z0o1t3hzpysd8oz1g6moybqqi"},
-  {"title": "Thinking Machines Lab 推出 Tinker Serving 公测", "category": "ai-products", "url": "https://aihot.news/items/xc18txjludoiu1ndo2fb2po0x"},
-  {"title": "Anthropic 推出 Claude Code 云端定时任务，支持定时、GitHub 事件和 /fire API 触发", "category": "tip", "url": "https://aihot.news/items/rmhex6paz84r343ev166qjuj8"},
-  {"title": "Anthropic 研究多智能体系统的政治经济学治理：五类集体失败与制度性修复实验", "category": "paper", "url": "https://aihot.news/items/iu6xs5lchoj9z7l86dl0qv0sv"},
-  {"title": "Vercel 发布 AI Gateway 2026 年度生产 AI 报告", "category": "industry", "url": "https://aihot.news/items/p0kc5raw1ywuj4e5has79rbld"},
-  {"title": "Zed 将 GPUI 拆分为独立仓库并以 Apache 2.0 开源", "category": "ai-products", "url": "https://aihot.news/items/wooug4h5u4e3jagphq0x9a2wc"},
-  {"title": "Transluce 参与 EU AI Office 联盟发布 AI 模型有害操纵风险评估报告", "category": "paper", "url": "https://aihot.news/items/qf1vwm42jn6ddk1dapxse6p9q"}
+  {"title": "Anthropic 更新风险报告，将错对齐风险上调为低、AI 研发自动化风险上调为不确定", "category": "industry", "url": "https://aihot.news/items/uuh0lgkeousf9b3i11brtczuu"},
+  {"title": "从0到1速通 Google Antigravity：安装设置与 /swarm、/run-workflow 等进阶玩法攻略", "category": "tip", "url": "https://aihot.news/items/xbkt87tgnsc7nky0oerty2rxs"},
+  {"title": "Anthropic 研究探讨 AI 能力加速：219 组情景推演 2028 年底 AECI 或超 300", "category": "paper", "url": "https://aihot.news/items/re03nlhbtsufdsbsxm12854u8"},
+  {"title": "黄仁勋向美国国会说明英伟达防止芯片转售的端到端合规方案", "category": "industry", "url": "https://aihot.news/items/bi697yn36snly72vv5nkkrir0"},
+  {"title": "OpenAI 发布 CryoAnalysisBench，GPT‑6.2 Astra 自主完成冷冻电镜分析", "category": "paper", "url": "https://aihot.news/items/gpctlsa4h4p5xxrwbmzeen0ud"},
+  {"title": "美国众议院两项法案拟对开源权重模型实施KYC审查并限制权重发布", "category": "industry", "url": "https://aihot.news/items/wtc7ble487brz2wi1x42w5qkk"},
+  {"title": "英国上诉法院裁定 Getty 诉 Stability AI 败诉，模型权重本身不构成侵权副本", "category": "industry", "url": "https://aihot.news/items/qptzuzx8wen36lzz4u79w4n72"},
+  {"title": "Epoch AI 分析 OpenAI 与 Anthropic 收入若持续增长，2027 年或达 5000 亿至 1 万亿美元", "category": "opinion", "url": "https://aihot.news/items/d7upa2p6daocjk5gou0mtnuau"},
+  {"title": "Claude Duet 结束研究预览，正式向 Pro、Max、Ultra 和 Team 订阅者开放", "category": "ai-products", "url": "https://aihot.news/items/po0uc8rmzyaagf1jaf74y9wgp"},
+  {"title": "Claude Duet 取消等候名单，面向 Pro 到 Team 订阅用户全面开放", "category": "ai-products", "url": "https://aihot.news/items/wewrt2p0z437mwrvo6z7j2yvk"},
+  {"title": "Google Labs 发布智能眼镜，重 41g 续航最长 9 小时并支持 70+ 语言实时翻译", "category": "ai-products", "url": "https://aihot.news/items/sjsjtnpmtellnv30oj3uwas6i"},
+  {"title": "Anthropic 发布 2026 年公众 AI 观点调研", "category": "paper", "url": "https://aihot.news/items/u32c7sy5p9ufvyag9coaf8kf2"},
+  {"title": "Google 发布 Gemini Transcribe Live 1 与 Gemini Transcribe 1 语音转写模型", "category": "ai-models", "url": "https://aihot.news/items/nzxyrbu2dkgzh74kwba92j9f6"},
+  {"title": "Google Search Live 搭配 Gemini 4 Live 新增屏幕视觉响应", "category": "ai-products", "url": "https://aihot.news/items/g6suzqmloc8zite1r02479y1l"},
+  {"title": "Microsoft MAI Code 2.1 以 1/10 成本在 AA Coding Index 达到第 6 名，与 GPT 6.2 Astra 同分", "category": "ai-models", "url": "https://aihot.news/items/hre9tyu0grzfxjlzob4grej7h"},
+  {"title": "Google 联合 Samsung、Gentle Monster、Warby Parker 推出的 Gemini 智能眼镜今日开售", "category": "ai-products", "url": "https://aihot.news/items/ivsgfez985dr835ighdekibw7"},
+  {"title": "Ai2 与 Google Cloud 合作训练下一代 Olmo：72.6B 参数 MoE 模型用 3072 块 TPU v4 预训练 14 万亿 token", "category": "paper", "url": "https://aihot.news/items/omn45zpz0ko6addx7sl6in1p7"},
+  {"title": "Swiss Re 第三份研究报告：Waymo 220.7 百万英里自动驾驶里程安全优势进一步扩大", "category": "industry", "url": "https://aihot.news/items/emlm6ixr984hix3hr7h0i1is1"},
+  {"title": "Google DeepMind 发布 AlphaFold Kinome 预测细胞激酶信号网络", "category": "ai-models", "url": "https://aihot.news/items/qpxu178xrildm3xpyotq3hiet"},
+  {"title": "英国 AI Security Institute 发布首批三份前沿 AI 开发技术最佳实践草案", "category": "industry", "url": "https://aihot.news/items/qbbn1wjxlpfm0jjnj93abjkq2"}
 ];
 const CAT_MAP = { 'ai-models':'模型','ai-products':'产品','industry':'行业','paper':'论文','tip':'技巧','opinion':'观点' };
 
