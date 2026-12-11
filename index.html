@@ -3,7 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 工具导航 | AI Tools Portal</title>
+<title>Lvmyth AI · AI 工具导航 | 大模型、工具与术语一站收录</title>
+<meta name="description" content="Lvmyth AI 工具导航：收录主流 AI 大模型、工具与术语，覆盖对话、编程、绘图、视频、办公与前沿概念，支持分类浏览、搜索、收藏导出与分享。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lvmyth AI · AI 工具导航">
+<meta property="og:title" content="Lvmyth AI · AI 工具导航">
+<meta property="og:description" content="AI 工具、大模型与术语一站式导航，支持分类浏览、搜索与收藏。">
+<meta property="og:url" content="https://lvmyth.github.io/ai-nav/">
+<meta property="og:image" content="https://lvmyth.github.io/ai-nav/lvmyth-ai.png">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lvmyth AI · AI 工具导航">
+<meta name="twitter:description" content="AI 工具、大模型与术语一站式导航，支持分类浏览、搜索与收藏。">
+<meta name="twitter:image" content="https://lvmyth.github.io/ai-nav/lvmyth-ai.png">
 <link rel="icon" href="lvmyth-ai.png">
 <link rel="apple-touch-icon" href="lvmyth-ai.png">
 <style>
@@ -3753,10 +3765,13 @@ function fuzzySearchScore(q, t){
   var terms = q.split(/\s+/).filter(Boolean);
   if(!terms.length) return 0;
   var fields = [
-    { text: t.name,                   w: 1,    sub: 60 },
-    { text: t.vendor,                 w: 0.6,  sub: 45 },
-    { text: (t.tags || []).join(' '), w: 0.45, sub: 0  },
-    { text: t.desc,                   w: 0.25, sub: 0  }
+    { text: t.name,                     w: 1,    sub: 60 },
+    { text: t.vendor,                   w: 0.6,  sub: 45 },
+    { text: (t.tags || []).join(' '),   w: 0.45, sub: 0  },
+    { text: (t.topics || []).join(' '), w: 0.5,  sub: 0  },  // 受控主题
+    { text: t.domain || '',             w: 0.3,  sub: 0  },  // 术语域
+    { text: (t.flags || []).join(' '),  w: 0.3,  sub: 0  },  // 属性标记
+    { text: t.desc,                     w: 0.25, sub: 0  }
   ];
   var total = 0;
   for(var i = 0; i < terms.length; i++){
