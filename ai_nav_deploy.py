@@ -295,9 +295,10 @@ def preflight(path="index.html"):
     #    单条格式差异仅告警；大面积缺失才硬阻断，防止误杀每日任务。
     gl_lines = [l for l in html.splitlines() if re.search(r"\{\s*id:'gl-", l)]
     if gl_lines:
-        lack = [l for l in gl_lines if "topics:[" not in l or "domain:'" not in l]
+        lack = [l for l in gl_lines
+                if "topics:[" not in l or "domain:'" not in l or "since:'" not in l]
         if lack:
-            msg = f"{len(lack)}/{len(gl_lines)} 条术语缺少 domain/topics"
+            msg = f"{len(lack)}/{len(gl_lines)} 条术语缺少 domain/topics/since"
             if len(lack) > max(3, int(len(gl_lines) * 0.2)):
                 problems.append(msg + "（超过 20%，疑似术语块被重写，禁止推送）")
             else:
