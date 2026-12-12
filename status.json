@@ -1,16 +1,16 @@
 {
-  "lastRun": "2026-12-11T17:44:22+08:00",
+  "lastRun": "2026-12-12T09:39:09+08:00",
   "status": "ok",
-  "message": "术语交叉引用上线：375 条术语加 alias/brief/related，1530 条关联边；详情弹窗可点击跳转，别名进搜索；preflight 防自造关联 ID",
-  "added": 0,
+  "message": "每日更新完成",
+  "added": 7,
   "failedStep": "",
-  "date": "2026-12-11",
-  "tools": 796,
+  "date": "2026-12-12",
+  "tools": 803,
   "duplicateIds": 0,
   "fields": {
-    "release": 242,
-    "pricing": 322,
-    "cn": 421,
-    "api": 221
+    "release": 246,
+    "pricing": 326,
+    "cn": 425,
+    "api": 225
   }
 }
