@@ -2382,21 +2382,9 @@ function showTermModal(t) {
   }
   document.getElementById('tmDesc').textContent = t.desc || '';
   // 一句话简介
+  // 简介(brief)源自正文首句，与正文天然重复：详情里统一不显示，仅保留用于搜索
   var be = document.getElementById('tmBrief');
-  if(be){
-    var b = (t.brief || '').trim();
-    var d = (t.desc || '').trim();
-    // 简介若就是描述的开头（忽略空格与省略号），则不显示，避免与正文重复
-    var bn = b.replace(/…$/, '').replace(/\s+/g, '');
-    var dn = d.replace(/\s+/g, '');
-    if(b && bn && dn.indexOf(bn) === 0){
-      be.style.display = 'none';
-    } else if(b){
-      be.style.display = ''; be.textContent = '💡 ' + b;
-    } else {
-      be.style.display = 'none';
-    }
-  }
+  if(be){ be.style.display = 'none'; be.textContent = ''; }
   // 别名
   var ae = document.getElementById('tmAlias');
   if(ae){
