@@ -2384,8 +2384,18 @@ function showTermModal(t) {
   // 一句话简介
   var be = document.getElementById('tmBrief');
   if(be){
-    if(t.brief){ be.style.display = ''; be.textContent = '💡 ' + t.brief; }
-    else { be.style.display = 'none'; }
+    var b = (t.brief || '').trim();
+    var d = (t.desc || '').trim();
+    // 简介若就是描述的开头（忽略空格与省略号），则不显示，避免与正文重复
+    var bn = b.replace(/…$/, '').replace(/\s+/g, '');
+    var dn = d.replace(/\s+/g, '');
+    if(b && bn && dn.indexOf(bn) === 0){
+      be.style.display = 'none';
+    } else if(b){
+      be.style.display = ''; be.textContent = '💡 ' + b;
+    } else {
+      be.style.display = 'none';
+    }
   }
   // 别名
   var ae = document.getElementById('tmAlias');
