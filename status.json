@@ -1,16 +1,16 @@
 {
-  "lastRun": "2026-12-13T09:39:23+08:00",
+  "lastRun": "2026-12-12T22:42:24+08:00",
   "status": "ok",
-  "message": "每日更新完成（AIHOT新闻源正常，20条新闻已刷新；新增HappyWan工具与Learn by Doing术语；3个历史emoji条目logo抓取失败保留原图标，不影响站点）",
-  "added": 2,
+  "message": "彻底移除详情弹窗的一句话简介（源自正文首句必然重复），简介字段保留用于搜索",
+  "added": 0,
   "failedStep": "",
-  "date": "2026-12-13",
-  "tools": 805,
+  "date": "2026-12-12",
+  "tools": 803,
   "duplicateIds": 0,
   "fields": {
-    "release": 247,
-    "pricing": 327,
-    "cn": 426,
-    "api": 226
+    "release": 246,
+    "pricing": 326,
+    "cn": 425,
+    "api": 225
   }
 }
