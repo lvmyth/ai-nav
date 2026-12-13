@@ -2428,10 +2428,14 @@ function showTermModal(t) {
 function closeTermModal() {
   document.getElementById('termModal').classList.remove('show');
 }
-// 相关术语跳转：在当前弹窗内切换到目标术语
+// 相关术语跳转：在当前弹窗内切换到目标条目（术语或工具均可）
 function jumpTerm(rid) {
   var t = TOOLS.find(function(x){ return x.id === rid; });
-  if(t && t.cat === 'glossary') showTermModal(t);
+  if(!t) return;
+  showTermModal(t);
+  // 切换内容后回到顶部，否则停留在原滚动位置会误以为“没跳转”
+  var card = document.querySelector('#termModal .term-modal-card');
+  if(card) card.scrollTop = 0;
 }
 // 按ESC关闭弹窗
 document.addEventListener('keydown', function(e){
@@ -2516,7 +2520,7 @@ function iconHtml(icon, fallback) {
 }
 
 // ===== 更新日期:每日更新时只需修改此变量 =====
-var NAV_UPDATE_DATE = '2026-12-13';
+var NAV_UPDATE_DATE = '2026-12-12';
 (function(){
   var el1 = document.getElementById('navUpdateDate');
   var el2 = document.getElementById('footUpdateDate');
@@ -3711,18 +3715,9 @@ const CORS_PROXIES = [
   url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
   url => `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
   url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
-{ id:'happywan', name:'HappyWan / HappyWan Prime', vendor:'阿里巴巴', cat:'video', region:'cn', desc:'阿里巴巴于 2026年12月7日发布的新一代全能参考（All-in-One）视频生成模型，由 ATH 多模态生成实验室在 Wan 与 HappyHorse 基础上打造。核心亮点是可单次原生直出最长 45 秒成片，并一次接入最多 70 个图像/视频/音频全模态参考，支持文生视频、图生视频（首帧/尾帧/首尾帧）、参考生视频与视频延长，支持按时间戳精准编辑与多语言，输出 480P/720P/1080P。标准版 happywan 与优速版 happywan-prime（能力对齐、速度更快）已在官网 happywan.cn 与阿里云百炼 Model Studio 上线，fal、Runway、Pika 等平台陆续接入；百炼华北2区按输出分辨率计费，480P/720P/1080P 约每秒 0.3/0.6/1.2 元，prime 国际端约每秒 0.05/0.10/0.20 美元。', release:'2026-12-07', pricing:'paid', cn:1, api:1, tags:['阿里','HappyWan','HappyWan Prime','视频生成','全模态参考','45秒','Wan','百炼','2026新词'], url:'https://www.alibabacloud.com/help/en/model-studio/happywan-prime', icon:'🚀' },
-{ id:'gl-learn-by-doing', name:'Learn by Doing（边做边学输出风格）', vendor:'Anthropic', cat:'glossary', subcat:'gl-skill', desc:'Claude Code 于 2026年12月新增的两种内置教学向输出风格之一（另一种是 Explanatory 讲解式），由 Anthropic 开发者关系负责人 Ado Kukic 演示推广。在 Learn by Doing 模式下，Claude 不再直接给出完整答案，而是自己处理常规实现，遇到错误处理、数据结构、业务逻辑等真实设计决策点时，用代码中的 TODO(human) 注释标出位置并暂停，给出包含 Context（上下文）、Your Task（任务）和 Guidance（指导思路）的提示，让用户自己写代码；用户完成后 Claude 先针对所写代码点评一条 Insight，再继续推进任务。开启方式是在 v2.1.269 及以上版本运行 /output-style learning 命令。它把「教学」做成编程工具的产品能力，让开发者在 AI 辅助下边做边建立代码直觉，代表 AI 编程工具从「全自动交付」向「保留人的参与度」分化的一种方向。', tags:['Learn by Doing','边做边学','输出风格','Explanatory','Claude Code','TODO(human)','output-style','教学','2026新词'], icon:'🎓', domain:'提示与技巧', topics:['提示工程','工具调用'], flags:['2026新词','实用'], since:'2026-12', sinceSrc:'描述', alias:['Learning output style','边做边学'], brief:'Claude Code 新增的教学向输出风格：在设计决策点用 TODO(human) 暂停、让用户自己写代码，点评后再继续…', related:['gl-prompt','gl-agent-harness'] },
 ];
 const FALLBACK_DATA = [
-  {"title": "GPT-6.3 Astra 登顶 Agent Arena Index 第 2 名，$200 订阅可用任务量升至 2,650 个", "category": "ai-models", "url": "https://aihot.news/items/z07oejd83rtsyq20gvv6cen7c"},
-  {"title": "Anthropic 的 Ado Kukic 演示 Claude Code 新增 Learn by Doing 输出风格", "category": "ai-products", "url": "https://aihot.news/items/rzr09pozfe2kkttrojcrtdb2s"},
-  {"title": "OpenAI 11 月几乎全部季度目标未达成，仍瞄准 2027 上半年 IPO", "category": "industry", "url": "https://aihot.news/items/s3crmz1h2bqzw4d6nhhozwn8b"},
-  {"title": "OpenAI 高管演示 GPT-6.3 Astra 可按时间要求调整回答节奏", "category": "ai-models", "url": "https://aihot.news/items/poebb6bm0hcue3hgggn2th2b8"},
-  {"title": "OpenAI 发布 GPT-6.3 Astra：单任务成本大幅降低，新增 24 小时持久推理与原生音视频", "category": "ai-models", "url": "https://aihot.news/items/zvkv52vzc923gbdhfjmmabp83"},
-  {"title": "作者为 GPT-6.3 Astra 持久模式手搓自我打分提示语", "category": "tip", "url": "https://aihot.news/items/l838nwkh4c0nd0x9o15ws8vl4"},
   {"title": "PostHog 披露遭链式攻击事件，329 个第三方 AI 提供商密钥泄露", "category": "industry", "url": "https://aihot.news/items/f3sc75a437naq0c3l7o6bdwh2"},
-  {"title": "OpenAI 11月营收目标大面积未达成，增长明显放缓", "category": "industry", "url": "https://aihot.news/items/ad7qr5798pxasn5gcbisi2a6z"},
   {"title": "OpenAI 发布 GPT-6.3 Astra，实测原生音视频感知与24小时持续模式", "category": "ai-models", "url": "https://aihot.news/items/ta7rvstzvsicvx64u69gu3054"},
   {"title": "Thinking Machines Lab 开源 Inkling 2 Mini Base 基础模型", "category": "ai-models", "url": "https://aihot.news/items/cbntyjcnhbjj5174qxir719by"},
   {"title": "OpenAI 发布 GPT-6.3 Astra，OpenClaw 已可试用", "category": "ai-products", "url": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm"},
@@ -3734,7 +3729,14 @@ const FALLBACK_DATA = [
   {"title": "OpenAI 发布 GPT-6.3 Astra，可直接感知动态画面与声音", "category": "ai-models", "url": "https://aihot.news/items/mnypfsrt66aj617to4qwafaxz"},
   {"title": "OpenAI 发布旗舰模型 GPT-6.3 Astra，已在 Codex 和 API 上线", "category": "ai-models", "url": "https://aihot.news/items/qyyrsr3luxlp9j6tgunrqtpph"},
   {"title": "Artificial Analysis 评测 GPT-6.3 Astra：智能指数仅次于 Claude Fable 5.2，单任务成本约低 4 倍", "category": "ai-models", "url": "https://aihot.news/items/q2vsuwygfjp2wdqzqwnnd6iwj"},
-  {"title": "GPT-6.3 Astra 上架 Arena，Agent Arena 测试与评分即将推出", "category": "ai-models", "url": "https://aihot.news/items/osf1vxi7amwf5gh5h9njgwk2p"}
+  {"title": "GPT-6.3 Astra 上架 Arena，Agent Arena 测试与评分即将推出", "category": "ai-models", "url": "https://aihot.news/items/osf1vxi7amwf5gh5h9njgwk2p"},
+  {"title": "OpenAI 发布旗舰模型 GPT-6.3 Astra", "category": "ai-models", "url": "https://aihot.news/items/mz54uur4c8h4i2f5qi6j6zn5d"},
+  {"title": "OpenAI 发布 GPT-6.3 Astra 系统卡：评估为生化能力 High 门槛", "category": "paper", "url": "https://aihot.news/items/md8lup9p1y0oy6ry04u0f4tio"},
+  {"title": "Anthropic 员工讲解 Claude Code 内置 computer-use MCP 服务器的开启与调用顺序", "category": "ai-products", "url": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1"},
+  {"title": "Anthropic 面向防御者发布 AI 转型安全指南系列首篇", "category": "opinion", "url": "https://aihot.news/items/til6k9p56ewo9v4qp0bqowk4r"},
+  {"title": "Meta 发布 PSIVal 基准，评测智能体长周期达成个人目标的能力", "category": "paper", "url": "https://aihot.news/items/vfk9lvfqxjhda0x7wfc7irga9"},
+  {"title": "商汤开源流式音视频模型 SenseNova-Realita", "category": "ai-models", "url": "https://aihot.news/items/k92jvc1wndp9wnzmhunf10dic"},
+  {"title": "AMD MOAT 项目用 AI 智能体完成 127 个 CUDA 项目向 ROCm 的移植", "category": "tip", "url": "https://aihot.news/items/iyvpsavu7ei1gk00zwr297h7x"}
 ];
 const CAT_MAP = { 'ai-models':'模型','ai-products':'产品','industry':'行业','paper':'论文','tip':'技巧','opinion':'观点' };
 
