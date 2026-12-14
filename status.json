@@ -1,16 +1,16 @@
 {
-  "lastRun": "2026-12-12T22:42:24+08:00",
+  "lastRun": "2026-12-14T09:44:58+08:00",
   "status": "ok",
-  "message": "彻底移除详情弹窗的一句话简介（源自正文首句必然重复），简介字段保留用于搜索",
-  "added": 0,
+  "message": "每日更新完成",
+  "added": 3,
   "failedStep": "",
-  "date": "2026-12-12",
-  "tools": 803,
+  "date": "2026-12-14",
+  "tools": 806,
   "duplicateIds": 0,
   "fields": {
-    "release": 246,
-    "pricing": 326,
-    "cn": 425,
-    "api": 225
+    "release": 248,
+    "pricing": 328,
+    "cn": 427,
+    "api": 227
   }
 }
