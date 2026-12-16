@@ -1,16 +1,16 @@
 {
-  "lastRun": "2026-12-15T10:01:26+08:00",
+  "lastRun": "2026-12-16T09:59:34+08:00",
   "status": "partial",
-  "message": "每日更新完成；新闻源正常，新增4工具/模型+1术语；3个logo抓取失败保留emoji(非致命)",
+  "message": "每日更新完成；4个历史工具logo抓取失败保留emoji(非致命)",
   "added": 5,
   "failedStep": "",
-  "date": "2026-12-15",
-  "tools": 811,
+  "date": "2026-12-16",
+  "tools": 816,
   "duplicateIds": 0,
   "fields": {
-    "release": 252,
-    "pricing": 332,
-    "cn": 431,
-    "api": 231
+    "release": 255,
+    "pricing": 335,
+    "cn": 434,
+    "api": 234
   }
 }
