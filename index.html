@@ -88,10 +88,16 @@
     animation: boot-fade-out 0.8s ease forwards;
   }
   .boot-logo {
-    max-width: 220px;
-    max-height: 220px;
-    width: 70%;
+    max-width: 180px;
+    max-height: 180px;
+    width: 60%;
     display: block;
+    /* [性能] 用轻量 CSS 动画替代 786KB GIF，保留发光呼吸感 */
+    animation: boot-pulse 1.2s ease-in-out infinite;
+  }
+  @keyframes boot-pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(102,204,255,.35)); }
+    50%      { transform: scale(1.05); filter: drop-shadow(0 0 18px rgba(102,204,255,.7)); }
   }
   .boot-brand {
     margin-top: 28px;
@@ -1939,7 +1945,7 @@ window.addEventListener('load', function(){
 </script></head>
 <body>
 <div class="boot-overlay" id="bootOverlay">
-  <img src="Lvmyth_AI_Logo.gif" alt="Lvmyth AI" class="boot-logo">
+  <img src="lvmyth-ai.png" alt="Lvmyth AI" class="boot-logo">
   <div class="boot-brand">Lvmyth <span class="ai-blue">AI</span></div>
 </div>
 
