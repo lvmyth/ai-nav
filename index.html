@@ -1916,13 +1916,26 @@
   .term-modal-btn:hover { opacity: 0.85; transform: translateY(-1px); }
   .term-modal-btn.hide { display: none; }
 </style>
-<script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
 <script>
-(function(){ try{ var beacon=new BeaconAction({ appkey:'0WEB06U85YBSLJNL', versionCode:'1.0.0', channelID:'share', delay:1000, sessionDuration:30*60*1000, isOversea:false, needReportRqdEvent:false }); beacon.onDirectUserAction('preview_page_view',{ 'url':location.href, 'referrer':document.referrer, 'title':document.title, 'sandbox_id':'0bb003a971fc4cef9c06f34cc30c6ad5' }); }catch(e){} })();
-</script>
-<script>
-var _hmt = _hmt || [];
-(function() { var hm = document.createElement("script"); hm.src = "https://hm.baidu.com/hm.js?e76d5567381e12a604ab239af0d2c90a"; var s = document.getElementsByTagName("script")[0]; s.parentNode.insertBefore(hm, s); })();
+// [性能] 统计脚本改为页面空闲后异步加载，不阻塞首屏
+window.addEventListener('load', function(){
+  var start = function(){
+    try{
+      var s = document.createElement('script');
+      s.src = 'https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js';
+      s.async = true;
+      s.onload = function(){ try{ var beacon=new BeaconAction({ appkey:'0WEB06U85YBSLJNL', versionCode:'1.0.0', channelID:'share', delay:1000, sessionDuration:30*60*1000, isOversea:false, needReportRqdEvent:false }); beacon.onDirectUserAction('preview_page_view',{ 'url':location.href, 'referrer':document.referrer, 'title':document.title, 'sandbox_id':'0bb003a971fc4cef9c06f34cc30c6ad5' }); }catch(e){} };
+      document.head.appendChild(s);
+    }catch(e){}
+    try{
+      window._hmt = window._hmt || [];
+      var hm = document.createElement('script'); hm.src = 'https://hm.baidu.com/hm.js?e76d5567381e12a604ab239af0d2c90a'; hm.async = true;
+      document.head.appendChild(hm);
+    }catch(e){}
+  };
+  if(window.requestIdleCallback) requestIdleCallback(start, {timeout:2000});
+  else setTimeout(start, 1200);
+});
 </script></head>
 <body>
 <div class="boot-overlay" id="bootOverlay">
@@ -2221,11 +2234,11 @@ function dealCards(region) {
     document.getElementById('searchGlossary').classList.remove('active');
   }
 
-  // 创建飞牌 — 扇形散开效果
-  var duration = 500;
-  var delayStep = 25;
-  var maxDelay = Math.min(tools.length * delayStep, 1800);
-  var totalCards = Math.min(tools.length, 30); // 最多飞30张
+  // 创建飞牌 — 扇形散开效果（[性能] 缩短飞牌数量与间隔，减少阻塞）
+  var duration = 380;
+  var delayStep = 15;
+  var maxDelay = Math.min(tools.length * delayStep, 600);
+  var totalCards = Math.min(tools.length, 16); // 最多飞16张（视觉足够，减少DOM）
 
   for(var i = 0; i < totalCards; i++){
     var t = tools[i];
@@ -2265,30 +2278,28 @@ function dealCards(region) {
     })(i, t);
   }
 
-  // 发牌完成：渲染卡片到牌桌
-  var totalAnimTime = maxDelay + duration + 800;
+  // [性能] 数据/筛选状态立即就绪，与飞牌动画并行；只在动画快结束时渲染卡片
+  var felt = document.getElementById('tableFelt');
+  curTools = tools; curRegion = region;
+  selCats = []; selTags = []; ossOnly = false; favOnly = false; sortMode = 'default'; searchQ = '';
+  selCaps = []; selFamily = ''; _barsDirty = true;
+  var st0 = document.getElementById('searchTools'); if(st0) st0.value = '';
+  var sg0 = document.getElementById('searchGlossary'); if(sg0) sg0.value = '';
+  var ssel = document.getElementById('sortSelect'); if(ssel) ssel.value = 'default';
+  document.getElementById('tableToolbar').classList.add('show');
+  buildCategoryBar(tools, felt, region);
+  buildFineTagBar(tools, region);
+  updateSelectedTagsUI();
+  // [性能] 预热能力/家族缓存：发牌时一次性算好，后续筛选/排序直接查缓存
+  tools.forEach(function(t){ capsOf(t); familyOf(t); specOf(t); });
+
+  // 发牌完成：渲染卡片（渲染本身仅几毫秒）
+  var totalAnimTime = maxDelay + duration + 120;
   setTimeout(function(){
     var felt = document.getElementById('tableFelt');
     felt.innerHTML = '';
-
-    // 初始化筛选状态（避免上一次筛选残留）
-    curTools = tools; curRegion = region;
-    selCats = []; selTags = []; ossOnly = false; favOnly = false; sortMode = 'default'; searchQ = '';
-    selCaps = []; selFamily = '';
-    var st0 = document.getElementById('searchTools'); if(st0) st0.value = '';
-    var sg0 = document.getElementById('searchGlossary'); if(sg0) sg0.value = '';
-    var ssel = document.getElementById('sortSelect'); if(ssel) ssel.value = 'default';
-    document.getElementById('tableToolbar').classList.add('show');
-
-    // 构建分类筛选栏 + 细标签行 + 刷新已选标签显示
-    buildCategoryBar(tools, felt, region);
-    buildFineTagBar(tools, region);
-    updateSelectedTagsUI();
-
-    // 统一筛选渲染（收藏计数按当前牌桌类型显示）
     applyTableFilters();
     updateFavCount();
-
     isDealing = false;
   }, totalAnimTime);
 }
@@ -3878,12 +3889,13 @@ function extractItems(data) {
 }
 
 async function fetchAIHOTNews() {
+  // [性能] 只在页面空闲时请求，且限制重试次数，避免阻塞首屏
   const apis = [AIHOT_API, AIHOT_API_BACKUP];
   for (const api of apis) {
-    for (const proxy of CORS_PROXIES) {
+    for (const proxy of CORS_PROXIES.slice(0, 2)) { // 最多 2 个代理（原来 4 个）
       try {
         const url = proxy(api);
-        const resp = await fetch(url, { signal: AbortSignal.timeout(6000) });
+        const resp = await fetch(url, { signal: AbortSignal.timeout(4000) });
         if (!resp.ok) continue;
         const data = await resp.json();
         let items = extractItems(data);
@@ -3893,10 +3905,8 @@ async function fetchAIHOTNews() {
     }
   }
   try {
-    const urls = [AIHOT_API_GITHUB, `https://raw.githubusercontent.com/laolaoshiren/ai-hot/main/data/daily.json`, `https://raw.githubusercontent.com/laolaoshiren/ai-hot/main/data/hot.json`];
-    for (const url of urls) {
-      const resp = await fetch(url, { signal: AbortSignal.timeout(5000) });
-      if (!resp.ok) continue;
+    const resp = await fetch(AIHOT_API_GITHUB, { signal: AbortSignal.timeout(4000) });
+    if (resp.ok) {
       const data = await resp.json();
       const items = data?.news || data?.items || [];
       if (items.length >= 10) return items;
@@ -3921,9 +3931,10 @@ async function loadNewsTicker() {
   try { renderNewsTicker(FALLBACK_DATA); } catch(e) {}
 }
 
-// 先加载动态新闻（不依赖 init）
+// [性能] 先渲染内置新闻（零请求），动态新闻延后到空闲时拉取，不阻塞首屏
 try { renderNewsTicker(FALLBACK_DATA); } catch(e) {}
-loadNewsTicker();
+if(window.requestIdleCallback) requestIdleCallback(function(){ loadNewsTicker(); }, {timeout:3000});
+else setTimeout(function(){ loadNewsTicker(); }, 1500);
 
 // 绑定扑克牌和术语按钮点击
 document.querySelectorAll('.poker-deck[data-region]').forEach(function(el){
@@ -4133,26 +4144,35 @@ function specOf(t){
   return sp;
 }
 
-// 能力命中的具体 key 列表
+// 能力命中的具体 key 列表（[性能] 结果缓存，避免筛选时全量重算）
+var _capsCache = {};
 function capsOf(t){
+  if(_capsCache[t.id]) return _capsCache[t.id];
   var pool = ((t.tags||[]).join(' ') + ' ' + (t.name||'') + ' ' + (t.desc||'').slice(0,200));
+  var low = pool.toLowerCase();
   var out = [];
   for(var k in CAP_RULES){
     var arr = CAP_RULES[k].kw;
     for(var i=0;i<arr.length;i++){
-      if(pool.toLowerCase().indexOf(String(arr[i]).toLowerCase()) !== -1){ out.push(k); break; }
+      if(low.indexOf(String(arr[i]).toLowerCase()) !== -1){ out.push(k); break; }
     }
   }
+  _capsCache[t.id] = out;
   return out;
 }
-// 家族
+// 家族（[性能] 结果缓存）
+var _famCache = {}, _famCacheSet = {};
 function familyOf(t){
-  var s = ((t.vendor||'') + ' ' + (t.name||''));
+  if(_famCacheSet[t.id]) return _famCache[t.id];
+  var s = ((t.vendor||'') + ' ' + (t.name||'')).toLowerCase();
+  var res = null;
   for(var i=0;i<FAMILY_RULES.length;i++){
     var kw = FAMILY_RULES[i].kw;
-    for(var j=0;j<kw.length;j++) if(s.toLowerCase().indexOf(kw[j].toLowerCase()) !== -1) return FAMILY_RULES[i].key;
+    for(var j=0;j<kw.length;j++) if(s.indexOf(kw[j].toLowerCase()) !== -1){ res = FAMILY_RULES[i].key; break; }
+    if(res) break;
   }
-  return null;
+  _famCache[t.id] = res; _famCacheSet[t.id] = 1;
+  return res;
 }
 // 是否本周新（release 在最近 7 天内，或标了 2026新词/本周关键词）
 function isFresh(t){
@@ -4634,12 +4654,15 @@ function openCompare(){
 }
 document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeCompare(); });
 
-// 在每次筛选渲染后刷新能力/家族条（curTools 已就绪）
+// [性能] 能力/家族条只在发牌时重建一次；筛选时仅同步高亮，避免每次全量重算
 var _origApply = applyTableFilters;
+var _barsDirty = true; // 发牌后置为 true，构建一次后转 false
 applyTableFilters = function(keep){
   _origApply(keep);
-  if(curRegion !== 'glossary'){ buildCapBar(); buildFamilyBar(); }
-  else {
+  if(curRegion !== 'glossary'){
+    if(_barsDirty){ buildCapBar(); buildFamilyBar(); _barsDirty = false; }
+    else { syncCapBar(); syncFamilyBar(); }
+  } else {
     var cb=document.getElementById('capBar'), fb=document.getElementById('familyBar');
     if(cb) cb.classList.remove('show'); if(fb) fb.classList.remove('show');
   }
@@ -4728,8 +4751,10 @@ function closeLogoModal(e) { if (e) e.preventDefault(); const modal = document.g
 
   function isDay() { return document.body.classList.contains('day-mode'); }
 
-  // — 粒子 —
-  const COUNT = 150;
+  // — 粒子 — [性能] 移动端/低性能设备降数量，减少每帧计算
+  const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth < 768;
+  const lowPower = isMobile || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+  const COUNT = lowPower ? 55 : 150;
   const particles = [];
   for (let i = 0; i < COUNT; i++) {
     const size = Math.random();
@@ -4938,7 +4963,9 @@ function closeLogoModal(e) { if (e) e.preventDefault(); const modal = document.g
         if(overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
       }, 900);
     }
-    setTimeout(dismiss, 3000);
+    // [性能] 遮罩快速退场，不再固定等待 3 秒（logo 动画保留但缩短）
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(dismiss, 500); });
+    else setTimeout(dismiss, 500);
   })();
 </script>
 
