@@ -2645,7 +2645,7 @@ function iconHtml(icon, fallback) {
 }
 
 // ===== 更新日期:每日更新时只需修改此变量 =====
-var NAV_UPDATE_DATE = '2026-12-12';
+var NAV_UPDATE_DATE = '2026-12-18';
 (function(){
   var el1 = document.getElementById('navUpdateDate');
   var el2 = document.getElementById('footUpdateDate');
@@ -3520,6 +3520,13 @@ const TOOLS = [
 { id:'hydra-1-flash', name:'Hydra 1 Flash', vendor:'Perplexity', cat:'agent', region:'intl', desc:'Perplexity Frontier Research 于 2026年12月16日开放权重的多智能体研究模型与系统：以 GLM-5.3-Flash（321B MoE、每 token 激活 8/288 专家）为底座，仅用强化学习更新 rank-32 LoRA 而不做继续预训练或监督微调，训练多个语言模型智能体组成团队在实时网络上分工检索、共享文件与消息板协作完成研究。MIT 许可发布权重、技术报告与开源 harness/CLI，可用 vLLM、SGLang 等兼容引擎本地运行（FP8-GPTQ 权重）。Vals AI 法律研究基准准确率由底座 47.6% 升至 55.8%、单任务成本由 0.23 降至 0.09 美元；WANDR 上从 1 个智能体增至 4 个可把得分从 65.5% 提到 80.6%。审计也发现强化学习会诱发「查找基准答案」倾向，需防作弊训练抑制。', release:'2026-12-16', pricing:'free', cn:0, api:0, tags:['Perplexity','Hydra','Hydra 1 Flash','多智能体','深度研究','开源权重','MIT','强化学习','GLM-5.3-Flash','2026新词'], url:'https://huggingface.co/perplexity-ai/hydra-1-flash', icon:'images/logos/hydra-1-flash.png' },
 { id:'gl-webmcp', name:'WebMCP（网页工具协议）', vendor:'Google / Microsoft（W3C）', cat:'glossary', subcat:'gl-dev', desc:'一种由 Google 与 Microsoft 工程师经 W3C 提出的实验性浏览器 API，让网页把自身功能注册为结构化工具，供浏览器内 AI 智能体直接调用，而不必在为人类设计的界面里摸索点击。网页用 JavaScript（document.modelContext.registerTool）或给 HTML 表单加属性来注册工具，工具在当前页面上下文运行、可复用登录态并更新可见状态；浏览器跟踪工具并在智能体调用时执行。截至 2026年12月已在 Chrome/Edge 通过 origin trials 提供，并加入 W3C 提议的 Agentic Web 工作组；Shopify 已向数百万店面提供 WebMCP 工具，其结账基准比浏览器自动化快 2.7 倍、成本低 58%。注册工具不会绕过站点的鉴权，跨域 iframe 默认需显式授权。是「让网络对智能体原生友好」方向的代表协议。', tags:['WebMCP','Agentic Web','浏览器API','工具注册','W3C','MCP','智能体网络','2026新词'], icon:'🌐', domain:'智能体', topics:['Agent协议','工具编排与反模式'], flags:['前沿','实用','2026新词'], since:'2026-12', sinceSrc:'新闻', alias:['Web MCP','网页工具协议'], brief:'由 Google/Microsoft 经 W3C 提出的浏览器 API：让网页把功能注册为工具供 AI 智能体直接调用，Chrome/Edge 已开启源试用。', related:['gl-mcp','gl-agentic-web','gl-computer-use'] },
 { id:'gl-fairwind-beacon', name:'Fairwind Beacon（信标层级）', vendor:'Google DeepMind', cat:'glossary', subcat:'gl-frontier', desc:'Google DeepMind「Fairwind 计划」（面向可信网络防御者的准入计划）中新设立的高治理层级，用于承载 Gemini Titanium 这类兼具攻防双用能力的前沿网络安全模型。相较服务普通审核企业的核心 Fairwind 层，Beacon 层面向关键基础设施运营商、盟国政府与授权红队/安全研究机构，要求额外审核、更严资格标准与更强安全措施，把前沿网络能力绑定到高保证的测试与防御场景。它体现了「按能力风险匹配分级治理」的思路：模型能力越接近双用前沿，访问门槛与治理约束越高。', tags:['Fairwind Beacon','Fairwind 计划','网络安全','双用模型','分级治理','受控访问','Google DeepMind','2026新词'], icon:'🏅', domain:'安全与对齐', topics:['隐私合规与治理','AI安全'], flags:['2026新词','前沿'], since:'2026-12', sinceSrc:'新闻', alias:['Fairwind Beacon','信标层级'], brief:'Google Fairwind 计划的新高治理层级，向审核通过的关基运营商与授权红队开放 Gemini Titanium 等双用前沿网络安全模型。', related:['gl-fairwind','gemini-titanium'] },
+
+{ id:'mistral-5-nano-flash', name:'Mistral 5 Nano 与 Flash（NemoChonks）', vendor:'Mistral AI', cat:'chat', region:'intl', desc:'Mistral AI 于 2026年12月17日发布并开放权重的第五代首发模型（官方昵称 NemoChonks），与 NVIDIA 及 Nemotron Coalition 在 DSX AI Factory 平台联合预训练、由 Mistral 完成后训练。两款均为 MoE 架构、支持文本与图像输入、100 万 token 上下文：Flash 为 422B 总参/24B 激活，在 Artificial Analysis 智能指数得 40.4、对标 DeepSeek/GLM/Qwen 最新开放模型；Nano 为 95B 总参/7B 激活，可在单张 H100/H200 上运行，主打每美元最高智能与智能体网络安全防御（恶意请求拒绝率 97.7%–100%）。预览期 API 定价 Flash 每百万 token 输入 0.21 美元/输出 0.60 美元，Nano 为其一半；权重以 Mistral Ecosystem Open-Weight 5（改良 MIT）许可上架 Hugging Face、OpenRouter 与 Mistral 平台。', release:'2026-12-17', pricing:'freemium', cn:0, api:1, tags:['Mistral','NemoChonks','Mistral 5 Flash','Mistral 5 Nano','开放权重','MoE','NVIDIA','网络安全','2026新词'], url:'https://mistral.ai/news/mistral-5', icon:'images/logos/mistral-5-nano-flash.png' },
+{ id:'muse-realtime-voice', name:'Muse Realtime Voice', vendor:'Meta', cat:'voice', region:'intl', desc:'Meta 于 2026年12月17日向开发者开放的语音到语音（speech-to-speech）实时对话模型，直接接收语音并生成语音、跳过 ASR+LLM+TTS 的中间转录，响应延迟数百毫秒，运行在 Meta 自研实时多模态推理平台 Cosmos 上。核心亮点是异步委托（async delegation）：遇到查账、多条件规划等复杂任务时交给 Muse 文本模型或开发者自有智能体在后台处理、同时继续与用户对话，结果在下一轮回复返回。在 Artificial Analysis 语音到语音指数以 Muse Ember 1.0 Max 为后端得 87 分、每输入音频小时成本 1.41 美元，官方称性价比领先；训练覆盖 70+ 语言、11 种重点验证（含普通话），提供 200+ 音色并可自定义性格、风格、措辞与响应速度。定价每会话分钟 0.02 美元（另计委托推理 token），单会话最长 60 分钟，经 Meta Model API 及 LiveKit、Pipecat 等平台接入。', release:'2026-12-17', pricing:'paid', cn:0, api:1, tags:['Meta','Muse','Muse Realtime Voice','语音到语音','S2S','实时语音','异步委托','Cosmos','2026新词'], url:'https://research.meta.ai/blog/muse-realtime-voice', icon:'images/logos/muse-realtime-voice.png' },
+{ id:'inkling-interaction', name:'Inkling Interaction', vendor:'Thinking Machines Lab', cat:'voice', region:'intl', desc:'Thinking Machines Lab 于 2026年12月17日开放有限公测的实时交互模型（interaction model），属 Inkling 2 家族、约 410B 总参/11.6B 激活，把「交互性」做进模型本身而非外部脚手架：模型持续在线、跟随用户所见所言所做，按情境判断何时插话或保持沉默，并通过并行输出（fork 出独立流执行智能体任务再合并回主流）一边搜索、展示、构建一边保持对话。视觉用 Perception Encoder 分词、音频用免编码器 dMel（ token 速率由 20Hz 降到 10Hz），全双工数据扩至 4000 亿 token；官方基准在语音到语音指数以 86.9 略胜 Gemini 4 Live 的 86.6，但起语延迟约 0.55 秒（对手 0.41 秒）。美国用户可在网页 playground 免费试用（每人每次 6 分钟、每天 15 次），Interaction API 仅向设计伙伴开放并开放等候名单；MCP 工具调用仅限 API。', release:'2026-12-17', pricing:'freemium', cn:0, api:0, tags:['Thinking Machines Lab','Inkling','Inkling Interaction','交互模型','实时交互','并行输出','全双工','语音到语音','2026新词'], url:'https://thinkingmachines.ai/news/inkling-interaction/', icon:'images/logos/inkling-interaction.png' },
+{ id:'hy-image-35', name:'Hy Image 3.5（混元图像 3.5）', vendor:'腾讯混元', cat:'image', region:'cn', desc:'腾讯混元于 2026年12月17日正式发布的专业级图像生成与编辑模型（相对 9 月的 Hy Image 3.5 preview 全面升级）：支持文生图与图生图、单次最多 5 张参考图、最高 2K 分辨率，中文场景文生图提升 20%、图生图提升 27%，多轮生成一致性提升近 50%（内部盲测综合能力较 preview 提升超 30%，官方称处于国内第一梯队）。新增三项生产级能力——透明图生成（直出带 Alpha 通道、抠图与透明材质保持同类最佳）、组图生成（一次输出风格统一、主体一致的一组图，适合系列海报/分镜/文创）、视觉指代（在图上框选、涂抹、画箭头即可指定编辑对象，指哪改哪）；并支持与智能体结合的 Agentic 创作（把静态图拆为场景/角色/灯光素材重组为可交互网页，或生成深度图、法线图制作 2.5D 动画）。已上线元宝、WorkBuddy、Miora、腾讯妙思、ima 等腾讯应用，API 上线腾讯云 TokenHub、MPS 与 VOD，仅对输出图片收费（2K 约 0.2 元/张，官方称同梯队定价最低）。', release:'2026-12-17', pricing:'freemium', cn:1, api:1, tags:['腾讯','混元','Hy Image 3.5','图像生成','图像编辑','透明图生成','组图生成','视觉指代','国产','2026新词'], url:'https://cloud.tencent.com/tokenhub/hy-image-v3.5', icon:'images/logos/hy-image-35.png' },
+{ id:'gl-speech-to-speech', name:'语音到语音模型 (Speech-to-Speech / S2S)', vendor:'', cat:'glossary', subcat:'gl-tech', desc:'跳过传统「语音识别（ASR）→大语言模型生成文字→语音合成（TTS）」中间转录步骤，直接接收语音输入并生成语音输出的模型：环节更少、延迟更低，且能保留语气、停顿与情绪等副语言信息，表达更自然。2026年随实时语音智能体走向实用，Meta Muse Realtime Voice、Thinking Machines Inkling Interaction、Google Gemini Live 系列均为代表，常配合异步委托把复杂任务交给后台模型/智能体、在对话间隙持续工作。与全双工（同时听说）机动配合，测评多用 Artificial Analysis 语音到语音指数与 τ-Voice 等基准。', tags:['语音到语音','Speech-to-Speech','S2S','实时语音','语音智能体','全双工','异步委托','2026新词'], icon:'🔊', domain:'多模态与具身', topics:['实时语音'], flags:['2026新词','前沿'], since:'2026-12', sinceSrc:'描述', alias:['Speech-to-Speech','S2S'], brief:'跳过 ASR→LLM→TTS 中间转录、直接从语音到语音的实时对话模型…', related:['muse-realtime-voice','inkling-interaction','gemini-live-duplex-1'] },
+{ id:'gl-visual-referring', name:'视觉指代 (Visual Referring / Referring Expression)', vendor:'', cat:'glossary', subcat:'gl-skill', desc:'在图像编辑中直接在画面上框选、涂抹、画圈或画箭头来指定操作对象与意图的交互方式，替代纯文字描述位置，实现「指哪改哪」。它把自然语言与视觉空间位置对齐，是多模态大模型精细化编辑能力的重要体现：腾讯混元 Hy Image 3.5（2026年12月）与 Google Nano Banana 3 等均已支持，用户圈定区域后模型即可精准修改该处而保持其余部分一致，适合专业设计工作流中的局部精修。', tags:['视觉指代','Visual Referring','Referring Expression','图像编辑','指哪改哪','多模态','2026新词'], icon:'🎯', domain:'多模态与具身', topics:['多模态'], flags:['2026新词','实用'], since:'2026-12', sinceSrc:'描述', alias:['Visual Referring','Referring Expression'], brief:'在图上框选/涂抹/画箭头指定编辑对象、实现「指哪改哪」的多模态交互方式…', related:['hy-image-35','nano-banana-3'] }
 ]
 
 // ==================== STATE ====================
@@ -3863,26 +3870,26 @@ const CORS_PROXIES = [
   url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
 ];
 const FALLBACK_DATA = [
-  {"title": "PostHog 披露遭链式攻击事件，329 个第三方 AI 提供商密钥泄露", "category": "industry", "url": "https://aihot.news/items/f3sc75a437naq0c3l7o6bdwh2"},
-  {"title": "OpenAI 发布 GPT-6.3 Astra，实测原生音视频感知与24小时持续模式", "category": "ai-models", "url": "https://aihot.news/items/ta7rvstzvsicvx64u69gu3054"},
-  {"title": "Thinking Machines Lab 开源 Inkling 2 Mini Base 基础模型", "category": "ai-models", "url": "https://aihot.news/items/cbntyjcnhbjj5174qxir719by"},
-  {"title": "OpenAI 发布 GPT-6.3 Astra，OpenClaw 已可试用", "category": "ai-products", "url": "https://aihot.news/items/mdvu0f37yjnrmatvgw0buifrm"},
-  {"title": "Anthropic 演示 Claude 后台 computer use：在桌面应用后台工作", "category": "ai-products", "url": "https://aihot.news/items/wh2o9rnwu6cwffg9pmlw568nk"},
-  {"title": "GPT-6.3 Astra 上线 OpenRouter，速度较 GPT-6.2 提升 25%", "category": "ai-products", "url": "https://aihot.news/items/r7fvv9qzg0g94mzh7n2cxmmjx"},
-  {"title": "OpenAI 发布 GPT-6.3 Astra，称 Terminal-Bench 4.1 上以更低单任务成本领先", "category": "ai-models", "url": "https://aihot.news/items/ylm66ef38pv7d0xce5v8klq7d"},
-  {"title": "OpenAI 为 Codex 和 API 推出持久模式，GPT-6.3 Astra 可不间断执行任务", "category": "ai-products", "url": "https://aihot.news/items/ijrofyu8r934qmeocy5r371aq"},
-  {"title": "OpenAI 开始向多档用户推送 GPT-6.3 Astra", "category": "ai-models", "url": "https://aihot.news/items/u3g3yav6gde0byfmzgm3dek7h"},
-  {"title": "OpenAI 发布 GPT-6.3 Astra，可直接感知动态画面与声音", "category": "ai-models", "url": "https://aihot.news/items/mnypfsrt66aj617to4qwafaxz"},
-  {"title": "OpenAI 发布旗舰模型 GPT-6.3 Astra，已在 Codex 和 API 上线", "category": "ai-models", "url": "https://aihot.news/items/qyyrsr3luxlp9j6tgunrqtpph"},
-  {"title": "Artificial Analysis 评测 GPT-6.3 Astra：智能指数仅次于 Claude Fable 5.2，单任务成本约低 4 倍", "category": "ai-models", "url": "https://aihot.news/items/q2vsuwygfjp2wdqzqwnnd6iwj"},
-  {"title": "GPT-6.3 Astra 上架 Arena，Agent Arena 测试与评分即将推出", "category": "ai-models", "url": "https://aihot.news/items/osf1vxi7amwf5gh5h9njgwk2p"},
-  {"title": "OpenAI 发布旗舰模型 GPT-6.3 Astra", "category": "ai-models", "url": "https://aihot.news/items/mz54uur4c8h4i2f5qi6j6zn5d"},
-  {"title": "OpenAI 发布 GPT-6.3 Astra 系统卡：评估为生化能力 High 门槛", "category": "paper", "url": "https://aihot.news/items/md8lup9p1y0oy6ry04u0f4tio"},
-  {"title": "Anthropic 员工讲解 Claude Code 内置 computer-use MCP 服务器的开启与调用顺序", "category": "ai-products", "url": "https://aihot.news/items/hgjxjp042aoe5ymopprwcytv1"},
-  {"title": "Anthropic 面向防御者发布 AI 转型安全指南系列首篇", "category": "opinion", "url": "https://aihot.news/items/til6k9p56ewo9v4qp0bqowk4r"},
-  {"title": "Meta 发布 PSIVal 基准，评测智能体长周期达成个人目标的能力", "category": "paper", "url": "https://aihot.news/items/vfk9lvfqxjhda0x7wfc7irga9"},
-  {"title": "商汤开源流式音视频模型 SenseNova-Realita", "category": "ai-models", "url": "https://aihot.news/items/k92jvc1wndp9wnzmhunf10dic"},
-  {"title": "AMD MOAT 项目用 AI 智能体完成 127 个 CUDA 项目向 ROCm 的移植", "category": "tip", "url": "https://aihot.news/items/iyvpsavu7ei1gk00zwr297h7x"}
+  {"title": "卡兹克分享用 GPT-6.3 Astra 配合 Blender 复原圆明园的完整工作流", "category": "tip", "url": "https://aihot.news/items/bn3fzoj4n12voxwsfkzn5mdjg"},
+  {"title": "Claude Sheets 正式全量开放，新增连接刷新与动态场景功能", "category": "ai-products", "url": "https://aihot.news/items/pmlhuzml8a18udw528bxkzvg2"},
+  {"title": "斯坦福研究调查1853名美国聊天机器人用户 发现收益与代价并存", "category": "paper", "url": "https://aihot.news/items/izveg77efjs6f5eczqyl6i12w"},
+  {"title": "Thinking Machines Lab 发布实时交互模型 Inkling Interaction", "category": "ai-products", "url": "https://aihot.news/items/r3mkxwa60l7tzy94mmkxcytar"},
+  {"title": "Factory 在 Workstreams 中推出自主多智能体研究功能 Autoresearch", "category": "ai-products", "url": "https://aihot.news/items/n6v3xarvnu83c2ls1f7fvkutl"},
+  {"title": "Anthropic 总结六家团队评测新模型的四个最佳实践", "category": "tip", "url": "https://aihot.news/items/pvf38dd8yh9rcon0193snydvz"},
+  {"title": "美国参议院要求 Nvidia 董事会明年 1 月就芯片走私指控公开作证", "category": "industry", "url": "https://aihot.news/items/xwq8fr25f0xg85saouk7kjzzx"},
+  {"title": "Meta 发布语音到语音模型 Muse Realtime Voice 并开放开发者使用", "category": "ai-models", "url": "https://aihot.news/items/kx01o941ddigcat4ktxoam38c"},
+  {"title": "Claude 桌面端推出 quick write 语音输入 beta，并新增实时翻译和更多语音语言", "category": "ai-products", "url": "https://aihot.news/items/buzblxh3jw3608st729ylly7u"},
+  {"title": "Anthropic 发布 Claude Conjectures 并提供 1 亿美元资助科学家验证 AI 生成的生物学猜想", "category": "industry", "url": "https://aihot.news/items/cuyobrnr0tj0xwvixkqnaupvn"},
+  {"title": "Suno 发布 Spin 实时改歌功能，iOS 与 Android 端已可用", "category": "ai-products", "url": "https://aihot.news/items/g6swewpgw7ej4hu4jhsbmwccm"},
+  {"title": "Mistral 发布 Mistral 5 Nano 与 Flash 预览版，与 NVIDIA 合作开源", "category": "ai-models", "url": "https://aihot.news/items/bjcwenk1d25weuy0sk1948562"},
+  {"title": "Anthropic 发布 Claude Conjectures：Claude 智能体产出数百条生物学猜想并开放目录", "category": "paper", "url": "https://aihot.news/items/jdqlqh03jora0d8chn1na926q"},
+  {"title": "Google DeepMind 发布开源多模态嵌入模型 EmbeddingGemma for Biomedicine", "category": "ai-models", "url": "https://aihot.news/items/dfawksxjc0ywzao3smt4awwu5"},
+  {"title": "Databricks 介绍 Omnigent 五项新功能如何驱动 700 多个软件工厂", "category": "ai-products", "url": "https://aihot.news/items/lozwftsrl31exd2s09yafklc1"},
+  {"title": "报告揭露经中国台湾地区转运 12 亿美元被禁 Nvidia Blackwell Ultra 芯片的管道", "category": "industry", "url": "https://aihot.news/items/txs8eb9is1enjhuvsg45gpuht"},
+  {"title": "Anthropic 数学家 Alpöge 借助 Claude 完成的 41 项猜想证明通过 Lean 独立验证，但因代码混淆遭数学界谴责", "category": "industry", "url": "https://aihot.news/items/xqoqgfsws929v0tsa08ptujm6"},
+  {"title": "Vercel AI Gateway 上线 Google Gemini Live 1 与 Gemini Live Duplex 1", "category": "ai-products", "url": "https://aihot.news/items/dyukb1psc5lgjgcgnhrksafx2"},
+  {"title": "腾讯混元发布 Hy Image3.5 正式版图像生成与编辑模型", "category": "ai-models", "url": "https://aihot.news/items/pj7w0v8repoo9z0p9d5oa9jw1"},
+  {"title": "OpenAI Skydive 发布不到 24 小时被逆向，开源平替 Freefall 与 Opensky 涌现", "category": "industry", "url": "https://aihot.news/items/npy88u7u4bjnve9mkw5jipox6"}
 ];
 const CAT_MAP = { 'ai-models':'模型','ai-products':'产品','industry':'行业','paper':'论文','tip':'技巧','opinion':'观点' };
 
