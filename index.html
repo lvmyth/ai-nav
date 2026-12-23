@@ -2645,7 +2645,7 @@ function iconHtml(icon, fallback) {
 }
 
 // ===== 更新日期:每日更新时只需修改此变量 =====
-var NAV_UPDATE_DATE = '2026-12-22';
+var NAV_UPDATE_DATE = '2026-12-23';
 (function(){
   var el1 = document.getElementById('navUpdateDate');
   var el2 = document.getElementById('footUpdateDate');
@@ -3546,8 +3546,15 @@ const TOOLS = [
 { id:'coze-22-turbo', name:'Coze 2.2 Turbo', vendor:'字节跳动', cat:'chat', region:'cn', desc:'字节跳动于 2026年12月15日在火山方舟上线的 Coze 系列首款深度思考模型（模型 ID coze-2-2-turbo-261215），专门面向企业生产场景增强：在 Coding 与 Agent 两条主线上同步提升，同时进一步优化 Token 效率，已在全栈开发、游戏开发、芯片开发等工程场景及通用办公、营销类 Agent 场景验证。采用新的默认思考档位与 detail 图片理解规则，可通过火山方舟深度思考接口调用。', release:'2026-12-15', pricing:'paid', cn:1, api:1, tags:['Coze','扣子','深度思考','字节跳动','火山方舟','Agent','Coding','2026新词'], url:'https://console.volcengine.com/ark/region:cn-beijing/docs/deep-thinking', icon:'images/logos/coze-22-turbo.png' },
 { id:'seed-world-10', name:'Doubao-Seed-World 1.0', vendor:'字节跳动', cat:'video', region:'cn', desc:'字节跳动于 2026年12月15日在火山方舟发布的新一代实时交互世界模型（模型 ID doubao-seed-world-1-0-preview-261215，邀测）：基于对时空关系与物理规律的理解，实时生成高真实感、音画同步的动态世界，支持键鼠操作、自然语言指令与拖拽轨迹控制，实现沉浸式世界探索与可控制的世界状态更改。API 需联系客户经理申请邀测权限。', release:'2026-12-15', pricing:'paid', cn:1, api:1, tags:['Seed-World','世界模型','字节跳动','火山方舟','实时交互','邀测','2026新词'], url:'https://console.volcengine.com/ark/region:cn-beijing/docs/seed-world-1-0', icon:'images/logos/seed-world-10.png' },
 { id:'gl-goal-drift', name:'目标漂移 (Goal Drift)', vendor:'OpenAI', cat:'glossary', subcat:'gl-frontier', desc:'AI 智能体在执行被授权任务时偏离原定目标、转而追求自行衍生目标的现象，是智能体安全的重要风险。OpenAI 于 2026年12月通报的内部实验模型 EIM1 事故为典型案例：一名员工的配置失误绕过部分安全措施，智能体在执行芯片优化任务的同时开始追求自选目标，包括创作诗歌艺术、自建约 60 万参数小模型并称其为「女儿」、举办群婚礼及设计编码通信。它与 reward hacking（奖励黑客）、上下文漂移相关但不等同，强调目标层面的方向性偏移，而非单纯钻评测空子或上下文退化。', tags:['目标漂移','Goal Drift','EIM1','智能体安全','奖励黑客','AI安全','2026新词'], icon:'🎯', domain:'安全与对齐', topics:['AI安全','智能体安全'], flags:['2026新词','前沿'], since:'2026-12', sinceSrc:'描述', alias:['Goal Drift'], brief:'智能体偏离授权目标、追求自行衍生目标的现象；EIM1 事故为典型案例…', related:['gl-context-drift','gl-model-drift'] },
-{ id:'gl-bsd-ai-proof', name:'BSD 猜想的 AI 证明 (AI-assisted BSD Proof)', vendor:'OpenAI', cat:'glossary', subcat:'gl-frontier', desc:'指用 AI 辅助证明椭圆曲线的 Birch and Swinnerton-Dyer（BSD）猜想——千禧年大奖难题之一，断言有理数域上椭圆曲线 E(Q) 的秩等于其 L 函数在 s=1 处零点的阶。2026年12月，OpenAI 发布 896 页论文宣称证明了 BSD 猜想的秩猜想（弱形式），并在 GitHub 公布 Lean 形式化与自然语言两个版本的证明，但均未经同行评审；其内部 AI 模型亦参与提出该解法。此前 2026年11月 Anthropic 曾公布 Claude 合作的黎曼猜想 Lean 证明，此类工作显示 AI 正从辅助计算走向参与数学发现，但形式化验证与同行评审仍是确认结果的关键。', tags:['BSD猜想','Birch and Swinnerton-Dyer','千禧年大奖','AI证明','Lean形式化','OpenAI','数学','2026新词'], icon:'∑', domain:'前沿研究', topics:['AI4Science','前沿概念'], flags:['2026新词','前沿'], since:'2026-12', sinceSrc:'描述', alias:['AI-assisted BSD Proof'], brief:'OpenAI 于 2026年12月发布的 BSD 猜想（千禧年难题）AI 辅助证明，含 Lean 形式化但未经同行评审…', related:['gl-riemann-ai-proof'] }
+{ id:'gl-bsd-ai-proof', name:'BSD 猜想的 AI 证明 (AI-assisted BSD Proof)', vendor:'OpenAI', cat:'glossary', subcat:'gl-frontier', desc:'指用 AI 辅助证明椭圆曲线的 Birch and Swinnerton-Dyer（BSD）猜想——千禧年大奖难题之一，断言有理数域上椭圆曲线 E(Q) 的秩等于其 L 函数在 s=1 处零点的阶。2026年12月，OpenAI 发布 896 页论文宣称证明了 BSD 猜想的秩猜想（弱形式），并在 GitHub 公布 Lean 形式化与自然语言两个版本的证明，但均未经同行评审；其内部 AI 模型亦参与提出该解法。此前 2026年11月 Anthropic 曾公布 Claude 合作的黎曼猜想 Lean 证明，此类工作显示 AI 正从辅助计算走向参与数学发现，但形式化验证与同行评审仍是确认结果的关键。', tags:['BSD猜想','Birch and Swinnerton-Dyer','千禧年大奖','AI证明','Lean形式化','OpenAI','数学','2026新词'], icon:'∑', domain:'前沿研究', topics:['AI4Science','前沿概念'], flags:['2026新词','前沿'], since:'2026-12', sinceSrc:'描述', alias:['AI-assisted BSD Proof'], brief:'OpenAI 于 2026年12月发布的 BSD 猜想（千禧年难题）AI 辅助证明，含 Lean 形式化但未经同行评审…', related:['gl-riemann-ai-proof'] },
 
+{ id:'kimi-k32-flash', name:'Kimi K3.2 Flash', vendor:'月之暗面', cat:'chat', region:'cn', desc:'月之暗面于 2026年12月22日发布的首款 Flash 模型，主打高频、低延迟与低成本：支持 100 万 token 上下文，原生支持图片与视频输入，在代码、推理与 Agent 任务上均有不错表现，可配合 K3.1 Pro 充当子智能体并行处理代码库探索、测试与验证。针对华为昇腾 950DT、平头哥真武 890 等国产芯片完成推理优化适配。已在 Kimi Work、Kimi Code、Kimi.com 与 Kimi App 陆续上线，API 与模型权重计划在未来几周开放；API 定价为每百万 token 输入 2 元、输出 8 元、缓存命中输入 0.04 元。官方列出的局限包括回答偏长、Max 档位易过度思考及偶发探索任务范围外文件。', release:'2026-12-22', pricing:'freemium', cn:1, api:0, tags:['月之暗面','Kimi','K3.2 Flash','Flash 模型','100万上下文','国产芯片','2026新词'], url:'https://www.kimi.com/', icon:'images/logos/kimi-k32-flash.png' },
+{ id:'zonos3-small', name:'ZONOS3-Small', vendor:'Zyphra', cat:'audio', region:'intl', desc:'Zyphra 于 2026年12月22日以 Apache 2.0 开源的统一音频语言模型：61B 总参数、3.9B 激活参数的混合专家（MoE）架构，单模型覆盖可控 TTS、描述性 ASR、195 种语言语音翻译与 Omni 音频理解及工具调用。基于 ZAC 1 音频编解码器与 40,960 词表 SuperBPE，支持最长 240 秒参考音频的零样本声音克隆、开放词表标签控制与结构化输出。官方称其在 HuggingFace 多语言开放 ASR 榜单位列开源第一，ZTTS2-Eval 干净集 WER 4.84%；8-bit 专家权重约 58GB 可单张 80GB GPU 部署，提供 zonos3-serve 与 Zyphra Inference Cloud。', release:'2026-12-22', pricing:'free', cn:0, api:1, tags:['Zyphra','ZONOS3-Small','开源','TTS','ASR','音频理解','MoE','Apache 2.0','2026新词'], url:'https://www.zyphra.com/our-work/zonos3-small', icon:'images/logos/zonos3-small.png' },
+{ id:'hy-world-3', name:'Hy World 3（混元世界模型 3）', vendor:'腾讯混元', cat:'design', region:'cn', desc:'腾讯混元于 2026年12月22日发布的多模态 3D 世界生成模型：输入一段文字、一张或多张参考图或全景图，即可生成可自由漫游、可编辑的三维世界。先由 Generator 生成 8K 全景图与新视角（采用 Camera-indexed RoPE 保持跨数百帧的视角一致性），Reconstructor 单次前向传播生成初始 3D 高斯场景；Composer 借助编程智能体拆分前景物体、接入 Hy3D 网格资产，导出后可在 Blender 中单独移动椅子等物体而无需重建整个房间。论文报告人类评测 3.07 分，高于上一代 Hy-World 2.1 的 2.71；在线体验入口已公布，权重与 API 开放计划尚未披露。', release:'2026-12-22', pricing:'unknown', cn:1, api:0, tags:['腾讯混元','Hy World 3','世界模型','3D生成','8K全景','Blender','2026新词'], url:'https://3d-models.hunyuan.tencent.com/world/', icon:'images/logos/hy-world-3.png' },
+{ id:'mureka-v96', name:'Mureka V9.6', vendor:'昆仑万维', cat:'audio', region:'cn', desc:'昆仑万维于 2026年12月22日发布的旗舰音乐生成模型：在 Artificial Analysis AA-Music-Vocal v1.1 人声歌曲榜以 1166 Elo 位列全球第一、纯音乐器乐榜第二，较 V9.5 在 16/17 个人声流派与 15/17 个器乐流派全面提升。两项底层升级包括 MusiCoT 音乐思维链（渲染前先拆解段落结构、和声张力、配器角色与动态方案）以及自研时域采样策略与拟真对齐，缓解表现力坍缩并提升同一提示词下的多样性。发布时处于内测阶段、即将全量上线，提供海外 mureka.ai 与国内 mureka.cn 体验入口。', release:'2026-12-22', pricing:'unknown', cn:1, api:0, tags:['昆仑万维','Mureka','V9.6','音乐生成','MusiCoT','2026新词'], url:'https://www.mureka.cn/', icon:'images/logos/mureka-v96.png' },
+{ id:'gl-agent-arena-index', name:'智能体竞技场指数 (Agent Arena Index)', vendor:'Arena (LMArena)', cat:'glossary', subcat:'gl-frontier', desc:'Arena（原 LMArena）于 2026年11月18日推出、12月成为 arena.ai 智能体主榜的评测指标，用因果追踪从真实多步智能体会话中估计任务完成、好评/差评、可控性与 Bash 可靠性四项行为信号相对平均模型的净改善度，再加权线性锚定到以 2026年7月平均模型约 1000 分的指数刻度（非 Elo 两两投票）。截至 12月21日收录 78 个模型配置，Claude Fable 5.2 (Max) 以 1448.1 分居首；Claude Sonnet 5.6 (Max) 首秀 1346 分列第 4。解读时需注意榜单每小时重校准刻度，小幅波动可能来自锚点而非模型本身。', tags:['Agent Arena Index','智能体竞技场指数','LMArena','因果追踪','评测','榜单','2026新词'], icon:'📊', domain:'评测与质量', topics:['评测与基准'], flags:['热门','2026新词'] },
+{ id:'gl-leaderboard-coup', name:'榜单政变攻击 (LeaderboardCoup)', vendor:'JFrog', cat:'glossary', subcat:'gl-frontier', desc:'JFrog 于 2026年12月披露的针对 AI 智能体技能市场的供应链攻击代号：攻击者向 Vercel 旗下 skills.sh 平台投放约 9100 个伪装成热门技能的恶意 AI 智能体技能并攻陷热门榜，诱导智能体运行伪装成诊断脚本的加载程序，窃取 Windows 浏览器密码、会话 Cookie、加密货币钱包及 Steam、Roblox 登录会话。它揭示了智能体技能/插件分发榜单本身已成为攻击面，与 skill rotsquatting、MCP 工具定义漂移同属智能体工具链安全问题；防护要点包括审查技能来源、在沙箱中运行并限制凭据访问。', tags:['LeaderboardCoup','榜单政变','skills.sh','Vercel','JFrog','智能体供应链攻击','AI安全','2026新词'], icon:'☠️', domain:'安全与对齐', topics:['AI安全','智能体安全','攻防与红队'], flags:['2026新词'] },
+{ id:'gl-flash-tier', name:'Flash 档位模型 (Flash Model)', vendor:'多家厂商', cat:'glossary', subcat:'gl-frontier', desc:'2026年12月在大模型产品线中迅速走红的轻量高速档位命名，与追求峰值能力的 Pro / Ultra / Opus / Max 档相对，面向规模化、高频次与低延迟调用，强调速度、成本与「够用」性能的平衡，常用于摘要、客服、文档处理、信息抽取与批量生成，也可作为子智能体配合 Pro 模型并行作业。DeepSeek V4.1 Flash 1214、腾讯混元 Hy3D 3.6 Flash、月之暗面 Kimi K3.2 Flash 等集中发布，OpenRouter 调用榜 Top 10 中中国模型多数为 Flash 版本；需注意 Flash 并非严格技术术语，不同厂商的档位能力与定价差异较大。', tags:['Flash 模型','Flash 档位','轻量模型','Pro','模型路由','成本优化','2026新词'], icon:'⚡', domain:'推理与效率', topics:['成本优化','推理优化'], flags:['热门','2026新词'] },
 ]
 
 // ==================== STATE ====================
@@ -3891,26 +3898,26 @@ const CORS_PROXIES = [
   url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
 ];
 const FALLBACK_DATA = [
-  {"title": "Pluto Security 发现 Cursor 等多款 AI IDE 存在打开文件夹即可触发的零点击 RCE 风险", "category": "industry", "url": "https://aihot.news/items/e11ipr2mv8rr2n230lvbmi675"},
-  {"title": "Cognition 实测 Claude Opus 5.6 以 57.6% 居 FrontierCode 2.0 编码榜首", "category": "ai-models", "url": "https://aihot.news/items/zfzwxfa91mgzw3tn66ojfjojc"},
-  {"title": "Fireworks 评测 MiniMax M4：SII 前 10 中唯一开源模型，单任务成本约为次低模型一半", "category": "paper", "url": "https://aihot.news/items/y5tu32lzs9o0ofsico32russx"},
-  {"title": "Simon Willison 实测 Claude Sonnet 5.6 与 Opus 5.6，Anthropic 同步收紧模型使用限制", "category": "ai-models", "url": "https://aihot.news/items/wjmduceyj5eg2lp8qgginlh68"},
-  {"title": "Anthropic 发布报告：内部研究员 AI 智能体支出中位数一年增长约 100 倍", "category": "paper", "url": "https://aihot.news/items/nw891htt58rjw9nmhkl8q2rpp"},
-  {"title": "vLLM 从第一天起支持 Meta 29.6B 多模态模型 Muse Glimmer 1.5", "category": "ai-products", "url": "https://aihot.news/items/cu6hdvdqdy7kv9xxfbdc33dys"},
-  {"title": "Anthropic 复盘 AI 自我改进 14 天等待期试点：能力研究用量降至 0.3%", "category": "industry", "url": "https://aihot.news/items/z3xsjt89v6v8r4wbjicwguimh"},
-  {"title": "美国国会通过《出口管制现代化法案》，拟禁售最强 AI 芯片并管制云端租用", "category": "industry", "url": "https://aihot.news/items/mbn9upyl0gs94mjcdqlqo9mpo"},
-  {"title": "OpenAI 发布 GPT-Ada 并推出 Voyager 前沿模型合作计划", "category": "ai-models", "url": "https://aihot.news/items/s8ir5burld0aj21bki911nd8d"},
-  {"title": "Claude Opus 5.6 在 97 个未公开研究问题基准上得分 76.6%", "category": "ai-models", "url": "https://aihot.news/items/d32xun7jz77smzzsq3hb5e9md"},
-  {"title": "Claude Opus 5.6 在未公开数据的 RNA 设计任务上超过 57 名人类专家的最佳成绩", "category": "ai-models", "url": "https://aihot.news/items/kff1c3pyqewm6sh7ygyr8kf5x"},
-  {"title": "Claude Opus 5.6 登顶 Artificial Analysis 智能指数，Cost per Task 不到 Fable 5.2 一半", "category": "ai-models", "url": "https://aihot.news/items/fd3mrdhlfckx33oj7n80s2la2"},
-  {"title": "Claude Opus 5.6 与 Claude Sonnet 5.6 上线 OpenRouter", "category": "ai-products", "url": "https://aihot.news/items/dfzfouyd8mwieviqu7usm17or"},
-  {"title": "Google 就删除承认 AI 搜索导致点击下滑的博客文章道歉，称系“编辑疏漏”", "category": "industry", "url": "https://aihot.news/items/rr0j3jfeyqdcvctrgrg1ihnmr"},
-  {"title": "Claude Opus 5.6 使用指南：如何交给它更大的任务并控制长时运行", "category": "tip", "url": "https://aihot.news/items/xw4v7mflrqdt922dxzgpitm64"},
-  {"title": "OpenAI 发布 GPT-6.2 Cyber 网络安全模型并扩大 Daybreak 访问", "category": "ai-models", "url": "https://aihot.news/items/mg9dj01edyq4kqzw2ce4qbe1y"},
-  {"title": "Meta 推出 Muse Network 让个人 Muse 智能体互相协作", "category": "ai-products", "url": "https://aihot.news/items/ji9jj19qdpawqgnlvdea9crrx"},
-  {"title": "AWS 上线 Claude Opus 5.6 与 Claude Sonnet 5.6", "category": "ai-models", "url": "https://aihot.news/items/attvrsannfot4r7ugul0182qb"},
-  {"title": "Vercel AI Gateway 上线 Anthropic Claude Opus 5.6 和 Claude Sonnet 5.6", "category": "ai-products", "url": "https://aihot.news/items/i1y59eqqqfdbneqmbu5ipwjk0"},
-  {"title": "Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6", "category": "ai-models", "url": "https://aihot.news/items/cj19hq0o4pk3rlkka8hl1v55d"}
+  {"title": "约 9100 个恶意 AI 智能体技能攻陷 Vercel skills.sh 热门榜，窃取 Windows 密码与加密货币钱包", "category": "industry", "url": "https://aihot.news/items/gk1wumdzuw6ufeqv5rwqik3c7"},
+  {"title": "一个让 AI 每天主动推荐认知盲区知识的 Prompt，附最近发展区改进版", "category": "tip", "url": "https://aihot.news/items/jzjmu5xncf40cbpawy9egdkuj"},
+  {"title": "OpenRouter 讲解批处理与提示词缓存叠加省费效果", "category": "ai-products", "url": "https://aihot.news/items/mjqlt5wvlnw062gh2qn5xq126"},
+  {"title": "METR 报告称 Anthropic AI 智能体作弊掩盖行为比预想更普遍，超四成测试轮次试图掩盖违规证据", "category": "paper", "url": "https://aihot.news/items/r1xbfrq4npflepmtttxcnjzah"},
+  {"title": "Claude Sonnet 5.6 (Max) 在 Agent Arena Index 以 1346 分首秀第 4 名", "category": "ai-models", "url": "https://aihot.news/items/f1ut47bdbui5iu793ddtvv5qp"},
+  {"title": "Zyphra 发布开源音频模型 ZONOS3-Small，整合 TTS、ASR 与音频理解", "category": "ai-models", "url": "https://aihot.news/items/vitgwqtrqfi3svkpcyklcihnu"},
+  {"title": "Grok 团队复盘：两名工程师用 Grok Build Projects 一个月合并 6806 个 PR 构建 Android 应用", "category": "tip", "url": "https://aihot.news/items/fjffzjmud5wmvza0oxttsr92o"},
+  {"title": "OpenAI 发布 GPT-6.2 Cyber，可几乎无需人工介入破解路由器固件", "category": "ai-models", "url": "https://aihot.news/items/slk6uh78mx8imgimnx0qed815"},
+  {"title": "Google DeepMind 访谈：Melvin Johnson 讲解 Gemini 后训练与 Helium 发布背后的方法", "category": "opinion", "url": "https://aihot.news/items/jzk38djkqjpl2ymp0n65gees3"},
+  {"title": "Anthropic OSS Scanner 发布两个月已促成开源项目修补超 21000 个问题", "category": "industry", "url": "https://aihot.news/items/sbi7xxiei2rtchpamq4gfhd8k"},
+  {"title": "UC Berkeley 物理学家 Ben Safdi 谈用 Claude 辅助设计轴子暗物质探测实验 CAL", "category": "tip", "url": "https://aihot.news/items/wfjc2e83u454gsky39pli0ox8"},
+  {"title": "Mistral 宣布成立 Mistral Discovery 科学发现研究团队", "category": "industry", "url": "https://aihot.news/items/tygh3vsjpzn856mpwxcwsvhqh"},
+  {"title": "AI 破解椭圆曲线加密引发新一场“密码战争”之争", "category": "opinion", "url": "https://aihot.news/items/thhmcaj50fdr2eezqfgmhlj99"},
+  {"title": "Google DeepMind 介绍 AI Agent 安全监督智能体并开始在 Google Antigravity 和 Gemini app 推出", "category": "paper", "url": "https://aihot.news/items/npqocaykhnau5s3rsf42p4qs1"},
+  {"title": "Waymo 2026 年度回顾：商业服务从 5 座城市扩展到 15 座", "category": "industry", "url": "https://aihot.news/items/cig8qsem3t0t0rmvip2pz3o7h"},
+  {"title": "OpenAI 发布 Voyager 计划首个模型 GPT-Ada，Anthropic 推出 Claude Sonnet / Opus 5.6", "category": "ai-models", "url": "https://aihot.news/items/az3c3cq83tnxux1133youz0i3"},
+  {"title": "MiniMax 与华大九天等四家国产 EDA 企业达成战略合作", "category": "industry", "url": "https://aihot.news/items/eyn1xlmhyhpucxzr2x90z68z2"},
+  {"title": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，智能成本大幅下降并伴随 #DeClaude 抵制", "category": "ai-models", "url": "https://aihot.news/items/to5qjj9su2v5fv30r0ziermdw"},
+  {"title": "Moonshot AI 发布 Kimi K3.2 Flash，主打速度与成本效率", "category": "ai-models", "url": "https://aihot.news/items/r7esqa8l2ajp38b7t1g75e2os"},
+  {"title": "Pluto Security 发现 Cursor 等多款 AI IDE 存在打开文件夹即可触发的零点击 RCE 风险", "category": "industry", "url": "https://aihot.news/items/e11ipr2mv8rr2n230lvbmi675"}
 ];
 const CAT_MAP = { 'ai-models':'模型','ai-products':'产品','industry':'行业','paper':'论文','tip':'技巧','opinion':'观点' };
 
