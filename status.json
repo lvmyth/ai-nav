@@ -1,16 +1,16 @@
 {
-  "lastRun": "2026-12-23T09:58:34+08:00",
+  "lastRun": "2026-12-24T09:48:51+08:00",
   "status": "ok",
   "message": "每日更新完成",
-  "added": 7,
+  "added": 10,
   "failedStep": "",
-  "date": "2026-12-23",
-  "tools": 857,
+  "date": "2026-12-24",
+  "tools": 867,
   "duplicateIds": 0,
   "fields": {
-    "release": 281,
-    "pricing": 361,
-    "cn": 460,
-    "api": 260
+    "release": 286,
+    "pricing": 366,
+    "cn": 465,
+    "api": 265
   }
 }
