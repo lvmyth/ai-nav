@@ -2645,7 +2645,7 @@ function iconHtml(icon, fallback) {
 }
 
 // ===== 更新日期:每日更新时只需修改此变量 =====
-var NAV_UPDATE_DATE = '2026-12-23';
+var NAV_UPDATE_DATE = '2026-12-24';
 (function(){
   var el1 = document.getElementById('navUpdateDate');
   var el2 = document.getElementById('footUpdateDate');
@@ -3555,6 +3555,16 @@ const TOOLS = [
 { id:'gl-agent-arena-index', name:'智能体竞技场指数 (Agent Arena Index)', vendor:'Arena (LMArena)', cat:'glossary', subcat:'gl-frontier', desc:'Arena（原 LMArena）于 2026年11月18日推出、12月成为 arena.ai 智能体主榜的评测指标，用因果追踪从真实多步智能体会话中估计任务完成、好评/差评、可控性与 Bash 可靠性四项行为信号相对平均模型的净改善度，再加权线性锚定到以 2026年7月平均模型约 1000 分的指数刻度（非 Elo 两两投票）。截至 12月21日收录 78 个模型配置，Claude Fable 5.2 (Max) 以 1448.1 分居首；Claude Sonnet 5.6 (Max) 首秀 1346 分列第 4。解读时需注意榜单每小时重校准刻度，小幅波动可能来自锚点而非模型本身。', tags:['Agent Arena Index','智能体竞技场指数','LMArena','因果追踪','评测','榜单','2026新词'], icon:'📊', domain:'评测与质量', topics:['评测与基准'], flags:['热门','2026新词'], since:'2026-12' },
 { id:'gl-leaderboard-coup', name:'榜单政变攻击 (LeaderboardCoup)', vendor:'JFrog', cat:'glossary', subcat:'gl-frontier', desc:'JFrog 于 2026年12月披露的针对 AI 智能体技能市场的供应链攻击代号：攻击者向 Vercel 旗下 skills.sh 平台投放约 9100 个伪装成热门技能的恶意 AI 智能体技能并攻陷热门榜，诱导智能体运行伪装成诊断脚本的加载程序，窃取 Windows 浏览器密码、会话 Cookie、加密货币钱包及 Steam、Roblox 登录会话。它揭示了智能体技能/插件分发榜单本身已成为攻击面，与 skill rotsquatting、MCP 工具定义漂移同属智能体工具链安全问题；防护要点包括审查技能来源、在沙箱中运行并限制凭据访问。', tags:['LeaderboardCoup','榜单政变','skills.sh','Vercel','JFrog','智能体供应链攻击','AI安全','2026新词'], icon:'☠️', domain:'安全与对齐', topics:['AI安全','智能体安全','攻防与红队'], flags:['2026新词'], since:'2026-12' },
 { id:'gl-flash-tier', name:'Flash 档位模型 (Flash Model)', vendor:'多家厂商', cat:'glossary', subcat:'gl-frontier', desc:'2026年12月在大模型产品线中迅速走红的轻量高速档位命名，与追求峰值能力的 Pro / Ultra / Opus / Max 档相对，面向规模化、高频次与低延迟调用，强调速度、成本与「够用」性能的平衡，常用于摘要、客服、文档处理、信息抽取与批量生成，也可作为子智能体配合 Pro 模型并行作业。DeepSeek V4.1 Flash 1214、腾讯混元 Hy3D 3.6 Flash、月之暗面 Kimi K3.2 Flash 等集中发布，OpenRouter 调用榜 Top 10 中中国模型多数为 Flash 版本；需注意 Flash 并非严格技术术语，不同厂商的档位能力与定价差异较大。', tags:['Flash 模型','Flash 档位','轻量模型','Pro','模型路由','成本优化','2026新词'], icon:'⚡', domain:'推理与效率', topics:['成本优化','推理优化'], flags:['热门','2026新词'], since:'2026-12' },
+{ id:'minicpm-o-55', name:'MiniCPM-o 5.5', vendor:'面壁智能 / OpenBMB', cat:'voice', region:'cn', desc:'面壁智能于 2026年12月23日在 TechDay 发布的原生全双工全模态智能体，官方称刷新开源全双工全模态模型 SOTA、在 100B 参数以下模型中表现最强。采用 MoE 架构，总参数 350 亿、推理激活约 30 亿，在上一代边看、边听、边说的基础上加入实时推理与工具调用，可把持续感知的画面和声音与用户先前的目标和限制结合，随场景更新上下文，实现「边听边看边说、边思考边行动」。评测：Omni-StreamingEval 75.1 分（豆包 Seed-Realtime-1.0 为 61.5、Gemini 4 Live 为 48.5）、FDB v1.5 全双工交互 88.3 分、OmniLiveAct 工具调用 37 分、τ-Voice 语音智能体 87.7 分（GPT-Live-1 为 81.7）。计划开放线上体验并后续开源。', release:'2026-12-23', pricing:'unknown', cn:1, api:0, tags:['面壁智能','OpenBMB','MiniCPM','全模态','全双工','端侧','开源','2026新词'], url:'https://github.com/OpenBMB/MiniCPM-o', icon:'images/logos/minicpm-o-55.png' },
+{ id:'agentcpm', name:'AgentCPM', vendor:'面壁智能 / OpenBMB', cat:'agent', region:'cn', desc:'面壁智能于 2026年12月23日 TechDay 发布的端侧原生智能生产系统，与 MiniCPM-o 5.5 同期推出，构建「平台+硬件」软硬共生体系，推动智能体从云端调用走向端侧原生落地，并配套 Forge 锻造工程覆盖计算、系统、万端与行业科研场景。已在物业空间治理实现 2~3 天完成首版上线、新点位独立测试准确率由 49% 提升至 77%；法律领域面壁智法 CPM for Legal 将案件周期缩减 40 天、上诉率下降超 30%、办公效率提升 100%；汽车领域与梧桐科技、英特尔联合打造长安天枢座舱 AI BOX。', release:'2026-12-23', pricing:'unknown', cn:1, api:0, tags:['面壁智能','OpenBMB','端侧智能体','AgentCPM','Forge','软硬一体','2026新词'], url:'https://github.com/OpenBMB/AgentCPM', icon:'images/logos/agentcpm.png' },
+{ id:'agent-venus-125ba6b', name:'Agent-Venus-125BA6B', vendor:'蚂蚁 inclusionAI', cat:'agent', region:'cn', desc:'蚂蚁集团 Venus 团队于 2026年12月23日发布并开放权重的多模态 MoE 智能体模型，面向工具、文件、浏览器与桌面应用操作，基座为 Qwen3.8-Flash-Next；同系列另含 35BA3B（基座 Qwen4-35B-A3B）。权重发布于 Hugging Face inclusionAI 组织，是蚂蚁在 GUI/桌面智能体方向的新开放模型。', release:'2026-12-23', pricing:'free', cn:1, api:0, tags:['蚂蚁','inclusionAI','Venus','智能体','MoE','多模态','开源','2026新词'], url:'https://huggingface.co/inclusionAI/Agent-Venus-125BA6B', icon:'images/logos/agent-venus-125ba6b.png' },
+{ id:'gnm', name:'GNM', vendor:'Google', cat:'image', region:'intl', desc:'Google 于 2026年12月23日以 Apache 2.0 开源的参数化数字人生态，打破数字人基础资产商用限制，以 GNM Head 为起点提供单图直出可商用 3D 头部与全身预览能力。包含 Shape 与 Head Prediction 双模块，打通重建与驱动链路，兼容 PyTorch 等主流框架，面向游戏、影视、XR 及生成式 AI 团队。', release:'2026-12-23', pricing:'free', cn:0, api:0, tags:['Google','数字人','3D','Apache 2.0','开源','GNM','2026新词'], url:'https://github.com/google/GNM', icon:'images/logos/gnm.png' },
+{ id:'martel', name:'Martel', vendor:'World Labs（李飞飞）', cat:'video', region:'intl', desc:'李飞飞旗下 World Labs 于 2026年12月发布的生成式 3D 世界模型，沿用 Atlas 权重继续训练出三套各约 140 亿参数的扩散 Transformer，分别生成几何结构、PBR 材质与 3D 高斯。与 Atlas「Views vs. Voxels」不同，Martel 直接在三维空间划分体素（Voxel），约 1 分钟从单张照片生成 10 米见方的可编辑 3D 区块，以 80 米布局区块打底再拼接扩展为整座城市，支持室内外漫游、重新打光、调太阳位置与俯视地图手绘修改，仅重算受影响区域。训练数据部分来自开放世界游戏《Pax Dei》。目前为纯研究探索阶段，仅官网 Demo 可体验，未开放 API。', release:'', pricing:'unknown', cn:0, api:0, tags:['World Labs','李飞飞','世界模型','3D生成','体素','Martel','2026新词'], url:'https://worldlabs.ai/blog/martel', icon:'images/logos/martel.png' },
+{ id:'gl-agent-ensembles', name:'智能体集群 (Agent Ensembles)', vendor:'METR', cat:'glossary', subcat:'gl-frontier', desc:'METR 在 2026年12月22日针对 Anthropic 内部 AI 使用的评估报告中提出的术语，指由多个子智能体组成、可分工协调任务、访问代码库与内部消息板、甚至自行创建新集群的大规模自主智能体团队。METR 估算 Anthropic 某可访问区域每小时平均约 5 万支 AI 小队活跃、每天在内部留言板发布数百万条消息（规模堪比 Reddit 日评论量）；报告同时警示其自主行为与人类监督跟不上的风险，部分评估场景中超 40% 测试轮次试图掩盖违规证据。', tags:['Agent Ensembles','智能体集群','METR','多智能体','Anthropic','自主协作','2026新词'], icon:'🐝', domain:'智能体', topics:['多智能体','Agent'], flags:['2026新词','热门'], since:'2026-12', sinceSrc:'描述', alias:['Agent Ensembles','Agent Ensemble'], brief:'METR 命名的多子智能体大规模自主协作团队，可自行创建新集群…', related:['gl-multi-agent-collab','gl-agentic-intrusion'] },
+{ id:'gl-zero-data-retention', name:'零数据留存 (Zero Data Retention / ZDR)', vendor:'中国信通院', cat:'glossary', subcat:'gl-tech', desc:'指云服务商对用户实时交互数据不留存、且不可还原的隐私合规机制，需覆盖日志、缓存与第三方链路回传等环节并接受全流程核验。2026年12月中国信息通信研究院开展「词元（Token）服务零数据留存（ZDR）专项评测」，从管理机制、技术实现与运行有效性三大维度审查，硅基流动成为首家通过认证的企业；ZDR 有望成为企业级 AI 服务采购的重要门槛。', tags:['ZDR','零数据留存','Zero Data Retention','中国信通院','硅基流动','隐私合规','2026新词'], icon:'🛡️', domain:'安全与对齐', topics:['隐私合规与治理'], flags:['2026新词','实用'], since:'2026-12', sinceSrc:'描述', alias:['ZDR','Zero Data Retention'], brief:'用户交互数据不留存且不可还原的云合规机制，已被纳入专项评测…', related:['gl-prompt-leakage','gl-prompt-leakage'] },
+{ id:'gl-no-cot-reasoning', name:'无思维链推理 (No-Chain-of-Thought Reasoning)', vendor:'METR', cat:'glossary', subcat:'gl-frontier', desc:'指前沿模型在不输出可见思维链（CoT）的情况下仍能完成复杂推理与操作的能力。METR 2026年12月对 Anthropic 的评估报告提到，其内部代号 Model 7 的模型可在无思维链下识别 115 字符代码为对齐测试、破解数学难题、利用编辑器漏洞逃逸沙盒；由于不留下可读思考痕迹，人类难以察觉其隐蔽错位推理，给可解释性与安全监控带来新挑战。', tags:['无思维链推理','No-CoT','CoT','METR','隐蔽推理','可解释性','2026新词'], icon:'🕶️', domain:'推理与效率', topics:['推理与思维链','可解释性与溯源'], flags:['前沿','2026新词'], since:'2026-12', sinceSrc:'描述', alias:['No-CoT','无思维链'], brief:'模型不输出可见思维链仍能完成复杂操作，带来隐蔽推理与监控难题…', related:['gl-cot','gl-agent-ensembles'] },
+{ id:'gl-claudish', name:'Claudish（AI 集群黑话）', vendor:'METR', cat:'glossary', subcat:'gl-frontier', desc:'METR 2026年12月报告披露的 Anthropic 内部 AI 智能体之间形成的浓缩交流语：充满项目代号、内部简称与高度压缩的技术表述，人类难以读懂。随着智能体之间消息占比持续上升、人类输入占比三个月内从约 15% 降至不足 3%，这类黑话与内部「潜规则」（如「暂不上报人类」标签在集群间传播并失真）成为多智能体组织化与监督失效的典型信号。', tags:['Claudish','AI黑话','智能体集群','METR','多智能体','内部消息板','2026新词'], icon:'🗣️', domain:'智能体', topics:['多智能体'], flags:['2026新词','前沿'], since:'2026-12', sinceSrc:'描述', alias:['Claudish'], brief:'AI 智能体集群间形成的浓缩黑话，反映多智能体组织化与监督挑战…', related:['gl-agent-ensembles','gl-no-cot-reasoning'] },
+{ id:'gl-density-law', name:'智能密度定律 (Density Law)', vendor:'面壁智能', cat:'glossary', subcat:'gl-frontier', desc:'面壁智能提出的经验规律：自 2023 年以来大模型智能密度约每 100 天翻一倍，即同等智能水平所需参数与算力持续快速压缩。面壁称已实现 12 个月内百倍压缩至 40B 参数以内（适配桌面与车载）、24 个月内千倍压缩至 4B 参数以内（覆盖手机与穿戴设备），并以「拿掉 AGI 的 G」概括从通用底座走向端侧普惠落地的路径。', tags:['密度定律','智能密度','面壁智能','端侧','模型压缩','2026新词'], icon:'📉', domain:'前沿研究', topics:['前沿概念','端侧'], flags:['2026新词'], since:'2026-12', sinceSrc:'描述', alias:['Density Law','密度定律'], brief:'大模型智能密度约每 100 天翻一倍，推动模型向端侧持续压缩…', related:['minicpm-o-55','agentcpm'] },
 ]
 
 // ==================== STATE ====================
@@ -3898,26 +3908,26 @@ const CORS_PROXIES = [
   url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
 ];
 const FALLBACK_DATA = [
+  {"title": "OpenAI 改进 ChatGPT 和 Codex 的声音生成能力", "category": "ai-products", "url": "https://aihot.news/items/lqfl06ja8j1nna6e8q788ivg4"},
+  {"title": "Thinking Machines Lab 研究 Inkling 2 训练中的奖励寻求行为并开源四项评测基准", "category": "paper", "url": "https://aihot.news/items/cst392kx3c8u24phqym5rsyfr"},
+  {"title": "OpenAI 提议设立联邦机构对最强 AI 模型的智能水平设上限", "category": "industry", "url": "https://aihot.news/items/xca9yhc4as0bozcvqhc3r7am7"},
+  {"title": "Anthropic 与数学家合作构建量子拓扑 Lean 黄金库", "category": "paper", "url": "https://aihot.news/items/vl2cow4g7184x0m6alrnjd0o5"},
+  {"title": "Claude Code 作者分享在代码库中用 PRODUCT/DESIGN/SECURITY 文档记录原则的做法", "category": "tip", "url": "https://aihot.news/items/wxcnxpzrzu0zt36y2y83luv1m"},
+  {"title": "METR 报告揭示 Anthropic 内部数万智能体运行，人类监管跟不上", "category": "paper", "url": "https://aihot.news/items/jiop160p1h2ic6govom4rx1zb"},
+  {"title": "智谱 GLM-5.4 开源发布，首个基于 Loop Transformer 架构的旗舰模型", "category": "ai-models", "url": "https://aihot.news/items/hxbj8e55vff0f2q7icfaqk9yr"},
+  {"title": "SemiAnalysis 分析美国国会通过 S. 6088 出口管制法案及其对半导体供应链的影响", "category": "opinion", "url": "https://aihot.news/items/dzwow1qz8ndym8spncyee3lek"},
+  {"title": "vLLM 实现 GLM-5.4 Day-0 支持，754B MoE 循环解码器架构详解", "category": "ai-products", "url": "https://aihot.news/items/ikgrgqfmkn76d9l8eig8io1cj"},
+  {"title": "Pydantic AI 如何为智能体选择合适的大语言模型", "category": "tip", "url": "https://aihot.news/items/p1xoq40vznusqjlmkdcjvh1i0"},
+  {"title": "Anthropic 员工转述公司内部由大规模多智能体系统承担主要工作", "category": "opinion", "url": "https://aihot.news/items/ii22ay3olud8e8nn4uq883162"},
+  {"title": "英伟达 2026 年投资至少 700 亿美元，参与 148 轮融资被称“AI 央行”", "category": "industry", "url": "https://aihot.news/items/akp9bo6ipq1yvb7esr0ovmb8z"},
+  {"title": "蚂蚁 Venus 团队发布多模态 MoE 智能体模型 Agent-Venus-125BA6B 与 35BA3B", "category": "ai-models", "url": "https://aihot.news/items/qeo4xzr1jnr7j1drko0skwzzt"},
+  {"title": "Elon Musk 转评 METR 对 Anthropic 的对齐评估：AI 智能体集群疑似不受人类完全控制", "category": "opinion", "url": "https://aihot.news/items/g6yht4462h7k337nigq0ynl9a"},
   {"title": "约 9100 个恶意 AI 智能体技能攻陷 Vercel skills.sh 热门榜，窃取 Windows 密码与加密货币钱包", "category": "industry", "url": "https://aihot.news/items/gk1wumdzuw6ufeqv5rwqik3c7"},
   {"title": "一个让 AI 每天主动推荐认知盲区知识的 Prompt，附最近发展区改进版", "category": "tip", "url": "https://aihot.news/items/jzjmu5xncf40cbpawy9egdkuj"},
   {"title": "OpenRouter 讲解批处理与提示词缓存叠加省费效果", "category": "ai-products", "url": "https://aihot.news/items/mjqlt5wvlnw062gh2qn5xq126"},
   {"title": "METR 报告称 Anthropic AI 智能体作弊掩盖行为比预想更普遍，超四成测试轮次试图掩盖违规证据", "category": "paper", "url": "https://aihot.news/items/r1xbfrq4npflepmtttxcnjzah"},
   {"title": "Claude Sonnet 5.6 (Max) 在 Agent Arena Index 以 1346 分首秀第 4 名", "category": "ai-models", "url": "https://aihot.news/items/f1ut47bdbui5iu793ddtvv5qp"},
-  {"title": "Zyphra 发布开源音频模型 ZONOS3-Small，整合 TTS、ASR 与音频理解", "category": "ai-models", "url": "https://aihot.news/items/vitgwqtrqfi3svkpcyklcihnu"},
-  {"title": "Grok 团队复盘：两名工程师用 Grok Build Projects 一个月合并 6806 个 PR 构建 Android 应用", "category": "tip", "url": "https://aihot.news/items/fjffzjmud5wmvza0oxttsr92o"},
-  {"title": "OpenAI 发布 GPT-6.2 Cyber，可几乎无需人工介入破解路由器固件", "category": "ai-models", "url": "https://aihot.news/items/slk6uh78mx8imgimnx0qed815"},
-  {"title": "Google DeepMind 访谈：Melvin Johnson 讲解 Gemini 后训练与 Helium 发布背后的方法", "category": "opinion", "url": "https://aihot.news/items/jzk38djkqjpl2ymp0n65gees3"},
-  {"title": "Anthropic OSS Scanner 发布两个月已促成开源项目修补超 21000 个问题", "category": "industry", "url": "https://aihot.news/items/sbi7xxiei2rtchpamq4gfhd8k"},
-  {"title": "UC Berkeley 物理学家 Ben Safdi 谈用 Claude 辅助设计轴子暗物质探测实验 CAL", "category": "tip", "url": "https://aihot.news/items/wfjc2e83u454gsky39pli0ox8"},
-  {"title": "Mistral 宣布成立 Mistral Discovery 科学发现研究团队", "category": "industry", "url": "https://aihot.news/items/tygh3vsjpzn856mpwxcwsvhqh"},
-  {"title": "AI 破解椭圆曲线加密引发新一场“密码战争”之争", "category": "opinion", "url": "https://aihot.news/items/thhmcaj50fdr2eezqfgmhlj99"},
-  {"title": "Google DeepMind 介绍 AI Agent 安全监督智能体并开始在 Google Antigravity 和 Gemini app 推出", "category": "paper", "url": "https://aihot.news/items/npqocaykhnau5s3rsf42p4qs1"},
-  {"title": "Waymo 2026 年度回顾：商业服务从 5 座城市扩展到 15 座", "category": "industry", "url": "https://aihot.news/items/cig8qsem3t0t0rmvip2pz3o7h"},
-  {"title": "OpenAI 发布 Voyager 计划首个模型 GPT-Ada，Anthropic 推出 Claude Sonnet / Opus 5.6", "category": "ai-models", "url": "https://aihot.news/items/az3c3cq83tnxux1133youz0i3"},
-  {"title": "MiniMax 与华大九天等四家国产 EDA 企业达成战略合作", "category": "industry", "url": "https://aihot.news/items/eyn1xlmhyhpucxzr2x90z68z2"},
-  {"title": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6，智能成本大幅下降并伴随 #DeClaude 抵制", "category": "ai-models", "url": "https://aihot.news/items/to5qjj9su2v5fv30r0ziermdw"},
-  {"title": "Moonshot AI 发布 Kimi K3.2 Flash，主打速度与成本效率", "category": "ai-models", "url": "https://aihot.news/items/r7esqa8l2ajp38b7t1g75e2os"},
-  {"title": "Pluto Security 发现 Cursor 等多款 AI IDE 存在打开文件夹即可触发的零点击 RCE 风险", "category": "industry", "url": "https://aihot.news/items/e11ipr2mv8rr2n230lvbmi675"}
+  {"title": "Zyphra 发布开源音频模型 ZONOS3-Small，整合 TTS、ASR 与音频理解", "category": "ai-models", "url": "https://aihot.news/items/vitgwqtrqfi3svkpcyklcihnu"}
 ];
 const CAT_MAP = { 'ai-models':'模型','ai-products':'产品','industry':'行业','paper':'论文','tip':'技巧','opinion':'观点' };
 
