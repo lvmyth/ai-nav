@@ -1,16 +1,16 @@
 {
-  "lastRun": "2026-12-26T09:45:24+08:00",
-  "status": "partial",
-  "message": "每日更新完成；新增 7 个原生 logo 全部适配，7 个历史条目原生 logo 抓取失败保留 emoji（非阻断告警）",
-  "added": 10,
+  "lastRun": "2026-12-27T09:46:24+08:00",
+  "status": "ok",
+  "message": "每日更新完成",
+  "added": 11,
   "failedStep": "",
-  "date": "2026-12-26",
-  "tools": 884,
+  "date": "2026-12-27",
+  "tools": 895,
   "duplicateIds": 0,
   "fields": {
-    "release": 296,
-    "pricing": 376,
-    "cn": 475,
-    "api": 275
+    "release": 302,
+    "pricing": 382,
+    "cn": 481,
+    "api": 281
   }
 }
