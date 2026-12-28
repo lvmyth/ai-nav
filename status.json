@@ -1,16 +1,16 @@
 {
-  "lastRun": "2026-12-27T09:46:24+08:00",
+  "lastRun": "2026-12-28T09:54:42+08:00",
   "status": "ok",
-  "message": "每日更新完成",
-  "added": 11,
+  "message": "每日更新完成（AIHOT API 主接口不可达，已用 GitHub 官方数据源刷新 20 条新闻）",
+  "added": 7,
   "failedStep": "",
-  "date": "2026-12-27",
-  "tools": 895,
+  "date": "2026-12-28",
+  "tools": 902,
   "duplicateIds": 0,
   "fields": {
-    "release": 302,
-    "pricing": 382,
-    "cn": 481,
-    "api": 281
+    "release": 305,
+    "pricing": 385,
+    "cn": 484,
+    "api": 284
   }
 }
