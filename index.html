@@ -2645,7 +2645,7 @@ function iconHtml(icon, fallback) {
 }
 
 // ===== 更新日期:每日更新时只需修改此变量 =====
-var NAV_UPDATE_DATE = '2026-12-29';
+var NAV_UPDATE_DATE = '2026-12-30';
 (function(){
   var el1 = document.getElementById('navUpdateDate');
   var el2 = document.getElementById('footUpdateDate');
@@ -2695,6 +2695,10 @@ var NAV_UPDATE_DATE = '2026-12-29';
 })();
 
 const TOOLS = [
+{ id:'chatterfly', name:'Chatterfly', vendor:'腾讯', cat:'tool', region:'cn', desc:'腾讯开发的 AI 原生语音助手，已覆盖 Windows、macOS、Android、iOS，并于 2026年12月29日登陆华为应用市场（HarmonyOS 版）。区别于传统语音转文字，它可理解上下文、识别意图与场景并执行任务，提供一键唤起翻译与实时语音翻译、快捷键语音下达联网问答/文本创作/信息提炼指令、面向工作汇报/会议纪要/提示词/营销文案的表达 Skills，以及持续学习用户输入习惯的全场景 AI 打字能力。官方主页展示「不必想好，开口就好」的实时语音交互定位；个人版定价与公开 API 未披露。', release:'', pricing:'unknown', cn:1, api:0, tags:['腾讯','Chatterfly','语音助手','AI打字','实时翻译','表达Skills','鸿蒙','国产'], url:'https://chatterfly.tencent.com/', icon:'images/logos/chatterfly.png' },
+{ id:'mt-lambdax', name:'MT LambdaX（摩尔线程具身智能全栈平台）', vendor:'摩尔线程', cat:'agent', region:'cn', desc:'摩尔线程于 2026年12月29日在 MDC 2026 发布的面向物理 AI 的具身智能全栈平台，打通仿真、训练与部署全流程，主打「一个平台、一站开发、一键部署」，并发起成立「LambdaX 伙伴联盟」共建国产物理 AI 生态。发布会现场展示了搭载 MTT E300 AI 模组的人形机器人，依托「云端 S5000 训练 + 端侧 E300 部署」落地源策未来（Archon Robotics）的全身运动控制模型 Anchor 1；MTT E300 基于摩尔线程长江 SoC 平台，集成 8 核 ARM CPU、MT 高性能 GPU、双核 NPU 及 VPU/DPU/ISP/Audio DSP 等专用加速器，面向端侧低功耗推理与视频智能分析。平台定价与公开 API 未披露。', release:'2026-12-29', pricing:'unknown', cn:1, api:0, tags:['摩尔线程','MT LambdaX','物理AI','具身智能','MTT E300','Anchor 1','国产','2026新词'], url:'https://www.mthreads.com/', icon:'images/logos/mt-lambdax.png' },
+{ id:'gl-programmable-world-model', name:'可编程世界模型 (Programmable World Model)', vendor:'字节跳动 Seed', cat:'glossary', subcat:'gl-frontier', desc:'由字节跳动 Seed 在 2026年12月29日发布 SeedWorld 世界模型时提出的新范式：不止按提示词生成看似真实的动态场景，而是把空间布局、物体运动、相机视角与事件逻辑开放为可精准设定的控制接口，让世界可按可编程规则运行并被下游系统复用。SeedWorld 支持基于三维布局与运动轨迹串联 4D 世界、沿指定相机轨迹生成新视角与「子弹时间」、键鼠/自然语言/拖拽轨迹交互并推演重力惯性与碰撞，同时联合生成视频与原生音效；官方称控制能力可开放为接口供下一代世界模型使用，并以仿真环境强化学习 VLA 策略提升机器人真机任务成功率。', tags:['Programmable World Model','可编程世界模型','SeedWorld','世界模型','4D世界','物理模拟','2026新词'], icon:'🌐', domain:'多模态与具身', topics:['世界模型'], flags:['2026新词','前沿'], since:'2026-12', sinceSrc:'描述', alias:['Programmable World Model','可编程世界模型'], brief:'把空间、运动、视角与事件逻辑开放为可编程控制接口的世界模型范式…', related:['seed-world-10'] },
+{ id:'gl-agent-os', name:'智能体操作系统 (Agent OS)', vendor:'深度 deepin', cat:'glossary', subcat:'gl-dev', desc:'面向 AI Agent 直接操作电脑而设计的操作系统能力层，由深度 deepin 于 2026年12月28日发布的 deepin 27 前瞻中提出。其架构把控制面（身份识别、权限授权、任务调度与审计记录，不直接执行操作）与执行面（文件处理、进程调用、网络与模型调用，在沙箱内运行并把执行证据写入任务账本）分离，采用限时、限范围的最小权限授权；通过「双子空间」使用户桌面与 Agent 的智行空间窗口会话隔离，Agent 的文件修改先保存在隔离层、经用户确认后才写入真实环境，并默认以只读预演模式提供主动预办。记忆采用事件层/摘要层/偏好层/派生层四层结构，默认仅存本机且支持查看、删除与无痕模式。', tags:['Agent OS','智能体操作系统','deepin 27','小U同学','控制面与执行面','双子空间','任务账本','最小权限','2026新词'], icon:'🖥️', domain:'智能体', topics:['Agent','智能体安全'], flags:['2026新词','前沿'], since:'2026-12', sinceSrc:'描述', alias:['Agent OS','智能体操作系统'], brief:'以控制面/执行面分离与双子空间隔离为 Agent 提供可追踪、可撤销权限的系统层…', related:[] },
 { id:'uni-merge-qwen4-35b-a3b', name:'Uni-Merge-Qwen4-35B-A3B-General-10in1', vendor:'蚂蚁集团 inclusionAI', cat:'chat', region:'cn', desc:'蚂蚁集团开源组织 inclusionAI 于 2026年12月27日在 Hugging Face 发布的免训练合并模型：用自研 CalibFlow（Base-Anchored Sparse-MoE Hybrid Merging，arXiv:2612.38977）把 10 个基于 Qwen/Qwen4-35B-A3B、均为 Apache-2.0 的社区专家检查点（3 个 BF16 全量微调：Swift-Qwen4-35B-A3B、ThinkingCap-Qwen4-35B-A3B、Agent-Venus-35BA3B；7 个 LoRA/手术式适配器）零重训合并为单个稀疏 MoE 多模态检查点，推理开销与基座相同，HF 元数据 56.8B 参数（含 PLE/N-gram 嵌入）、约 105.9 GiB BF16 权重，原生支持 1,048,576 token 上下文。模型卡自报相对基座在 19 项核心基准总平均由 75.13 升至 77.64，其中安全基准 SecEval 60.6→78.0、中文综合 C-Eval 59.8→76.1、CTI-MCQ +11.4、IFEval 76.3→81.7、MATH-500 79.6→83.0、HumanEval+ 87.8→90.9，视觉类小幅提升。同步提供官方 imatrix GGUF（Q8_0 55.33 GiB、Q4_K_M 41.10 GiB）与未量化 mmproj-F16 视觉塔，团队称配合 -ot 将 PLE 卸载到内存后 Q4_K_M 可在单张 24GB 显卡运行；Uni-merge 工具包含 17 个合并基线方法与 Auto-Merge Agent，以 Apache-2.0 开源。注意上述成绩均为团队自报，尚待第三方复现，论文亦提示安全表现随锚定强度变化。', release:'2026-12-27', pricing:'free', cn:1, api:0, tags:['蚂蚁集团','inclusionAI','Uni-Merge','CalibFlow','免训练合并','Qwen4','稀疏MoE','多模态','开源','Apache-2.0','GGUF','国产','2026新词'], url:'https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1', icon:'images/logos/uni-merge-qwen4-35b-a3b.png' },
 { id:'bbm-01', name:'BBM-0.1', vendor:'BitMiracleAILab', cat:'agent', region:'intl', desc:'独立研究机构 BitMiracleAILab 于 2026年12月27日发布的原生实时类脑模型（Brain-Body Model），技术报告 arXiv:2612.36600《BBM: Brain-Body Models for Real-Time Embodied Intelligence》于 12月22日提交，并开放 BrainAPI 名额有限内测。它把实时交互作为模型第一性目标而非在对话模型外拼接 ASR/VLM/TTS：云端大脑（异步慢推理与长程规划）、时钟驱动的小脑（按物理时间节拍处理全双工音视频与状态事件流）、海马体（情景记忆与长期习惯）共用同一组参数并复用前缀缓存，端侧保留毫秒级本地控制闭环与安全反射，并可在推理闲时依据真实交互经验持续微调本地参数。厂商自报云端小脑单拍中位延迟 225 毫秒、按时完成率 93.3%，动作执行中突发叫停在原装与全新构型机械臂上均 30/30 刹停（同权重回合制 0/30），69 条静默观察流误输出率降至 15.9%；参考实现从 35B 级多模态模型初始化，报告明确区分已实现与设计态模块，全部性能为发布方口径、尚无独立复现。BrainAPI 定价、速率限制与商用条款未公开。', release:'2026-12-27', pricing:'unknown', cn:0, api:1, tags:['BitMiracleAILab','BBM-0.1','BrainAPI','脑体模型','原生实时','类脑','具身智能','全双工','持续学习','2026新词'], url:'https://bbm.bitmiracle.ai', icon:'images/logos/bbm-01.png' },
 { id:'ahp', name:'Agent Host Protocol（AHP）', vendor:'GitHub', cat:'tool', region:'intl', desc:'GitHub 作为开放标准（MIT 许可）发布的代理主机协议，最初在 VS Code 中开发，用于将 AI 代理会话与单一客户端窗口解耦，使会话可在编辑器、桌面应用、手机与云端之间无缝延续。AHP 以 URI 标识的通道（channel）组织功能：root、session、chat 为必需通道，终端、MCP 扩展与 OpenTelemetry 上报为可选通道；每个通道维护基于 reducer 的状态树，主机是状态变更的唯一权威，客户端发送有序 action，主机排序、执行并广播带序列号的更新，网络中断后客户端可重放排队 action 并与主机状态对齐。GitHub 基于 Copilot SDK 实现了 TypeScript 版 VS Code 主机与 Rust 版云端主机，并开放 Rust、TypeScript、Kotlin、Swift、.NET、Go 六种客户端 SDK 及示例仓库，便于开发者把 Copilot 等智能体接入自有应用与工作流。', release:'', pricing:'free', cn:0, api:1, tags:['GitHub','AHP','Agent Host Protocol','开放协议','跨设备会话','Copilot SDK','MIT','开源','2026新词'], url:'https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices/', icon:'images/logos/ahp.png' },
@@ -3961,26 +3965,26 @@ const CORS_PROXIES = [
   url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
 ];
 const FALLBACK_DATA = [
-  {"title": "Sand.ai 正式开源 482B 音视频生成基座模型 MAGI-2，权重与推理代码同步放出", "category": "ai-models", "url": "https://github.com/SandAI-org/MAGI-2"},
-  {"title": "蚂蚁数科开源 0.8B 文档 OCR 模型 DT-OCR-1.0：公式转 LaTeX、复杂表格重建", "category": "ai-models", "url": "https://huggingface.co/inclusionAI/DT-OCR-1.0"},
-  {"title": "腾讯混元发布物理世界智能体 Hypa 与 Hy4-Hypa：五接口复用编码智能体框架，仿真成功率升至 64.7%", "category": "ai-products", "url": "https://www.ithome.com/1/048/787.htm"},
-  {"title": "谷歌 Antigravity 开放云端远程代理一键部署，符合条件账号免绑卡上线 10 个应用", "category": "ai-products", "url": "https://www.ithome.com/1/048/042.htm"},
-  {"title": "AWS 发布 Amazon Bedrock Managed Agents for OpenAI 预览版，托管 Codex harness 支持跨天续跑", "category": "ai-models", "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"},
-  {"title": "谷歌 DeepMind 为 Gemini Carbon 与 Neon 加装密码分析护栏，禁止削弱主流加密体系", "category": "industry", "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"},
-  {"title": "OpenAI 8 篇手稿宣称证明强形式 BSD 猜想，距弱形式仅隔 6 天，学界验证仍待完成", "category": "paper", "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/"},
-  {"title": "SGLang Diffusion 与 Miles-Diffusion 为开源 482B 模型 MAGI-2 提供 Day-0 推理支持", "category": "ai-products", "url": "https://www.lmsys.org/blog/2026-12-29-magi-2-day0-support"},
-  {"title": "Qwen Code v0.33.1 发布：新增单文件可执行文件与托管智能体功能", "category": "ai-products", "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1"},
-  {"title": "OpenAI Codex 预览版新增 iPhone 和 iPad 应用开发支持", "category": "ai-products", "url": "https://x.com/OpenAIDevs/status/2137619257206976604"},
-  {"title": "OpenAI Skydive 登陆 ChatGPT 桌面端，实时控屏响应速度提升 17 至 26 倍", "category": "ai-products", "url": "https://news.aibase.com/zh/news/43137"},
-  {"title": "Google DeepMind 发布 Lyria 4 音乐模型，支持逐乐器编辑与哼唱生成完整曲目", "category": "ai-models", "url": "https://therundownai.beehiiv.com/p/google-gives-music-its-own-nano-banana"},
-  {"title": "Meta 开源 ActionMeshV2：从参考视频输出带动作的 3D 网格与高斯资产", "category": "ai-products", "url": "https://github.com/facebookresearch/ActionMeshV2"},
-  {"title": "OpenCode 团队开源面向编程智能体的新语言 Blood，增量检查约 0.2 秒完成", "category": "ai-products", "url": "https://blood-lang.org"},
-  {"title": "Canva Dream Lab 集成 16 个图像/视频/音频模型，支持横向对比后直接剪辑", "category": "ai-products", "url": "https://www.canva.com/dream-lab"},
-  {"title": "ElevenLabs Voice Design v4 开放 API：用自然语言从零捏出可唱歌的音色", "category": "ai-products", "url": "https://elevenlabs.io"},
-  {"title": "Second Brain for AI 4.2 上线：让 Claude、ChatGPT、Cursor 共用一份可撤销持久记忆", "category": "ai-products", "url": "https://github.com/rahilp/second-brain-cloudflare"},
-  {"title": "中国《人工智能法（草案）》提请全国人大常委会初次审议，共 6 章 81 条", "category": "industry", "url": "https://www.ithome.com/1/048/329.htm"},
-  {"title": "SK 海力士提前量产 8 层 32GB HBM4E，单引脚速率超 16Gbps、能效提升 20% 以上", "category": "industry", "url": "https://news.skhynix.com/cn/mass-production-hbm4e/"},
-  {"title": "Geoffrey Hinton 主张强制发布前充分测试并禁止开放更强模型权重", "category": "opinion", "url": "https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban"}
+  {"title": "字节跳动发布 SeedWorld 世界模型：支持 4D 场景构建、子弹时间及多视角生成", "category": "ai-models", "url": "https://www.ithome.com/1/049/429.htm"},
+  {"title": "谷歌 Gemini 4 测试环境遭入侵：Carbon、Hydrogen 部分模型代码被窃取，FBI 介入调查", "category": "industry", "url": "https://www.ithome.com/1/049/424.htm"},
+  {"title": "腾讯推出个人 AI 助手「小元」：一句话点外卖、叫车、订餐厅，已上架苹果与安卓商店", "category": "ai-products", "url": "https://www.ithome.com/1/049/362.htm"},
+  {"title": "腾讯 AI 原生语音助手 Chatterfly 鸿蒙版上线，登陆华为应用市场", "category": "ai-products", "url": "https://www.ithome.com/1/049/009.htm"},
+  {"title": "断网也能聊：谷歌 Gemini 测试端侧离线对话功能，支持下载 Gemma 4 模型", "category": "ai-products", "url": "https://www.ithome.com/1/049/410.htm"},
+  {"title": "摩尔线程推出具身智能全栈平台 MT LambdaX，MTT E300 装入人形机器人", "category": "ai-products", "url": "https://www.ithome.com/1/049/001.htm"},
+  {"title": "深度 deepin 27 前瞻锚定 Agent OS：向 ChatGPT、Claude 等智能体开放系统上下文与安全能力", "category": "ai-products", "url": "https://www.ithome.com/1/049/223.htm"},
+  {"title": "美国 AI 随时可能断供，多家欧洲企业转向 Mistral 及中国开源模型", "category": "industry", "url": "https://www.ithome.com/1/049/389.htm"},
+  {"title": "谷歌 AI 芯片产量明年或将追平英伟达，消息称 Meta 已同意大笔 TPU 算力订单", "category": "industry", "url": "https://www.ithome.com/1/049/442.htm"},
+  {"title": "日媒称中国 AI 向华为半导体集结：昇腾代工厂开工率达 97%，明年出货目标超 200 万颗", "category": "industry", "url": "https://www.ithome.com/1/049/101.htm"},
+  {"title": "12 月第十次故障：DeepSeek 网页与 API 性能下降约 34 分钟，恢复后再次遇到问题", "category": "industry", "url": "https://www.ithome.com/1/049/229.htm"},
+  {"title": "Anthropic 工程师就 Claude 桌面版「越界」防欺诈测试致歉：正在删除已收集数据", "category": "industry", "url": "https://www.ithome.com/1/049/444.htm"},
+  {"title": "OpenAI Codex Cloud 上线 iPhone / iPad 应用浏览器实时预览", "category": "ai-products", "url": "https://the-decoder.com/openais-codex-cloud-brings-live-previews-of-iphone-and-ipad-apps-to-your-browser/"},
+  {"title": "微软测试显示：去掉「老板 agent」后 AI 编程智能体表现更好、成本更低", "category": "paper", "url": "https://the-decoder.com/ai-coding-agents-work-better-and-cheaper-when-you-fire-their-boss-microsoft-tests-suggest/"},
+  {"title": "AI 辅助或证明「数学大统一理论」部分命题，学界关注验证进展", "category": "paper", "url": "https://the-decoder.com/someone-may-have-proved-part-of-the-grand-unified-theory-of-mathematics-with-ai/"},
+  {"title": "OpenAI 在 IPO 前转向营收与效率优先，放缓用户增长投入", "category": "industry", "url": "https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/"},
+  {"title": "只靠 AI 和常规 CT 扫描，牛津大学新发明有望提前数年预警心脏病发作风险", "category": "paper", "url": "https://www.ithome.com/1/049/469.htm"},
+  {"title": "蔚来 Banyan 榕 4.0.0 开启推送：世界模型 NWM 3.0 正式上车", "category": "ai-products", "url": "https://www.ithome.com/1/049/428.htm"},
+  {"title": "英国最大招聘公司掌门人：AI 正「吞噬」就业岗位，毕业生岗位四年暴跌近八成", "category": "opinion", "url": "https://www.ithome.com/1/049/359.htm"},
+  {"title": "高盛：预计明年 AI 投资支出将达 1.4 万亿美元", "category": "industry", "url": "https://www.ithome.com/1/049/060.htm"}
 ];
 const CAT_MAP = { 'ai-models':'模型','ai-products':'产品','industry':'行业','paper':'论文','tip':'技巧','opinion':'观点' };
 
