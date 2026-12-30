@@ -1,16 +1,16 @@
 {
-  "lastRun": "2026-12-29T09:52:07+08:00",
+  "lastRun": "2026-12-30T09:51:07+08:00",
   "status": "partial",
-  "message": "每日更新完成（AIHOT 新闻源不可达，已改用 WebSearch 与官方源刷新 20 条新闻；新增 10 工具与 6 术语，10 个原生 logo 已适配）",
-  "added": 16,
+  "message": "每日更新完成（AIHOT 主 API 与 WebSearch 不可用，改用 IT之家/The Decoder 等真实源刷新 20 条新闻；新增 2 工具与 2 术语，2 个原生 logo 适配成功，7 个历史条目 logo 抓取失败保留 emoji）",
+  "added": 4,
   "failedStep": "",
-  "date": "2026-12-29",
-  "tools": 918,
+  "date": "2026-12-30",
+  "tools": 922,
   "duplicateIds": 0,
   "fields": {
-    "release": 315,
-    "pricing": 395,
-    "cn": 494,
-    "api": 294
+    "release": 317,
+    "pricing": 397,
+    "cn": 496,
+    "api": 296
   }
 }
