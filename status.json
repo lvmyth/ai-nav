@@ -1,16 +1,16 @@
 {
-  "lastRun": "2026-12-31T09:52:07+08:00",
+  "lastRun": "2027-01-02T10:21:52+08:00",
   "status": "partial",
-  "message": "每日更新完成（AIHOT 主 API 不可用，改用 WebSearch 真实源刷新 20 条新闻；新增 5 工具与 7 术语并合并 2 条重复，7 个新增原生 logo 适配成功，7 个历史条目 logo 抓取失败保留 emoji）",
-  "added": 12,
+  "message": "每日更新完成；aihot.virxact.com 不可达，已改用 aihot.news 获取20条真实新闻；1个新增工具(mai-cyber-2-flash)及7个旧条目 logo 待人工补",
+  "added": 14,
   "failedStep": "",
-  "date": "2026-12-31",
-  "tools": 934,
+  "date": "2027-01-02",
+  "tools": 948,
   "duplicateIds": 0,
   "fields": {
-    "release": 323,
-    "pricing": 403,
-    "cn": 502,
-    "api": 302
+    "release": 333,
+    "pricing": 413,
+    "cn": 512,
+    "api": 312
   }
 }
